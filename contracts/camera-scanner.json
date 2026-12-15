@@ -1,0 +1,151 @@
+{
+  "$schema": "./_schema.json",
+  "id": "camera-scanner",
+  "name": "CameraScanner",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/camera-scanner/CameraScanner.tsx",
+  "story": "src/components/camera-scanner/CameraScanner.stories.tsx",
+  "purpose": "Vista de cámara a pantalla completa para escanear un ticket: marco del ticket, ayuda, flash, galería y disparador. Siempre oscura.",
+  "whenNotToUse": [
+    "Para ver una foto ya guardada: usa una vista de imagen, no la cámara.",
+    "Para escanear un código de barras suelto: el marco está pensado para un ticket vertical."
+  ],
+  "anatomy": [
+    {
+      "part": "preview",
+      "description": "Imagen de la cámara (video o, en el prototipo, una imagen)."
+    },
+    {
+      "part": "frame",
+      "description": "Marco vertical del ticket; fuera de él la imagen se oscurece. Blanco buscando, verde al detectar."
+    },
+    {
+      "part": "hint",
+      "description": "Pista de ayuda bajo el marco (role=status)."
+    },
+    {
+      "part": "close",
+      "description": "Botón cerrar, arriba a la izquierda."
+    },
+    {
+      "part": "flash",
+      "description": "Botón del flash, arriba a la derecha (opcional)."
+    },
+    {
+      "part": "gallery",
+      "description": "Botón para elegir una foto de la galería (opcional)."
+    },
+    {
+      "part": "shutter",
+      "description": "Disparador grande en el centro."
+    }
+  ],
+  "props": {
+    "preview": {
+      "type": "ReactNode",
+      "description": "Imagen de la cámara."
+    },
+    "status": {
+      "type": "enum",
+      "values": [
+        "searching",
+        "detected",
+        "capturing"
+      ],
+      "default": "searching",
+      "description": "Estado del escaneo."
+    },
+    "hint": {
+      "type": "string",
+      "description": "Texto de ayuda; por defecto depende de status."
+    },
+    "flash": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flash encendido."
+    },
+    "onFlashChange": {
+      "type": "function",
+      "description": "Pulsar el flash. Sin ella no se muestra."
+    },
+    "onCapture": {
+      "type": "function",
+      "description": "Pulsar el disparador."
+    },
+    "onPickFromGallery": {
+      "type": "function",
+      "description": "Pulsar galería. Sin ella no se muestra."
+    },
+    "onClose": {
+      "type": "function",
+      "description": "Pulsar cerrar."
+    }
+  },
+  "states": [
+    {
+      "name": "searching",
+      "tokens": [
+        "camera-scanner.bg",
+        "camera-scanner.fg",
+        "camera-scanner.control-bg",
+        "camera-scanner.blur",
+        "camera-scanner.frame",
+        "camera-scanner.dim"
+      ]
+    },
+    {
+      "name": "detected",
+      "tokens": [
+        "camera-scanner.frame-detected"
+      ]
+    },
+    {
+      "name": "capturing",
+      "tokens": [
+        "camera-scanner.frame-detected"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "camera-scanner.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "camera-scanner.bg",
+    "camera-scanner.fg",
+    "camera-scanner.control-bg",
+    "camera-scanner.blur",
+    "camera-scanner.frame",
+    "camera-scanner.frame-detected",
+    "camera-scanner.dim",
+    "camera-scanner.focus-ring",
+    "camera-scanner.frame-radius",
+    "camera-scanner.frame-margin",
+    "camera-scanner.button-size",
+    "camera-scanner.shutter-size",
+    "camera-scanner.icon-size",
+    "camera-scanner.padding",
+    "camera-scanner.gap",
+    "camera-scanner.hint-padding-x",
+    "camera-scanner.hint-padding-y"
+  ],
+  "accessibility": [
+    "Es una <section> con aria-label; la ayuda es role=status y anuncia los cambios (detectado, guardando).",
+    "Todos los botones tienen aria-label; el flash usa aria-pressed.",
+    "Botones de 44 pt y disparador de 64 pt.",
+    "El estado detectado se dice con texto, no solo con el marco verde.",
+    "Ofrece la galería como alternativa a la cámara."
+  ],
+  "examples": {
+    "do": [
+      "<CameraScanner preview={<video …/>} status=\"detected\" onCapture={guardar} onPickFromGallery={abrirGaleria} onClose={cerrar} />"
+    ],
+    "dont": [
+      "Ponerla dentro de una tarjeta o de una hoja: ocupa toda la pantalla",
+      "Quitar el botón cerrar"
+    ]
+  }
+}

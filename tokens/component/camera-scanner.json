@@ -1,0 +1,90 @@
+{
+  "$description": "Capa 3: tokens del componente camera-scanner. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "camera-scanner": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.media.backdrop}",
+      "$description": "Fondo de la vista de cámara."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.media.content}",
+      "$description": "Iconos y textos."
+    },
+    "control-bg": {
+      "$type": "color",
+      "$value": "{color.media.control}",
+      "$description": "Fondo de los botones y de la pista de ayuda."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.material}",
+      "$description": "Desenfoque de los botones."
+    },
+    "frame": {
+      "$type": "color",
+      "$value": "{color.media.content}",
+      "$description": "Borde del marco del ticket mientras busca."
+    },
+    "frame-detected": {
+      "$type": "color",
+      "$value": "{color.media.detected}",
+      "$description": "Borde del marco cuando detecta el ticket."
+    },
+    "dim": {
+      "$type": "shadow",
+      "$value": "{elevation.spotlight}",
+      "$description": "Oscurece la imagen fuera del marco."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.media.content}",
+      "$description": "Anillo de foco (blanco, visible sobre la cámara)."
+    },
+    "frame-radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$description": "Radio del marco."
+    },
+    "frame-margin": {
+      "$type": "dimension",
+      "$value": "{space.inset.xl}",
+      "$description": "Margen lateral del marco."
+    },
+    "button-size": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Botones de cerrar, flash y galería."
+    },
+    "shutter-size": {
+      "$type": "dimension",
+      "$value": "{size.shutter}",
+      "$description": "Botón de disparo."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Iconos de los botones."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno de las barras superior e inferior."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.md}",
+      "$description": "Separación entre el marco y la pista de ayuda."
+    },
+    "hint-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno lateral de la pista de ayuda."
+    },
+    "hint-padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Relleno vertical de la pista de ayuda."
+    }
+  }
+}

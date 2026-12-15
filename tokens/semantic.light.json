@@ -201,6 +201,24 @@
         "$value": "{color.white}",
         "$description": "Segmento seleccionado de un control segmentado. Más claro que la pista en los dos modos."
       }
+    },
+    "media": {
+      "backdrop": {
+        "$value": "{color.black}",
+        "$description": "Fondo de vistas de cámara y fotos a pantalla completa. Negro en los dos modos."
+      },
+      "content": {
+        "$value": "{color.white}",
+        "$description": "Texto e iconos sobre media.backdrop o media.control. Blanco en los dos modos."
+      },
+      "control": {
+        "$value": "{color.chrome.dark}",
+        "$description": "Botones y etiquetas translúcidos sobre la cámara o una foto."
+      },
+      "detected": {
+        "$value": "{color.green.400}",
+        "$description": "Marco del visor cuando la cámara ha detectado el ticket."
+      }
     }
   },
   "space": {
@@ -371,6 +389,10 @@
         "$value": "{space.12}",
         "$description": "Logo grande (48 px): cabeceras de detalle."
       }
+    },
+    "shutter": {
+      "$value": "{space.16}",
+      "$description": "Diámetro del botón de disparo de la cámara (64 pt)."
     }
   },
   "radius": {
@@ -537,6 +559,10 @@
     "overlay": {
       "$value": "{shadow.3}",
       "$description": "Modales y hojas inferiores."
+    },
+    "spotlight": {
+      "$value": "{shadow.spotlight}",
+      "$description": "Oscurece todo lo que rodea a un elemento (el marco del visor de la cámara)."
     }
   },
   "blur": {

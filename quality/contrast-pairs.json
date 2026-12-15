@@ -240,6 +240,21 @@
       "fg": "color.content.default",
       "bg": "color.surface.field",
       "min": 4.5
+    },
+    {
+      "fg": "color.media.content",
+      "bg": "color.media.backdrop",
+      "min": 4.5
+    },
+    {
+      "fg": "color.media.content",
+      "bg": "color.media.control",
+      "min": 4.5
+    },
+    {
+      "fg": "color.media.detected",
+      "bg": "color.media.backdrop",
+      "min": 3
     }
   ]
 }

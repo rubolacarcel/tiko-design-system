@@ -16,4 +16,5 @@ export * from "./components/segmented-control";
 export * from "./components/search-field";
 export * from "./components/alert";
 export * from "./components/banner";
+export * from "./components/camera-scanner";
 export { cn } from "./lib/cn";
