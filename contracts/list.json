@@ -3,7 +3,7 @@
   "id": "list",
   "name": "List",
   "status": "stable",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "source": "src/components/list/List.tsx",
   "story": "src/components/list/List.stories.tsx",
   "purpose": "Lista agrupada de iOS, como en Ajustes: una sección con cabecera, filas en un bloque redondeado y pie. Para ajustes, detalles de un ticket y menús de navegación.",
@@ -140,7 +140,8 @@
     "Es un <ul> con un <li> por fila; la cabecera es un h2.",
     "Las filas pulsables son <button> o <a>, de al menos 44 pt de alto y todo el ancho.",
     "El chevron es decorativo (aria-hidden).",
-    "Texto secundario con contraste AA sobre el fondo de la fila."
+    "Texto secundario con contraste AA sobre el fondo de la fila.",
+    "En filas con subtítulo, el título y el subtítulo se cortan con puntos suspensivos para que todas las filas midan lo mismo; el texto completo sigue en el DOM y lo leen los lectores de pantalla."
   ],
   "examples": {
     "do": [
