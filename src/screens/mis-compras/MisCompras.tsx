@@ -26,18 +26,28 @@ const compras: { producto: string; tienda: string; fecha: string; estado: string
   { producto: "Freidora de aire", tienda: "El Corte Inglés", fecha: "8 jun 2021", estado: "Sin garantía", tone: "neutral", enGarantia: false },
 ];
 
-export function MisCompras({ onOpen }: { onOpen?: (producto: string) => void }) {
+export interface MisComprasProps {
+  /** Se llama al abrir una compra. */
+  onOpen?: (producto: string) => void;
+  /** Se llama al pulsar «Añadir ticket». */
+  onAdd?: () => void;
+  /** false oculta la PlayStation 5 (el ticket que se añade en el flujo del happy path). */
+  conNuevaCompra?: boolean;
+}
+
+export function MisCompras({ onOpen, onAdd, conNuevaCompra = true }: MisComprasProps) {
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [busqueda, setBusqueda] = useState("");
   const [tab, setTab] = useState("tickets");
 
   const visibles = compras
+    .filter((c) => conNuevaCompra || c.producto !== "PlayStation 5 Slim")
     .filter((c) => (filtro === "todos" ? true : filtro === "garantia" ? c.enGarantia : !c.enGarantia))
     .filter((c) => `${c.producto} ${c.tienda}`.toLowerCase().includes(busqueda.toLowerCase()));
 
   return (
     <>
-      <NavigationBar title="Mis compras" actions={<NavigationBarButton label="Añadir ticket" icon={<Plus />} />} />
+      <NavigationBar title="Mis compras" actions={<NavigationBarButton label="Añadir ticket" icon={<Plus />} onClick={onAdd} />} />
       <main className="flex flex-1 flex-col overflow-auto">
         <div className="flex flex-col gap-stack-md px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
           <SearchField label="Buscar compras" placeholder="Producto o tienda" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} onClear={() => setBusqueda("")} />
@@ -55,7 +65,15 @@ export function MisCompras({ onOpen }: { onOpen?: (producto: string) => void }) 
           {visibles.length === 0 && <p className="py-stack-lg text-center text-body text-content-muted">No hay compras que coincidan.</p>}
           {visibles.map((c) => (
             <Card key={c.producto} interactive asChild>
-              <a href={`#${c.producto.toLowerCase().replaceAll(" ", "-")}`} onClick={() => onOpen?.(c.producto)}>
+              <a
+                href={`#${c.producto.toLowerCase().replaceAll(" ", "-")}`}
+                onClick={(e) => {
+                  if (onOpen) {
+                    e.preventDefault();
+                    onOpen(c.producto);
+                  }
+                }}
+              >
                 <CardHeader>
                   <div className="flex items-center gap-inline-md">
                     <BrandLogo name={c.tienda} size="md" decorative />

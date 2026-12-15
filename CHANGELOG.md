@@ -2,6 +2,19 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.10.0] - 2026-12-15
+
+### Añadido
+- Flujo navegable «Añadir ticket y contratar seguro» (Storybook → Flujos): el happy path de Tiko dentro del iPhone, de Mis compras a escanear, revisar, guardar, ver la garantía, elegir el seguro de Allianz, pagar y volver a la compra ya asegurada. Al lado, el paso actual y qué tocar. Código en `src/flows/happy-path/`.
+- Pantalla 9, confirmar y pagar seguro (`src/screens/pago-seguro/`): hoja con resumen, tarjeta, aceptar condiciones y pagar.
+- Pantalla 10, seguro contratado (`src/screens/seguro-contratado/`): confirmación con el resumen de la póliza.
+- Briefs de las dos pantallas nuevas en `evals/pantallas.json`.
+
+### Cambiado
+- Mis compras: «Añadir ticket» y las tarjetas avisan a quien las usa (`onAdd`, `onOpen`), y `conNuevaCompra={false}` oculta la PS5 antes de añadirla.
+- Detalle con garantía: banner opcional al llegar (`aviso`) y estado asegurado (`asegurado`), que cambia la oferta por los datos del seguro.
+- Oferta de seguro: `onContract` recibe la duración elegida y, si se da, el botón no se queda cargando (sigue la hoja de pago).
+
 ## [0.9.0] - 2026-12-15
 
 ### Añadido

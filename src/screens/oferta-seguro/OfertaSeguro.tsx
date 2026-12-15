@@ -21,9 +21,19 @@ const planes = {
   "2": { precio: "4,49 €/mes", total: "107,76 € en dos años" },
 } as const;
 
-type Plan = keyof typeof planes;
+export type PlanSeguro = keyof typeof planes;
+type Plan = PlanSeguro;
 
-export function OfertaSeguro({ onBack, onContract }: { onBack?: () => void; onContract?: () => void }) {
+/** Precio y total de cada duración, para la hoja de pago. */
+export const planesSeguro = planes;
+
+export interface OfertaSeguroProps {
+  onBack?: () => void;
+  /** Se llama al pulsar «Contratar» con la duración elegida. Si se da, la pantalla no se queda cargando: sigue la hoja de pago. */
+  onContract?: (plan: PlanSeguro) => void;
+}
+
+export function OfertaSeguro({ onBack, onContract }: OfertaSeguroProps) {
   const [plan, setPlan] = useState<Plan>("1");
   const [contratando, setContratando] = useState(false);
 
@@ -77,8 +87,8 @@ export function OfertaSeguro({ onBack, onContract }: { onBack?: () => void; onCo
             fullWidth
             loading={contratando}
             onClick={() => {
-              setContratando(true);
-              onContract?.();
+              if (onContract) onContract(plan);
+              else setContratando(true);
             }}
           >
             Contratar por {planes[plan].precio}
