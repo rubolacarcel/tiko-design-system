@@ -1,7 +1,7 @@
 # Tiko Design System
 
 Sistema de diseño **agéntico**: agentes de IA lo construyen y lo usan dentro de unos guardarraíles, y una persona revisa y aprueba cada cambio.
-El caso de demostración es **Tiko**, una app móvil para guardar tickets de compra, avisar del fin de la garantía y ofrecer seguros y accesorios.
+El caso de demostración es **Tiko**, una app de iOS para guardar tickets de compra, avisar del fin de la garantía y ofrecer seguros y accesorios.
 
 - Catálogo (Storybook): https://rubolacarcel.github.io/tiko-design-system/
 - Instrucciones para agentes: [AGENTS.md](AGENTS.md)

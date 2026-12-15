@@ -8,12 +8,16 @@
         "$description": "Fondo principal de la pantalla."
       },
       "subtle": {
-        "$value": "{color.neutral.50}",
-        "$description": "Fondo secundario: zonas agrupadas, filas alternas, fondo de la app detrás de tarjetas."
+        "$value": "{color.gray.100}",
+        "$description": "Fondo agrupado de iOS (systemGroupedBackground): fondo de la app detrás de tarjetas y listas agrupadas."
       },
       "raised": {
         "$value": "{color.white}",
-        "$description": "Fondo de elementos elevados: tarjetas, hojas inferiores, menús."
+        "$description": "Fondo de elementos elevados: tarjetas, celdas de listas agrupadas, hojas inferiores y menús."
+      },
+      "bar": {
+        "$value": "{color.chrome.light}",
+        "$description": "Material translúcido de las barras de navegación y de pestañas. Úsalo siempre con backdrop-blur-material."
       },
       "inverse": {
         "$value": "{color.neutral.900}",
@@ -30,15 +34,15 @@
     },
     "content": {
       "default": {
-        "$value": "{color.neutral.900}",
+        "$value": "{color.black}",
         "$description": "Texto e iconos principales."
       },
       "muted": {
-        "$value": "{color.neutral.600}",
+        "$value": "{color.gray.700}",
         "$description": "Texto secundario: descripciones, metadatos, placeholders."
       },
       "disabled": {
-        "$value": "{color.neutral.400}",
+        "$value": "{color.gray.500}",
         "$description": "Texto de elementos deshabilitados. No cumple contraste AA a propósito (WCAG lo exime)."
       },
       "inverse": {
@@ -68,8 +72,12 @@
     },
     "line": {
       "default": {
-        "$value": "{color.neutral.200}",
-        "$description": "Bordes y divisores decorativos."
+        "$value": "{color.gray.400}",
+        "$description": "Bordes y separadores finos (separator de iOS)."
+      },
+      "raised": {
+        "$value": "{color.white}",
+        "$description": "Contorno de una superficie elevada. En claro se funde con la tarjeta (la separa la sombra); en oscuro se ve, porque allí las sombras no se notan."
       },
       "input": {
         "$value": "{color.neutral.500}",
@@ -98,15 +106,15 @@
         "$description": "Acción principal pulsada."
       },
       "secondary": {
-        "$value": "{color.neutral.100}",
+        "$value": "{color.gray.200}",
         "$description": "Fondo de la acción secundaria."
       },
       "secondary-hover": {
-        "$value": "{color.neutral.200}",
+        "$value": "{color.gray.300}",
         "$description": "Acción secundaria al pasar el ratón o pulsada."
       },
       "ghost-hover": {
-        "$value": "{color.neutral.100}",
+        "$value": "{color.gray.200}",
         "$description": "Fondo de una acción sin relleno al pasar el ratón."
       },
       "danger": {
@@ -118,7 +126,7 @@
         "$description": "Acción destructiva al pasar el ratón o pulsada."
       },
       "disabled": {
-        "$value": "{color.neutral.100}",
+        "$value": "{color.gray.200}",
         "$description": "Fondo de una acción deshabilitada."
       },
       "selected": {
@@ -164,7 +172,7 @@
         "$description": "Texto de un mensaje o badge de tipo info, sobre feedback.info-surface."
       },
       "neutral-surface": {
-        "$value": "{color.neutral.100}",
+        "$value": "{color.gray.200}",
         "$description": "Fondo de un mensaje o badge de tipo neutral."
       },
       "neutral-content": {
@@ -286,6 +294,16 @@
         "$description": "Área de toque mínima en móvil (44 px)."
       }
     },
+    "bar": {
+      "nav": {
+        "$value": "{space.11}",
+        "$description": "Alto de la fila de la barra de navegación (44 pt), sin contar la zona segura superior."
+      },
+      "tab": {
+        "$value": "{space.12}",
+        "$description": "Alto de la barra de pestañas (48 pt, el 49 de iOS ajustado a la escala), sin contar la zona segura inferior."
+      }
+    },
     "selector": {
       "md": {
         "$value": "{space.5}",
@@ -353,64 +371,94 @@
     "display": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.800}",
+        "fontSize": "{font.size.1000}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.tight}",
-        "letterSpacing": "{font.letterSpacing.tight}"
+        "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Cifra o titular muy grande. Máximo uno por pantalla."
+      "$description": "Cifra o titular muy grande (34 pt). Máximo uno por pantalla."
+    },
+    "large-title": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.1000}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Título grande de la barra de navegación de iOS (Large Title, 34 pt)."
     },
     "title-lg": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.600}",
-        "fontWeight": "{font.weight.semibold}",
+        "fontSize": "{font.size.900}",
+        "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.tight}",
-        "letterSpacing": "{font.letterSpacing.tight}"
+        "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Título de pantalla."
+      "$description": "Título destacado dentro del contenido (Title 1, 28 pt)."
     },
     "title-md": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.500}",
-        "fontWeight": "{font.weight.semibold}",
+        "fontSize": "{font.size.800}",
+        "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.snug}",
         "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Título de sección o de hoja inferior."
+      "$description": "Título de sección o de hoja inferior (Title 2, 22 pt)."
     },
     "title-sm": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.300}",
+        "fontSize": "{font.size.600}",
         "fontWeight": "{font.weight.semibold}",
         "lineHeight": "{font.lineHeight.snug}",
         "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Título de tarjeta o de elemento de lista."
+      "$description": "Título de tarjeta, de celda o de barra de navegación compacta (Headline, 17 pt)."
     },
     "body": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.300}",
+        "fontSize": "{font.size.600}",
         "fontWeight": "{font.weight.regular}",
-        "lineHeight": "{font.lineHeight.normal}",
+        "lineHeight": "{font.lineHeight.snug}",
         "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Texto de lectura estándar."
+      "$description": "Texto de lectura estándar (Body, 17 pt)."
     },
     "body-sm": {
       "$value": {
         "fontFamily": "{font.family.sans}",
-        "fontSize": "{font.size.200}",
+        "fontSize": "{font.size.400}",
         "fontWeight": "{font.weight.regular}",
-        "lineHeight": "{font.lineHeight.normal}",
+        "lineHeight": "{font.lineHeight.snug}",
         "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Texto secundario y descripciones."
+      "$description": "Texto secundario y descripciones (Subheadline, 15 pt)."
     },
     "label": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.600}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Etiquetas de botones y controles (17 pt, como los botones de iOS)."
+    },
+    "footnote": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.300}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Cabeceras y pies de secciones en listas agrupadas, notas legales (Footnote, 13 pt)."
+    },
+    "caption": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font.size.200}",
@@ -418,17 +466,17 @@
         "lineHeight": "{font.lineHeight.snug}",
         "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Etiquetas de controles y botones."
+      "$description": "Metadatos y badges (Caption 1, 12 pt)."
     },
-    "caption": {
+    "caption-sm": {
       "$value": {
         "fontFamily": "{font.family.sans}",
         "fontSize": "{font.size.100}",
         "fontWeight": "{font.weight.medium}",
         "lineHeight": "{font.lineHeight.snug}",
-        "letterSpacing": "{font.letterSpacing.wide}"
+        "letterSpacing": "{font.letterSpacing.normal}"
       },
-      "$description": "Metadatos y badges."
+      "$description": "Etiquetas de la barra de pestañas (Caption 2, 11 pt). No lo uses para texto de lectura."
     }
   },
   "fontFamily": {
@@ -455,6 +503,13 @@
     "overlay": {
       "$value": "{shadow.3}",
       "$description": "Modales y hojas inferiores."
+    }
+  },
+  "blur": {
+    "$type": "dimension",
+    "material": {
+      "$value": "{blur.20}",
+      "$description": "Desenfoque del material translúcido de las barras (backdrop-blur-material)."
     }
   },
   "motion": {

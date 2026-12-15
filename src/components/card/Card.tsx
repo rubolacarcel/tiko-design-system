@@ -8,7 +8,7 @@ const cardVariants = cva(
   {
     variants: {
       variant: {
-        elevated: "shadow-(--card-shadow)",
+        elevated: "shadow-(--card-shadow) border border-(color:--card-edge)",
         outlined: "border border-(color:--card-border)",
       },
       interactive: {

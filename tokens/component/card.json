@@ -11,6 +11,11 @@
       "$value": "{color.line.default}",
       "$description": "Borde de la variante outlined."
     },
+    "edge": {
+      "$type": "color",
+      "$value": "{color.line.raised}",
+      "$description": "Contorno fino de la variante elevated. Invisible en claro; en oscuro separa la tarjeta del fondo."
+    },
     "radius": {
       "$type": "dimension",
       "$value": "{radius.container}",

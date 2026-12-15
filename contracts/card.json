@@ -63,7 +63,8 @@
       "name": "default",
       "tokens": [
         "card.bg",
-        "card.shadow"
+        "card.shadow",
+        "card.edge"
       ]
     },
     {
@@ -76,6 +77,7 @@
   "tokens": [
     "card.bg",
     "card.border",
+    "card.edge",
     "card.radius",
     "card.padding",
     "card.gap",

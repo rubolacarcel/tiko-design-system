@@ -5,7 +5,7 @@ Punto de entrada para cualquier agente que trabaje en este repositorio. Léelo e
 ## Qué es esto
 
 **Tiko Design System**: un sistema de diseño que construyen y usan agentes, con una persona que revisa y aprueba cada cambio.
-Caso de demostración: **Tiko**, una app móvil para guardar tickets de compra, avisar del fin de la garantía y ofrecer
+Caso de demostración: **Tiko**, una app de **iOS** (prototipo web con aspecto de iOS, ver `docs/adr/0005-tiko-app-ios.md`) para guardar tickets de compra, avisar del fin de la garantía y ofrecer
 seguros y accesorios relacionados (venta cruzada con marcas reales).
 
 Stack: React 19 + TypeScript, Tailwind CSS v4, primitivas accesibles de Radix (`radix-ui`), iconos de `lucide-react`,
@@ -64,9 +64,12 @@ La regla de nombres es fija: ruta del token → variable CSS → utilidad.
 | `typography.title-md` | `--text-title-md` | `text-title-md` |
 | `elevation.raised` | `--shadow-raised` | `shadow-raised` |
 | `breakpoint.tablet` | `--breakpoint-tablet` | `tablet:` |
+| `blur.material` | `--blur-material` | `backdrop-blur-material` |
 
 Tokens de componente: `button.primary.bg` → `--button-primary-bg` → `bg-(--button-primary-bg)`.
 Cuando la utilidad es ambigua entre color y tamaño, indica el tipo: `text-(color:--button-primary-fg)`, `border-(color:--card-border)`, `outline-(color:--button-focus-ring)`.
+
+Zonas seguras de iOS (notch y barra inferior): no son tokens. Usa `pt-safe-top`, `pb-safe-bottom` y `px-safe`, definidas en `src/styles/global.css`. NavigationBar y TabBar ya las aplican.
 
 La lista completa, con descripciones, está en `src/tokens/tokens.json` y en Storybook → Fundamentos.
 
@@ -91,4 +94,6 @@ Antes de dar una tarea por terminada, `npm run verify` tiene que pasar.
 
 ## Componentes actuales
 
-Button, Badge, Spinner, TextField, Checkbox, Switch, Card, BrandLogo. Todos en `draft`. Su estado real está en el campo `status` de cada contrato.
+Button, Badge, Spinner, TextField, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar. Todos en `draft`.
+
+Para ver una pantalla como en el iPhone, envuélvela en `IPhoneFrame` (`src/foundations/IPhoneFrame.tsx`) dentro de su historia. Su estado real está en el campo `status` de cada contrato.

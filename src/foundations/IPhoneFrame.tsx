@@ -1,0 +1,50 @@
+// Marco de iPhone para ver pantallas en Storybook como en el móvil. Es material de documentación,
+// no un componente del sistema: por eso vive en foundations/ y usa medidas fijas del dispositivo.
+// Simula un iPhone 16 (393 × 852 pt, Dynamic Island) y fija las zonas seguras que en el móvil da env().
+import type { CSSProperties, ReactNode } from "react";
+import { BatteryFull, Signal, Wifi } from "lucide-react";
+
+const DEVICE = { width: 393, height: 852, safeTop: 59, safeBottom: 34 };
+
+export function IPhoneFrame({ children }: { children: ReactNode }) {
+  const frame: CSSProperties = {
+    width: DEVICE.width,
+    flexShrink: 0,
+    height: DEVICE.height,
+    borderRadius: 55,
+    boxShadow: "0 0 0 11px #1c1c1e, 0 0 0 13px #3a3a3c, 0 24px 60px 8px rgb(0 0 0 / 0.25)",
+    ["--safe-area-top" as string]: `${DEVICE.safeTop}px`,
+    ["--safe-area-bottom" as string]: `${DEVICE.safeBottom}px`,
+  };
+  return (
+    <div className="flex min-w-max justify-center p-inset-xl">
+      <div className="relative flex flex-col overflow-hidden bg-surface-subtle text-content-default" style={frame}>
+        {children}
+        {/* Barra de estado y Dynamic Island, por encima de la app. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute flex items-center justify-between text-title-sm"
+          style={{ top: 0, left: 0, right: 0, height: DEVICE.safeTop, padding: "4px 34px 0 50px" }}
+        >
+          <span>9:41</span>
+          <span className="flex items-center gap-inline-xs">
+            <Signal size={17} strokeWidth={2.5} />
+            <Wifi size={17} strokeWidth={2.5} />
+            <BatteryFull size={25} strokeWidth={1.75} />
+          </span>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2"
+          style={{ top: 11, width: 126, height: 37, borderRadius: 999, background: "#000" }}
+        />
+        {/* Indicador de inicio. */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute left-1/2 -translate-x-1/2 bg-content-default"
+          style={{ bottom: 8, width: 140, height: 5, borderRadius: 999 }}
+        />
+      </div>
+    </div>
+  );
+}

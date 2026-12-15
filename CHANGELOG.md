@@ -2,6 +2,24 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.3.0] - 2026-12-15
+
+Tiko pasa a ser una app de iOS (ADR 0005). Cambia el aspecto de todos los componentes.
+
+### Añadido
+- NavigationBar (`draft`): barra de navegación de iOS con título grande (`large`) o centrado (`inline`), botón atrás y hasta dos acciones (`NavigationBarButton`).
+- TabBar (`draft`): barra de pestañas de iOS con contador de avisos.
+- Marco de iPhone para Storybook (`IPhoneFrame`) con Dynamic Island, barra de estado y zonas seguras simuladas.
+- Zonas seguras: variables `--safe-area-*` y utilidades `pt-safe-top`, `pb-safe-bottom`, `px-safe`. `viewport-fit=cover` en Storybook.
+- Grises de sistema de iOS (`color.gray.*`), material de barras (`color.surface.bar`, `blur.material`), `color.line.raised`, `size.bar.nav/tab`.
+- Estilos de texto `large-title`, `footnote` y `caption-sm`.
+
+### Cambiado
+- Tipografía: fuente del sistema (SF Pro) con Inter de respaldo; escala de Dynamic Type (texto base de 17 pt).
+- Colores de iOS en claro (fondo agrupado `#F2F2F7`, texto negro, separadores grises de Apple).
+- Modo oscuro revisado (aviso de Ruben): fondo negro, tarjetas `#1C1C1E` que se distinguen del fondo, contorno visible en las tarjetas elevadas, botón principal con texto blanco y grises con mejor contraste.
+- Card `elevated`: contorno fino (`card.edge`), invisible en claro.
+
 ## [0.2.2] - 2026-12-15
 
 ### Cambiado

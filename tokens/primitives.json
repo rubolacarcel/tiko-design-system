@@ -25,6 +25,168 @@
         "hex": "#000000"
       }
     },
+    "gray": {
+      "$description": "Grises de sistema de iOS (systemGray, separadores y fondos agrupados de Apple). 700 es el gris accesible para texto secundario.",
+      "100": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.949,
+            0.949,
+            0.9686
+          ],
+          "hex": "#f2f2f7"
+        }
+      },
+      "200": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.898,
+            0.898,
+            0.9176
+          ],
+          "hex": "#e5e5ea"
+        }
+      },
+      "300": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.8196,
+            0.8196,
+            0.8392
+          ],
+          "hex": "#d1d1d6"
+        }
+      },
+      "400": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.7804,
+            0.7804,
+            0.8
+          ],
+          "hex": "#c7c7cc"
+        }
+      },
+      "500": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.6824,
+            0.6824,
+            0.698
+          ],
+          "hex": "#aeaeb2"
+        }
+      },
+      "600": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.5569,
+            0.5569,
+            0.5765
+          ],
+          "hex": "#8e8e93"
+        }
+      },
+      "700": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.4235,
+            0.4235,
+            0.4392
+          ],
+          "hex": "#6c6c70"
+        }
+      },
+      "750": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.3882,
+            0.3882,
+            0.4
+          ],
+          "hex": "#636366"
+        }
+      },
+      "800": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2824,
+            0.2824,
+            0.2902
+          ],
+          "hex": "#48484a"
+        }
+      },
+      "850": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.2275,
+            0.2275,
+            0.2353
+          ],
+          "hex": "#3a3a3c"
+        }
+      },
+      "900": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1725,
+            0.1725,
+            0.1804
+          ],
+          "hex": "#2c2c2e"
+        }
+      },
+      "950": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1098,
+            0.1098,
+            0.1176
+          ],
+          "hex": "#1c1c1e"
+        }
+      }
+    },
+    "chrome": {
+      "$description": "Material translúcido de las barras de iOS (navegación y pestañas). Lleva transparencia para que se vea el contenido detrás, difuminado.",
+      "light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.9765,
+            0.9765,
+            0.9765
+          ],
+          "hex": "#f9f9f9",
+          "alpha": 0.82
+        }
+      },
+      "dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.1137,
+            0.1137,
+            0.1137
+          ],
+          "hex": "#1d1d1d",
+          "alpha": 0.82
+        }
+      }
+    },
     "teal": {
       "50": {
         "$value": {
@@ -1026,14 +1188,17 @@
       "$type": "fontFamily",
       "sans": {
         "$value": [
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "SF Pro Text",
           "Inter Variable",
           "Inter",
           "system-ui",
-          "-apple-system",
           "Segoe UI",
           "Roboto",
           "sans-serif"
-        ]
+        ],
+        "$description": "SF Pro (fuente del sistema de iOS y macOS). En Windows o Android se ve Inter, que es la más parecida."
       },
       "mono": {
         "$value": [
@@ -1048,52 +1213,65 @@
       "$type": "dimension",
       "100": {
         "$value": {
-          "value": 12,
+          "value": 11,
           "unit": "px"
         }
       },
       "200": {
         "$value": {
-          "value": 14,
+          "value": 12,
           "unit": "px"
         }
       },
       "300": {
         "$value": {
-          "value": 16,
+          "value": 13,
           "unit": "px"
         }
       },
       "400": {
         "$value": {
-          "value": 18,
+          "value": 15,
           "unit": "px"
         }
       },
       "500": {
         "$value": {
-          "value": 20,
+          "value": 16,
           "unit": "px"
         }
       },
       "600": {
         "$value": {
-          "value": 24,
+          "value": 17,
           "unit": "px"
         }
       },
       "700": {
         "$value": {
-          "value": 30,
+          "value": 20,
           "unit": "px"
         }
       },
       "800": {
         "$value": {
-          "value": 36,
+          "value": 22,
           "unit": "px"
         }
-      }
+      },
+      "900": {
+        "$value": {
+          "value": 28,
+          "unit": "px"
+        }
+      },
+      "1000": {
+        "$value": {
+          "value": 34,
+          "unit": "px"
+        }
+      },
+      "$description": "Escala de Dynamic Type de iOS en su tamaño por defecto (Large): 11, 12, 13, 15, 16, 17, 20, 22, 28 y 34 pt."
     },
     "weight": {
       "$type": "fontWeight",
@@ -1116,7 +1294,7 @@
         "$value": 1.2
       },
       "snug": {
-        "$value": 1.35
+        "$value": 1.3
       },
       "normal": {
         "$value": 1.5
@@ -1325,6 +1503,16 @@
           }
         }
       ]
+    }
+  },
+  "blur": {
+    "$type": "dimension",
+    "$description": "Radio de desenfoque de fondo.",
+    "20": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
     }
   },
   "duration": {
