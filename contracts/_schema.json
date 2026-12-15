@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Contrato de componente",
+  "description": "Ficha legible por máquina de un componente. scripts/check.mjs la valida.",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "status",
+    "version",
+    "source",
+    "story",
+    "purpose",
+    "whenNotToUse",
+    "anatomy",
+    "props",
+    "states",
+    "tokens",
+    "accessibility",
+    "examples"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z-]*$"
+    },
+    "name": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "beta",
+        "stable",
+        "deprecated"
+      ]
+    },
+    "version": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "story": {
+      "type": "string"
+    },
+    "purpose": {
+      "type": "string"
+    },
+    "whenNotToUse": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "anatomy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "part",
+          "description"
+        ]
+      }
+    },
+    "props": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "type",
+          "description"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "values": {
+            "type": "array"
+          },
+          "default": {},
+          "required": {
+            "type": "boolean"
+          },
+          "description": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "tokens"
+        ]
+      }
+    },
+    "tokens": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "accessibility": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "examples": {
+      "type": "object",
+      "required": [
+        "do",
+        "dont"
+      ]
+    }
+  }
+}

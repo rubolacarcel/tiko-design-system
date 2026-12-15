@@ -1,0 +1,75 @@
+{
+  "$description": "Capa 3: tokens del componente badge. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "badge": {
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}",
+      "$description": "Relleno lateral."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Relleno vertical."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Forma de píldora."
+    },
+    "neutral": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.neutral-surface}",
+        "$description": "Fondo del badge neutral."
+      },
+      "fg": {
+        "$value": "{color.feedback.neutral-content}",
+        "$description": "Texto del badge neutral."
+      }
+    },
+    "success": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.success-surface}",
+        "$description": "Fondo del badge success."
+      },
+      "fg": {
+        "$value": "{color.feedback.success-content}",
+        "$description": "Texto del badge success."
+      }
+    },
+    "warning": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.warning-surface}",
+        "$description": "Fondo del badge warning."
+      },
+      "fg": {
+        "$value": "{color.feedback.warning-content}",
+        "$description": "Texto del badge warning."
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.danger-surface}",
+        "$description": "Fondo del badge danger."
+      },
+      "fg": {
+        "$value": "{color.feedback.danger-content}",
+        "$description": "Texto del badge danger."
+      }
+    },
+    "info": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.feedback.info-surface}",
+        "$description": "Fondo del badge info."
+      },
+      "fg": {
+        "$value": "{color.feedback.info-content}",
+        "$description": "Texto del badge info."
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "$schema": "./_schema.json",
+  "id": "spinner",
+  "name": "Spinner",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/spinner/Spinner.tsx",
+  "story": "src/components/spinner/Spinner.stories.tsx",
+  "purpose": "Indica que algo está cargando y no se sabe cuánto tardará.",
+  "whenNotToUse": [
+    "Si se conoce la forma del contenido (una lista), usa un esqueleto.",
+    "Dentro de un botón, usa la prop loading del Button."
+  ],
+  "anatomy": [
+    {
+      "part": "track",
+      "description": "Círculo de fondo."
+    },
+    {
+      "part": "arc",
+      "description": "Arco que gira."
+    },
+    {
+      "part": "label",
+      "description": "Texto oculto para lectores de pantalla."
+    }
+  ],
+  "props": {
+    "size": {
+      "type": "enum",
+      "description": "Tamaño.",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "label": {
+      "type": "string",
+      "description": "Texto para lectores de pantalla.",
+      "default": "Cargando"
+    },
+    "inheritColor": {
+      "type": "boolean",
+      "description": "Usa el color del texto del padre.",
+      "default": false
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "spinner.color",
+        "spinner.track"
+      ]
+    }
+  ],
+  "tokens": [
+    "spinner.color",
+    "spinner.track"
+  ],
+  "accessibility": [
+    "role=status con texto oculto.",
+    "Gira de forma continua; no parpadea."
+  ],
+  "examples": {
+    "do": [
+      "<Spinner label=\"Leyendo el ticket\" />"
+    ],
+    "dont": [
+      "Varios spinners a la vez en la misma pantalla"
+    ]
+  }
+}

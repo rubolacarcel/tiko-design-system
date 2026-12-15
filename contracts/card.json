@@ -1,0 +1,96 @@
+{
+  "$schema": "./_schema.json",
+  "id": "card",
+  "name": "Card",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/card/Card.tsx",
+  "story": "src/components/card/Card.stories.tsx",
+  "purpose": "Agrupa la información de un mismo objeto, como un producto o un ticket.",
+  "whenNotToUse": [
+    "Para separar secciones de una pantalla, usa espaciado o un divisor.",
+    "No anides tarjetas dentro de tarjetas."
+  ],
+  "anatomy": [
+    {
+      "part": "Card",
+      "description": "Contenedor."
+    },
+    {
+      "part": "CardHeader",
+      "description": "Título, descripción y badge o acción."
+    },
+    {
+      "part": "CardTitle",
+      "description": "Título."
+    },
+    {
+      "part": "CardDescription",
+      "description": "Texto secundario."
+    },
+    {
+      "part": "CardContent",
+      "description": "Contenido."
+    },
+    {
+      "part": "CardFooter",
+      "description": "Acciones."
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "description": "elevated sobre fondo subtle; outlined sobre fondo default.",
+      "values": [
+        "elevated",
+        "outlined"
+      ],
+      "default": "elevated"
+    },
+    "interactive": {
+      "type": "boolean",
+      "description": "Toda la tarjeta es pulsable.",
+      "default": false
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Renderiza el hijo (enlace o botón).",
+      "default": false
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "card.bg",
+        "card.shadow"
+      ]
+    },
+    {
+      "name": "outlined",
+      "tokens": [
+        "card.border"
+      ]
+    }
+  ],
+  "tokens": [
+    "card.bg",
+    "card.border",
+    "card.radius",
+    "card.padding",
+    "card.gap",
+    "card.shadow"
+  ],
+  "accessibility": [
+    "Si es interactiva, usa asChild con un <a> o <button> para que sea accesible por teclado.",
+    "CardTitle es un h3; ajusta el nivel si la jerarquía de la pantalla lo pide."
+  ],
+  "examples": {
+    "do": [
+      "<Card><CardHeader><CardTitle>PlayStation 5</CardTitle><Badge tone=\"success\">En garantía</Badge></CardHeader></Card>"
+    ],
+    "dont": [
+      "<Card onClick={…}> sin asChild (no es accesible por teclado)"
+    ]
+  }
+}

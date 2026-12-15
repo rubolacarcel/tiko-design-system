@@ -1,0 +1,25 @@
+import { Meta } from "@storybook/addon-docs/blocks";
+
+<Meta title="Introducción" />
+
+# Tiko Design System
+
+Sistema de diseño **agéntico**: lo construyen y lo usan agentes de IA, dentro de unos guardarraíles,
+con una persona que revisa y aprueba cada cambio.
+
+El caso de demostración es **Tiko**, una app móvil para guardar los tickets de compra, avisar del fin de la
+garantía y ofrecer seguros y accesorios relacionados.
+
+## Cómo está hecho
+
+- **Tokens en 3 capas** (formato W3C DTCG): primitivos, semánticos y de componente. Las pantallas solo pueden usar semánticos.
+- **Componentes en React + Tailwind**, sobre primitivas accesibles de Radix.
+- **Un contrato por componente** (`contracts/*.json`): para qué sirve, cuándo no usarlo, props, estados, tokens y reglas de accesibilidad.
+- **Comprobaciones automáticas** en cada cambio: tokens válidos, contraste AA, contratos completos, sin valores sueltos.
+
+## Estado de los componentes
+
+Todos empiezan en `draft`. Pasan a `beta` y a `stable` cuando una persona los revisa.
+Los agentes que montan pantallas solo pueden usar componentes `stable`.
+
+Usa el selector **Modo** de la barra superior para ver el modo oscuro.

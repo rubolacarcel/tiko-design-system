@@ -1,0 +1,174 @@
+{
+  "$schema": "./_schema.json",
+  "id": "button",
+  "name": "Button",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/button/Button.tsx",
+  "story": "src/components/button/Button.stories.tsx",
+  "purpose": "Lanza una acción: guardar, escanear, confirmar, comprar.",
+  "whenNotToUse": [
+    "Para navegar a otra pantalla sin acción, usa un enlace (o Button con asChild y un <a>).",
+    "No pongas dos botones primary en el mismo grupo de acciones."
+  ],
+  "anatomy": [
+    {
+      "part": "container",
+      "description": "Fondo y área pulsable."
+    },
+    {
+      "part": "iconStart",
+      "description": "Icono opcional antes de la etiqueta."
+    },
+    {
+      "part": "label",
+      "description": "Texto de la acción, en infinitivo o imperativo corto."
+    },
+    {
+      "part": "iconEnd",
+      "description": "Icono opcional después de la etiqueta."
+    },
+    {
+      "part": "spinner",
+      "description": "Sustituye al icono inicial mientras loading es true."
+    }
+  ],
+  "props": {
+    "variant": {
+      "type": "enum",
+      "description": "Jerarquía visual.",
+      "values": [
+        "primary",
+        "secondary",
+        "ghost",
+        "danger"
+      ],
+      "default": "primary"
+    },
+    "size": {
+      "type": "enum",
+      "description": "Alto del botón. sm solo en escritorio.",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md"
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "description": "Ocupa todo el ancho.",
+      "default": false
+    },
+    "loading": {
+      "type": "boolean",
+      "description": "Muestra spinner y bloquea el botón.",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Deshabilitado.",
+      "default": false
+    },
+    "iconStart": {
+      "type": "ReactNode",
+      "description": "Icono antes de la etiqueta."
+    },
+    "iconEnd": {
+      "type": "ReactNode",
+      "description": "Icono después de la etiqueta."
+    },
+    "asChild": {
+      "type": "boolean",
+      "description": "Renderiza el hijo con el aspecto del botón.",
+      "default": false
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Etiqueta.",
+      "required": true
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "button.primary.bg",
+        "button.primary.fg"
+      ]
+    },
+    {
+      "name": "hover",
+      "tokens": [
+        "button.primary.bg-hover"
+      ]
+    },
+    {
+      "name": "pressed",
+      "tokens": [
+        "button.primary.bg-pressed"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "button.focus-ring"
+      ]
+    },
+    {
+      "name": "disabled",
+      "tokens": [
+        "button.disabled.bg",
+        "button.disabled.fg"
+      ]
+    },
+    {
+      "name": "loading",
+      "tokens": [
+        "button.disabled.bg",
+        "button.disabled.fg"
+      ]
+    }
+  ],
+  "tokens": [
+    "button.height.sm",
+    "button.height.md",
+    "button.height.lg",
+    "button.padding-x.sm",
+    "button.padding-x.md",
+    "button.padding-x.lg",
+    "button.gap",
+    "button.radius",
+    "button.primary.bg",
+    "button.primary.bg-hover",
+    "button.primary.bg-pressed",
+    "button.primary.fg",
+    "button.secondary.bg",
+    "button.secondary.bg-hover",
+    "button.secondary.fg",
+    "button.ghost.bg-hover",
+    "button.ghost.fg",
+    "button.danger.bg",
+    "button.danger.bg-hover",
+    "button.danger.fg",
+    "button.disabled.bg",
+    "button.disabled.fg",
+    "button.focus-ring"
+  ],
+  "accessibility": [
+    "Área de toque mínima de 44 px en móvil: usa size md o lg.",
+    "Si solo lleva icono, añade aria-label.",
+    "El foco es visible con focus-ring.",
+    "loading añade aria-busy y un texto oculto 'Cargando'."
+  ],
+  "examples": {
+    "do": [
+      "<Button size=\"lg\" fullWidth iconStart={<Camera />}>Escanear ticket</Button>",
+      "<Button variant=\"danger\">Eliminar compra</Button>"
+    ],
+    "dont": [
+      "<Button className=\"bg-red-500\">…</Button> (colores a mano: usa variant=\"danger\")",
+      "Dos <Button variant=\"primary\"> juntos"
+    ]
+  }
+}

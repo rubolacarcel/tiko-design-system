@@ -1,0 +1,121 @@
+{
+  "$description": "Capa 3: tokens del componente button. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "button": {
+    "height": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.control.sm}",
+        "$description": "Alto del botón sm."
+      },
+      "md": {
+        "$value": "{size.control.md}",
+        "$description": "Alto del botón md."
+      },
+      "lg": {
+        "$value": "{size.control.lg}",
+        "$description": "Alto del botón lg."
+      }
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{space.inline.md}",
+        "$description": "Relleno lateral sm."
+      },
+      "md": {
+        "$value": "{space.inset.md}",
+        "$description": "Relleno lateral md."
+      },
+      "lg": {
+        "$value": "{space.inset.lg}",
+        "$description": "Relleno lateral lg."
+      }
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}",
+      "$description": "Separación entre icono y etiqueta."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio del botón."
+    },
+    "primary": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.action.primary}",
+        "$description": "Fondo primario."
+      },
+      "bg-hover": {
+        "$value": "{color.action.primary-hover}",
+        "$description": "Fondo primario en hover."
+      },
+      "bg-pressed": {
+        "$value": "{color.action.primary-pressed}",
+        "$description": "Fondo primario pulsado."
+      },
+      "fg": {
+        "$value": "{color.content.on-action}",
+        "$description": "Texto primario."
+      }
+    },
+    "secondary": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.action.secondary}",
+        "$description": "Fondo secundario."
+      },
+      "bg-hover": {
+        "$value": "{color.action.secondary-hover}",
+        "$description": "Fondo secundario en hover."
+      },
+      "fg": {
+        "$value": "{color.content.default}",
+        "$description": "Texto secundario."
+      }
+    },
+    "ghost": {
+      "$type": "color",
+      "bg-hover": {
+        "$value": "{color.action.ghost-hover}",
+        "$description": "Fondo terciario en hover."
+      },
+      "fg": {
+        "$value": "{color.content.brand}",
+        "$description": "Texto terciario."
+      }
+    },
+    "danger": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.action.danger}",
+        "$description": "Fondo de peligro."
+      },
+      "bg-hover": {
+        "$value": "{color.action.danger-hover}",
+        "$description": "Fondo de peligro en hover."
+      },
+      "fg": {
+        "$value": "{color.content.on-action}",
+        "$description": "Texto de peligro."
+      }
+    },
+    "disabled": {
+      "$type": "color",
+      "bg": {
+        "$value": "{color.action.disabled}",
+        "$description": "Fondo deshabilitado."
+      },
+      "fg": {
+        "$value": "{color.content.disabled}",
+        "$description": "Texto deshabilitado."
+      }
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    }
+  }
+}
