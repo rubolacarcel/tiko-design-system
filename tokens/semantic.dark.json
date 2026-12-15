@@ -19,7 +19,7 @@
         "$value": "{color.gray.100}"
       },
       "brand-subtle": {
-        "$value": "{color.teal.950}"
+        "$value": "{color.cobalt.950}"
       },
       "logo": {
         "$value": "{color.white}"
@@ -39,7 +39,7 @@
         "$value": "{color.black}"
       },
       "brand": {
-        "$value": "{color.teal.300}"
+        "$value": "{color.cobalt.300}"
       },
       "on-action": {
         "$value": "{color.white}"
@@ -65,7 +65,7 @@
         "$value": "{color.gray.600}"
       },
       "focus": {
-        "$value": "{color.teal.400}"
+        "$value": "{color.cobalt.400}"
       },
       "danger": {
         "$value": "{color.red.400}"
@@ -73,13 +73,13 @@
     },
     "action": {
       "primary": {
-        "$value": "{color.teal.600}"
+        "$value": "{color.cobalt.500}"
       },
       "primary-hover": {
-        "$value": "{color.teal.700}"
+        "$value": "{color.cobalt.600}"
       },
       "primary-pressed": {
-        "$value": "{color.teal.800}"
+        "$value": "{color.cobalt.700}"
       },
       "secondary": {
         "$value": "{color.gray.900}"
@@ -100,7 +100,7 @@
         "$value": "{color.gray.900}"
       },
       "selected": {
-        "$value": "{color.teal.600}"
+        "$value": "{color.cobalt.500}"
       },
       "unselected": {
         "$value": "{color.gray.600}"

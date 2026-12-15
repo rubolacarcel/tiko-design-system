@@ -15,6 +15,7 @@ Tiko pasa a ser una app de iOS (ADR 0005). Cambia el aspecto de todos los compon
 - Estilos de texto `large-title`, `footnote` y `caption-sm`.
 
 ### Cambiado
+- Color de marca y de acción: azul `#3c66fb` (nueva paleta `color.cobalt`) en lugar de teal, a petición de Ruben. Afecta a botones principales, enlaces, foco, switches y pestaña seleccionada. Se elimina la paleta teal.
 - Tipografía: fuente del sistema (SF Pro) con Inter de respaldo; escala de Dynamic Type (texto base de 17 pt).
 - Colores de iOS en claro (fondo agrupado `#F2F2F7`, texto negro, separadores grises de Apple).
 - Modo oscuro revisado (aviso de Ruben): fondo negro, tarjetas `#1C1C1E` que se distinguen del fondo, contorno visible en las tarjetas elevadas, botón principal con texto blanco y grises con mejor contraste.

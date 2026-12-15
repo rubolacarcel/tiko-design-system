@@ -2,7 +2,7 @@
 
 1. Formato W3C DTCG 2025.10: cada token tiene `$value` y `$type` (propio o heredado del grupo). Colores como objeto `{ colorSpace, components, hex }`; dimensiones como `{ value, unit }`.
 2. Tres capas:
-   - **Primitivos** (`tokens/primitives.json`): valores en bruto, nombres sin significado (`color.teal.600`, `space.4`). Nadie los usa salvo los semánticos.
+   - **Primitivos** (`tokens/primitives.json`): valores en bruto, nombres sin significado (`color.cobalt.500`, `space.4`). Nadie los usa salvo los semánticos.
    - **Semánticos** (`tokens/semantic.*.json`): nombre de uso (`color.content.danger`). Siempre son una referencia a un primitivo. Siempre llevan `$description` que diga cuándo usarlo.
    - **De componente** (`tokens/component/<id>.json`): `button.primary.bg`. Siempre referencia a un semántico del mismo tipo. Viven en el archivo con el nombre del componente.
 3. El modo oscuro (`semantic.dark.json`) solo redefine colores que ya existen en el modo claro.

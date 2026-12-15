@@ -187,126 +187,127 @@
         }
       }
     },
-    "teal": {
+    "cobalt": {
+      "$description": "Azul de marca de Tiko. 500 es el color elegido por Ruben (#3c66fb).",
       "50": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.8814,
-            0.9981,
-            0.9673
+            0.9333,
+            0.949,
+            1.0
           ],
-          "hex": "#e1fff7"
+          "hex": "#eef2ff"
         }
       },
       "100": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.7867,
-            0.9762,
-            0.9283
+            0.8745,
+            0.902,
+            1.0
           ],
-          "hex": "#c9f9ed"
+          "hex": "#dfe6ff"
         }
       },
       "200": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.6337,
-            0.9265,
-            0.8574
+            0.7686,
+            0.8196,
+            1.0
           ],
-          "hex": "#a2ecdb"
+          "hex": "#c4d1ff"
         }
       },
       "300": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.4426,
-            0.8564,
-            0.7688
+            0.6157,
+            0.698,
+            0.9961
           ],
-          "hex": "#71dac4"
+          "hex": "#9db2fe"
         }
       },
       "400": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.1681,
-            0.7429,
-            0.6453
+            0.4275,
+            0.5451,
+            0.9882
           ],
-          "hex": "#2bbda5"
+          "hex": "#6d8bfc"
         }
       },
       "500": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.6348,
-            0.5377
+            0.2353,
+            0.4,
+            0.9843
           ],
-          "hex": "#00a289"
+          "hex": "#3c66fb"
         }
       },
       "600": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.5213,
-            0.4339
+            0.1647,
+            0.3098,
+            0.8784
           ],
-          "hex": "#00856f"
+          "hex": "#2a4fe0"
         }
       },
       "700": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.4197,
-            0.3451
+            0.1294,
+            0.251,
+            0.7216
           ],
-          "hex": "#006b58"
+          "hex": "#2140b8"
         }
       },
       "800": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.3333,
-            0.2705
+            0.1137,
+            0.2078,
+            0.5725
           ],
-          "hex": "#005545"
+          "hex": "#1d3592"
         }
       },
       "900": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.2505,
-            0.1992
+            0.1098,
+            0.1843,
+            0.451
           ],
-          "hex": "#004033"
+          "hex": "#1c2f73"
         }
       },
       "950": {
         "$value": {
           "colorSpace": "srgb",
           "components": [
-            0.0,
-            0.162,
-            0.1224
+            0.0706,
+            0.1098,
+            0.2706
           ],
-          "hex": "#00291f"
+          "hex": "#121c45"
         }
       }
     },

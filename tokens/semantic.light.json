@@ -24,7 +24,7 @@
         "$description": "Fondo invertido para toasts y tooltips."
       },
       "brand-subtle": {
-        "$value": "{color.teal.50}",
+        "$value": "{color.cobalt.50}",
         "$description": "Fondo suave de marca para destacar un bloque sin usar el color de acción."
       },
       "logo": {
@@ -50,7 +50,7 @@
         "$description": "Texto sobre surface.inverse."
       },
       "brand": {
-        "$value": "{color.teal.700}",
+        "$value": "{color.cobalt.600}",
         "$description": "Texto o icono de marca: enlaces, cifras destacadas."
       },
       "on-action": {
@@ -84,7 +84,7 @@
         "$description": "Borde de controles de formulario (3:1 sobre el fondo, WCAG 1.4.11)."
       },
       "focus": {
-        "$value": "{color.teal.600}",
+        "$value": "{color.cobalt.500}",
         "$description": "Anillo de foco visible."
       },
       "danger": {
@@ -94,15 +94,15 @@
     },
     "action": {
       "primary": {
-        "$value": "{color.teal.600}",
+        "$value": "{color.cobalt.500}",
         "$description": "Fondo de la acción principal."
       },
       "primary-hover": {
-        "$value": "{color.teal.700}",
+        "$value": "{color.cobalt.600}",
         "$description": "Acción principal al pasar el ratón."
       },
       "primary-pressed": {
-        "$value": "{color.teal.800}",
+        "$value": "{color.cobalt.700}",
         "$description": "Acción principal pulsada."
       },
       "secondary": {
@@ -130,7 +130,7 @@
         "$description": "Fondo de una acción deshabilitada."
       },
       "selected": {
-        "$value": "{color.teal.600}",
+        "$value": "{color.cobalt.500}",
         "$description": "Control activado: checkbox marcado, switch encendido."
       },
       "unselected": {
