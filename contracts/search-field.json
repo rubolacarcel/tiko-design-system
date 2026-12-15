@@ -1,0 +1,103 @@
+{
+  "$schema": "./_schema.json",
+  "id": "search-field",
+  "name": "SearchField",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/search-field/SearchField.tsx",
+  "story": "src/components/search-field/SearchField.stories.tsx",
+  "purpose": "Buscador de iOS: campo gris con lupa y botón para borrar. Para buscar tickets, tiendas o productos.",
+  "whenNotToUse": [
+    "Para datos de un formulario: usa TextField, que tiene etiqueta visible."
+  ],
+  "anatomy": [
+    {
+      "part": "icon",
+      "description": "Lupa decorativa."
+    },
+    {
+      "part": "input",
+      "description": "Campo type=search."
+    },
+    {
+      "part": "clear",
+      "description": "Botón para borrar, solo si hay texto."
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Qué se busca, para lectores de pantalla.",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Buscar",
+      "description": "Texto de ejemplo."
+    },
+    "value": {
+      "type": "string",
+      "description": "Texto (controlado)."
+    },
+    "defaultValue": {
+      "type": "string",
+      "description": "Texto inicial."
+    },
+    "onChange": {
+      "type": "function",
+      "description": "Se llama al escribir."
+    },
+    "onClear": {
+      "type": "function",
+      "description": "Se llama al borrar."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "search-field.bg",
+        "search-field.fg",
+        "search-field.placeholder"
+      ]
+    },
+    {
+      "name": "with-text",
+      "tokens": [
+        "search-field.clear-fg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "search-field.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "search-field.bg",
+    "search-field.fg",
+    "search-field.placeholder",
+    "search-field.clear-fg",
+    "search-field.focus-ring",
+    "search-field.height",
+    "search-field.padding-x",
+    "search-field.gap",
+    "search-field.radius",
+    "search-field.icon-size"
+  ],
+  "accessibility": [
+    "role=search en el contenedor y aria-label en el campo.",
+    "Botón borrar con aria-label y 44 pt de área de toque.",
+    "Placeholder con contraste AA sobre el fondo gris.",
+    "44 pt de alto."
+  ],
+  "examples": {
+    "do": [
+      "<SearchField label=\"Buscar tickets\" placeholder=\"Producto o tienda\" />"
+    ],
+    "dont": [
+      "Usar el placeholder como única explicación de un campo de formulario"
+    ]
+  }
+}

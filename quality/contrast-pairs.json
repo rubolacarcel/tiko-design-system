@@ -217,8 +217,28 @@
       "min": 3
     },
     {
+      "fg": "color.content.default",
+      "bg": "color.control.segment",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.danger",
+      "bg": "color.surface.bar",
+      "min": 4.5
+    },
+    {
       "fg": "color.content.brand",
       "bg": "color.action.secondary",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.field-muted",
+      "bg": "color.surface.field",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.default",
+      "bg": "color.surface.field",
       "min": 4.5
     }
   ]

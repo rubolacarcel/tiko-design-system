@@ -1,0 +1,56 @@
+import type { HTMLAttributes, ReactNode } from "react";
+import { X } from "lucide-react";
+import { cn } from "../../lib/cn";
+
+export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
+  /** Título corto: qué ha pasado. */
+  title: string;
+  /** Detalle en una o dos líneas. */
+  message?: string;
+  /** Elemento a la izquierda: un icono o un BrandLogo pequeño. */
+  leading?: ReactNode;
+  /** Botón de acción a la derecha (por ejemplo, "Ver"). */
+  action?: { label: string; onClick: () => void };
+  /** Si se da, aparece el botón cerrar. */
+  onDismiss?: () => void;
+  /** urgent: lo anuncian los lectores de pantalla al momento (role=alert). Úsalo solo si hay que actuar ya. */
+  urgent?: boolean;
+}
+
+/**
+ * Aviso tipo banner de iOS: una tarjeta flotante que informa de algo sin interrumpir
+ * (garantía a punto de caducar, ticket guardado). La pantalla decide dónde va, normalmente arriba.
+ */
+export function Banner({ title, message, leading, action, onDismiss, urgent = false, className, ...props }: BannerProps) {
+  const button = cn(
+    "inline-flex h-(--banner-button-size) min-w-(--banner-button-size) shrink-0 items-center justify-center cursor-pointer select-none rounded-(--banner-radius)",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--banner-focus-ring)",
+  );
+  return (
+    <div
+      role={urgent ? "alert" : "status"}
+      className={cn(
+        "flex items-center gap-(--banner-gap) p-(--banner-padding) ps-(--banner-gap)",
+        "rounded-(--banner-radius) border border-(color:--banner-edge) bg-(--banner-bg) backdrop-blur-(--banner-blur) shadow-(--banner-shadow)",
+        className,
+      )}
+      {...props}
+    >
+      {leading && <span className="inline-flex shrink-0 items-center">{leading}</span>}
+      <div className="flex min-w-none flex-1 flex-col">
+        <p className="text-title-sm text-(color:--banner-title-fg)">{title}</p>
+        {message && <p className="text-body-sm text-(color:--banner-message-fg)">{message}</p>}
+      </div>
+      {action && (
+        <button type="button" onClick={action.onClick} className={cn(button, "text-label text-(color:--banner-action-fg)")}>
+          {action.label}
+        </button>
+      )}
+      {onDismiss && (
+        <button type="button" aria-label="Cerrar aviso" onClick={onDismiss} className={cn(button, "text-(color:--banner-close-fg)")}>
+          <X aria-hidden="true" className="size-(--banner-icon-size)" />
+        </button>
+      )}
+    </div>
+  );
+}

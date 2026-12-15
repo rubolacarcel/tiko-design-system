@@ -1,0 +1,136 @@
+{
+  "$schema": "./_schema.json",
+  "id": "alert",
+  "name": "Alert",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/alert/Alert.tsx",
+  "story": "src/components/alert/Alert.stories.tsx",
+  "purpose": "Alerta de iOS: interrumpe para confirmar algo importante (eliminar un ticket) o avisar de un error que hay que atender.",
+  "whenNotToUse": [
+    "Para elegir entre varias acciones sobre algo: usa ActionSheet.",
+    "Para avisar sin interrumpir: usa Banner."
+  ],
+  "anatomy": [
+    {
+      "part": "scrim",
+      "description": "Velo detrás."
+    },
+    {
+      "part": "title",
+      "description": "Título."
+    },
+    {
+      "part": "message",
+      "description": "Mensaje opcional."
+    },
+    {
+      "part": "actions",
+      "description": "Uno a tres botones; con dos, en fila."
+    }
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Abierta (controlado)."
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "Se llama al abrir o cerrar."
+    },
+    "trigger": {
+      "type": "ReactNode",
+      "description": "Elemento que la abre."
+    },
+    "title": {
+      "type": "string",
+      "description": "Título.",
+      "required": true
+    },
+    "message": {
+      "type": "string",
+      "description": "Mensaje."
+    },
+    "actions": {
+      "type": "AlertAction[]",
+      "description": "Botones: { label, style?, onSelect? }. style: default, cancel o destructive.",
+      "values": [
+        "default",
+        "cancel",
+        "destructive"
+      ],
+      "required": true
+    },
+    "container": {
+      "type": "HTMLElement",
+      "description": "Dónde se monta; por defecto el body."
+    }
+  },
+  "states": [
+    {
+      "name": "open",
+      "tokens": [
+        "alert.bg",
+        "alert.blur",
+        "alert.scrim",
+        "alert.shadow",
+        "alert.separator",
+        "alert.title-fg",
+        "alert.message-fg",
+        "alert.action-fg"
+      ]
+    },
+    {
+      "name": "pressed",
+      "tokens": [
+        "alert.bg-pressed"
+      ]
+    },
+    {
+      "name": "destructive",
+      "tokens": [
+        "alert.destructive-fg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "alert.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "alert.bg",
+    "alert.blur",
+    "alert.bg-pressed",
+    "alert.scrim",
+    "alert.separator",
+    "alert.title-fg",
+    "alert.message-fg",
+    "alert.action-fg",
+    "alert.destructive-fg",
+    "alert.focus-ring",
+    "alert.shadow",
+    "alert.radius",
+    "alert.padding",
+    "alert.gap",
+    "alert.margin",
+    "alert.action-height",
+    "alert.max-width"
+  ],
+  "accessibility": [
+    "Basada en Radix AlertDialog: role=alertdialog, foco atrapado; el foco empieza en el botón cancel.",
+    "Título y mensaje enlazados con aria-labelledby y aria-describedby.",
+    "Botones de 44 pt de alto.",
+    "El botón destructivo se distingue por color y texto."
+  ],
+  "examples": {
+    "do": [
+      "<Alert title=\"¿Eliminar este ticket?\" message=\"Perderás la foto y los avisos.\" actions={[{ label: \"Cancelar\", style: \"cancel\" }, { label: \"Eliminar\", style: \"destructive\", onSelect: borrar }]} />"
+    ],
+    "dont": [
+      "Alertas para informar de algo que salió bien",
+      "Más de tres botones"
+    ]
+  }
+}
