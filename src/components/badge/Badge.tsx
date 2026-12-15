@@ -31,7 +31,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 export function Badge({ tone, icon, className, children, ...props }: BadgeProps) {
   return (
     <span className={cn(badgeVariants({ tone }), className)} {...props}>
-      {icon && <span className="inline-flex size-icon-sm" aria-hidden="true">{icon}</span>}
+      {icon && <span className="inline-flex size-icon-sm shrink-0 *:size-full" aria-hidden="true">{icon}</span>}
       {children}
     </span>
   );

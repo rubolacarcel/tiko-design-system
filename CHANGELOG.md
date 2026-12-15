@@ -2,6 +2,11 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.1.1] - 2026-12-15
+
+### Corregido
+- Badge y Button: los iconos ahora se ajustan a su tamaño de token (16 px en Badge, 20 px en Button) y quedan centrados con el texto. Antes se pintaban a 24 px y se salían por abajo.
+
 ## [0.1.0] - 2026-12-15
 
 ### Añadido
