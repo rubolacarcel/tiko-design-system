@@ -21,6 +21,7 @@ import {
   type BadgeTone,
 } from "../../index";
 import { textos } from "./textos";
+import { logos } from "./logos";
 
 /** Datos de una compra para su detalle. Los textos llegan ya en el idioma de la pantalla; fechas y precio, sin formatear. */
 export interface Compra {
@@ -109,7 +110,7 @@ export function DetalleCompra({ compra: dada, onBack, onShare = () => {}, onTick
         <Card>
           <CardHeader>
             <div className="flex items-center gap-inline-md">
-              <BrandLogo name={compra.tienda} size="lg" decorative />
+              <BrandLogo name={compra.tienda} src={logos[compra.tienda]} size="lg" decorative />
               <div className="flex flex-col gap-stack-xs">
                 <CardTitle>{compra.producto}</CardTitle>
                 <CardDescription>

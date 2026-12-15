@@ -38,7 +38,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.control}",
+      "$value": "{radius.pill}",
       "$description": "Radio del botón."
     },
     "primary": {
@@ -63,15 +63,15 @@
     "secondary": {
       "$type": "color",
       "bg": {
-        "$value": "{color.action.secondary}",
+        "$value": "{color.action.tinted}",
         "$description": "Fondo secundario."
       },
       "bg-hover": {
-        "$value": "{color.action.secondary-hover}",
+        "$value": "{color.action.tinted-hover}",
         "$description": "Fondo secundario en hover."
       },
       "fg": {
-        "$value": "{color.content.default}",
+        "$value": "{color.content.brand}",
         "$description": "Texto secundario."
       }
     },

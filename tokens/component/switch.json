@@ -49,7 +49,12 @@
     "thumb-size": {
       "$type": "dimension",
       "$value": "{size.toggle.thumb}",
-      "$description": "Diámetro del círculo; también es su recorrido al encender."
+      "$description": "Diámetro del círculo."
+    },
+    "thumb-travel": {
+      "$type": "dimension",
+      "$value": "{size.toggle.thumb-travel}",
+      "$description": "Recorrido del círculo al encenderse."
     }
   }
 }

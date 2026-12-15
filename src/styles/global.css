@@ -73,3 +73,9 @@
     -webkit-text-size-adjust: 100%;
   }
 }
+
+/* Iconos de lucide-react con trazo más fino, cerca del peso «regular» de SF Symbols.
+   Solo afecta a los que usan el trazo por defecto (2): los que fijan otro grosor lo conservan. */
+svg.lucide[stroke-width="2"] {
+  stroke-width: 1.6;
+}

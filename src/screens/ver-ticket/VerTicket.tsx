@@ -2,6 +2,7 @@
 import { Download } from "lucide-react";
 import { Badge, BottomSheet, BrandLogo, Button, List, ListItem, useFormato, useTextos } from "../../index";
 import { textos } from "./textos";
+import { logos } from "./logos";
 
 export interface VerTicketProps {
   open?: boolean;
@@ -32,7 +33,7 @@ export function VerTicket({ open, onOpenChange, producto, tienda, fecha, precio,
     <BottomSheet open={open} onOpenChange={onOpenChange} container={container} title={pedido ? t.factura : t.ticket} description={`${ticket.tienda} · ${ticket.fecha}`}>
       <div className="flex flex-col gap-stack-lg">
         <div className="flex items-center gap-inline-md">
-          <BrandLogo name={ticket.tienda} size="lg" decorative />
+          <BrandLogo name={ticket.tienda} src={logos[ticket.tienda]} size="lg" decorative />
           <div className="flex flex-col gap-stack-xs">
             <p className="text-title-sm text-content-default">{ticket.tienda}</p>
             <div>

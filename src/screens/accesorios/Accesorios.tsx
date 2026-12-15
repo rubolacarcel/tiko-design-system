@@ -16,6 +16,7 @@ import {
   useTextos,
 } from "../../index";
 import { textos, type Categoria } from "./textos";
+import { logos } from "./logos";
 
 export function Accesorios({ onBack }: { onBack?: () => void }) {
   const t = useTextos(textos);
@@ -45,7 +46,7 @@ export function Accesorios({ onBack }: { onBack?: () => void }) {
               <Card key={a.nombre}>
                 <CardHeader>
                   <div className="flex items-center gap-inline-md">
-                    <BrandLogo name={a.marca} size="md" />
+                    <BrandLogo name={a.marca} src={logos[a.marca]} size="md" />
                     <div className="flex flex-col gap-stack-xs">
                       <CardTitle>{a.nombre}</CardTitle>
                       <CardDescription>

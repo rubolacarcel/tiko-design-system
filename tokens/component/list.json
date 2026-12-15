@@ -43,7 +43,7 @@
     },
     "row-min-height": {
       "$type": "dimension",
-      "$value": "{size.touch.min}",
+      "$value": "{size.row.min}",
       "$description": "Alto mínimo de una fila (44 pt)."
     },
     "padding-x": {

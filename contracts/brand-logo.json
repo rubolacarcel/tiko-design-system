@@ -3,7 +3,7 @@
   "id": "brand-logo",
   "name": "BrandLogo",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/brand-logo/BrandLogo.tsx",
   "story": "src/components/brand-logo/BrandLogo.stories.tsx",
   "purpose": "Muestra el logo de una marca (aseguradora, tienda, fabricante) para que el usuario sepa con quién es una oferta o dónde compró.",
@@ -12,19 +12,61 @@
     "Para el logo de la propia app Tiko en la cabecera."
   ],
   "anatomy": [
-    { "part": "plate", "description": "Placa cuadrada con borde; blanca detrás de la imagen en los dos modos." },
-    { "part": "image", "description": "Logo, ajustado sin recortar (object-contain)." },
-    { "part": "fallback", "description": "Iniciales de la marca si no hay imagen o no carga." }
+    {
+      "part": "plate",
+      "description": "Placa cuadrada con borde; blanca detrás de la imagen en los dos modos."
+    },
+    {
+      "part": "image",
+      "description": "Logo, ajustado sin recortar (object-contain)."
+    },
+    {
+      "part": "fallback",
+      "description": "Iniciales de la marca si no hay imagen o no carga."
+    }
   ],
   "props": {
-    "name": { "type": "string", "description": "Nombre de la marca. Texto alternativo y base de las iniciales.", "required": true },
-    "src": { "type": "string", "description": "URL del logo." },
-    "size": { "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "sm en listas densas, md en tarjetas, lg en cabeceras." },
-    "decorative": { "type": "boolean", "default": false, "description": "true si el nombre de la marca ya aparece como texto al lado." }
+    "name": {
+      "type": "string",
+      "description": "Nombre de la marca. Texto alternativo y base de las iniciales.",
+      "required": true
+    },
+    "src": {
+      "type": "string",
+      "description": "URL del logo."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg"
+      ],
+      "default": "md",
+      "description": "sm en listas densas, md en tarjetas, lg en cabeceras."
+    },
+    "decorative": {
+      "type": "boolean",
+      "default": false,
+      "description": "true si el nombre de la marca ya aparece como texto al lado."
+    }
   },
   "states": [
-    { "name": "image", "tokens": ["brand-logo.bg", "brand-logo.border", "brand-logo.padding"] },
-    { "name": "fallback", "tokens": ["brand-logo.fallback-bg", "brand-logo.fallback-fg"] }
+    {
+      "name": "image",
+      "tokens": [
+        "brand-logo.bg",
+        "brand-logo.border",
+        "brand-logo.padding"
+      ]
+    },
+    {
+      "name": "fallback",
+      "tokens": [
+        "brand-logo.fallback-bg",
+        "brand-logo.fallback-fg"
+      ]
+    }
   ],
   "tokens": [
     "brand-logo.size.sm",
@@ -43,7 +85,11 @@
     "Las iniciales cumplen contraste AA sobre su fondo."
   ],
   "examples": {
-    "do": ["<BrandLogo name=\"Allianz\" src={logoAllianz} />"],
-    "dont": ["<img src={logo} /> suelto sin placa ni texto alternativo"]
+    "do": [
+      "<BrandLogo name=\"Allianz\" src={logoAllianz} />"
+    ],
+    "dont": [
+      "<img src={logo} /> suelto sin placa ni texto alternativo"
+    ]
   }
 }

@@ -3,7 +3,7 @@
   "id": "search-field",
   "name": "SearchField",
   "status": "stable",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source": "src/components/search-field/SearchField.tsx",
   "story": "src/components/search-field/SearchField.stories.tsx",
   "purpose": "Buscador de iOS: campo gris con lupa y botón para borrar. Para buscar tickets, tiendas o productos.",

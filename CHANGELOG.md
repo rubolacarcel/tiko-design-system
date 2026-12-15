@@ -2,6 +2,30 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.18.0] - 2026-12-15
+
+Pase de refinado visual: los componentes se ven más finos y modernos, en la línea de iOS 26. Casi todo sale de los tokens, así que las 12 pantallas cambian sin tocarlas.
+
+### Añadido
+- Primitivos (necesitan aprobación): `color.hairline.light` (separador translúcido de iOS, #3c3c43 al 16 %), `space.7` (28), `space.13` (52), `radius.5` (20), `radius.8` (32), `font.letterSpacing.tighter` (-0.04rem) y `font.letterSpacing.snug` (-0.0125rem).
+- Semánticos: `color.action.tinted` y `color.action.tinted-hover` (fondo azul suave para acciones secundarias, con sus pares de contraste), `typography.label-sm` (15 px, medium, para etiquetas de formulario) y `size.toggle.thumb-travel`.
+- Token de componente `switch.thumb-travel`.
+
+### Cambiado
+- Separadores (`color.line.default` en claro): de gris opaco a línea translúcida, mucho más fina. Afecta a listas, barra de navegación, tarjeta outlined, logos, alertas y action sheets.
+- Radios: controles 8 → 12 px, contenedores (tarjetas, listas, alertas, banners) 16 → 20 px, hojas 24 → 32 px.
+- Sombras más suaves y difusas en los tres niveles de elevación.
+- Tipografía: interletrado negativo en títulos (más en los grandes) y en texto de lectura, como SF Pro.
+- Button 1.1.0: forma de cápsula; `secondary` pasa a ser teñido (texto azul sobre azul suave) en lugar de gris.
+- SegmentedControl 1.1.0 y SearchField 1.2.0: forma de cápsula.
+- TextField 1.1.0 y DatePicker 1.2.0: campo de 48 px y etiqueta más ligera (`label-sm`).
+- Switch 1.1.0: tamaño de iOS (52 × 32) y etiqueta en peso normal. Checkbox 1.1.0: etiqueta en peso normal.
+- BrandLogo 1.1.0: las iniciales sin logo van en azul sobre azul suave y con letra más fina.
+- List 1.1.0: filas de 52 px como mínimo (`size.row.min`, nuevo), con más aire arriba y abajo.
+- Iconos de lucide-react con trazo de 1,6 en lugar de 2 (`global.css`), más cerca de SF Symbols.
+- Pantallas: logos reales de MediaMarkt, Apple, Xiaomi, Fnac, Sony y Samsung (SVG de Simple Icons, CC0) en Mis compras, Detalle, Ticket original, Avisos y Accesorios. Amazon, El Corte Inglés y PcComponentes siguen con iniciales.
+- TabBar 1.2.0: material Liquid Glass. Fondo más translúcido (`color.surface.glass`), desenfoque más fuerte (`blur.glass`), borde luminoso (`color.line.glass`), brillo interior (`elevation.glass`) y pestaña activa como píldora de cristal (`color.action.glass-selected`). Primitivos nuevos: `color.glass.*`, `shadow.glass` y `blur.30`.
+
 ## [0.17.0] - 2026-12-15
 
 ### Añadido

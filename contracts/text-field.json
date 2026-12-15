@@ -3,7 +3,7 @@
   "id": "text-field",
   "name": "TextField",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/text-field/TextField.tsx",
   "story": "src/components/text-field/TextField.stories.tsx",
   "purpose": "Campo para escribir un dato de una línea, con etiqueta, ayuda y error.",

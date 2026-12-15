@@ -255,6 +255,16 @@
       "fg": "color.media.detected",
       "bg": "color.media.backdrop",
       "min": 3
+    },
+    {
+      "fg": "color.content.brand",
+      "bg": "color.action.tinted",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.brand",
+      "bg": "color.action.tinted-hover",
+      "min": 4.5
     }
   ]
 }

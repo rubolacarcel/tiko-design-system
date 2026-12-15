@@ -23,7 +23,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function T
 
   return (
     <div className={cn("flex flex-col gap-(--text-field-gap)", className)}>
-      <Label.Root htmlFor={inputId} className="text-label text-(color:--text-field-label)">
+      <Label.Root htmlFor={inputId} className="text-label-sm text-(color:--text-field-label)">
         {label}
         {required && <span aria-hidden="true"> *</span>}
       </Label.Root>

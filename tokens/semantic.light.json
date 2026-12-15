@@ -38,6 +38,10 @@
       "logo": {
         "$value": "{color.white}",
         "$description": "Placa clara detrás del logo de una marca. Es blanca en los dos modos porque los logos están pensados para fondo claro."
+      },
+      "glass": {
+        "$value": "{color.glass.fill-light}",
+        "$description": "Material Liquid Glass de controles flotantes (barra de pestañas). Muy translúcido: siempre con blur.glass."
       }
     },
     "content": {
@@ -84,7 +88,7 @@
     },
     "line": {
       "default": {
-        "$value": "{color.gray.400}",
+        "$value": "{color.hairline.light}",
         "$description": "Bordes y separadores finos (separator de iOS)."
       },
       "raised": {
@@ -102,6 +106,10 @@
       "danger": {
         "$value": "{color.red.600}",
         "$description": "Borde de un control con error."
+      },
+      "glass": {
+        "$value": "{color.glass.edge-light}",
+        "$description": "Borde luminoso del material Liquid Glass."
       }
     },
     "action": {
@@ -124,6 +132,14 @@
       "secondary-hover": {
         "$value": "{color.gray.300}",
         "$description": "Acción secundaria al pasar el ratón o pulsada."
+      },
+      "tinted": {
+        "$value": "{color.cobalt.50}",
+        "$description": "Fondo de acciones secundarias teñidas del azul de Tiko (estilo tinted de iOS)."
+      },
+      "tinted-hover": {
+        "$value": "{color.cobalt.100}",
+        "$description": "Fondo de una acción teñida al pasar el puntero o pulsarla."
       },
       "ghost-hover": {
         "$value": "{color.gray.200}",
@@ -148,6 +164,10 @@
       "unselected": {
         "$value": "{color.neutral.500}",
         "$description": "Pista de un switch apagado (3:1 sobre el fondo)."
+      },
+      "glass-selected": {
+        "$value": "{color.glass.tint-light}",
+        "$description": "Píldora del elemento seleccionado sobre Liquid Glass."
       }
     },
     "feedback": {
@@ -336,6 +356,12 @@
         "$description": "Área de toque mínima en móvil (44 px)."
       }
     },
+    "row": {
+      "min": {
+        "$value": "{space.13}",
+        "$description": "Alto mínimo de una fila de lista agrupada (52 pt, como en iOS 26)."
+      }
+    },
     "bar": {
       "nav": {
         "$value": "{space.11}",
@@ -364,16 +390,20 @@
     },
     "toggle": {
       "track-width": {
-        "$value": "{space.11}",
+        "$value": "{space.13}",
         "$description": "Ancho de la pista de un switch (44 px)."
       },
       "track-height": {
-        "$value": "{space.6}",
+        "$value": "{space.8}",
         "$description": "Alto de la pista de un switch (24 px)."
       },
       "thumb": {
-        "$value": "{space.5}",
+        "$value": "{space.7}",
         "$description": "Diámetro del círculo de un switch (20 px)."
+      },
+      "thumb-travel": {
+        "$value": "{space.5}",
+        "$description": "Recorrido del círculo del interruptor al encenderse."
       }
     },
     "logo": {
@@ -398,15 +428,15 @@
   "radius": {
     "$type": "dimension",
     "control": {
-      "$value": "{radius.2}",
+      "$value": "{radius.3}",
       "$description": "Radio de botones, inputs y controles."
     },
     "container": {
-      "$value": "{radius.4}",
+      "$value": "{radius.5}",
       "$description": "Radio de tarjetas y contenedores."
     },
     "sheet": {
-      "$value": "{radius.6}",
+      "$value": "{radius.8}",
       "$description": "Radio superior de bottom sheets y modales."
     },
     "selector": {
@@ -430,7 +460,7 @@
         "fontSize": "{font.size.1000}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.tight}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.tighter}"
       },
       "$description": "Cifra o titular muy grande (34 pt). Máximo uno por pantalla."
     },
@@ -440,7 +470,7 @@
         "fontSize": "{font.size.1000}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.tight}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.tighter}"
       },
       "$description": "Título grande de la barra de navegación de iOS (Large Title, 34 pt)."
     },
@@ -450,7 +480,7 @@
         "fontSize": "{font.size.900}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.tight}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.tight}"
       },
       "$description": "Título destacado dentro del contenido (Title 1, 28 pt)."
     },
@@ -460,7 +490,7 @@
         "fontSize": "{font.size.800}",
         "fontWeight": "{font.weight.bold}",
         "lineHeight": "{font.lineHeight.snug}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.tight}"
       },
       "$description": "Título de sección o de hoja inferior (Title 2, 22 pt)."
     },
@@ -470,7 +500,7 @@
         "fontSize": "{font.size.600}",
         "fontWeight": "{font.weight.semibold}",
         "lineHeight": "{font.lineHeight.snug}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.snug}"
       },
       "$description": "Título de tarjeta, de celda o de barra de navegación compacta (Headline, 17 pt)."
     },
@@ -480,7 +510,7 @@
         "fontSize": "{font.size.600}",
         "fontWeight": "{font.weight.regular}",
         "lineHeight": "{font.lineHeight.snug}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.snug}"
       },
       "$description": "Texto de lectura estándar (Body, 17 pt)."
     },
@@ -500,9 +530,19 @@
         "fontSize": "{font.size.600}",
         "fontWeight": "{font.weight.semibold}",
         "lineHeight": "{font.lineHeight.snug}",
-        "letterSpacing": "{font.letterSpacing.normal}"
+        "letterSpacing": "{font.letterSpacing.snug}"
       },
       "$description": "Etiquetas de botones y controles (17 pt, como los botones de iOS)."
+    },
+    "label-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.400}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Etiqueta encima de un campo de formulario: más ligera que label."
     },
     "footnote": {
       "$value": {
@@ -563,6 +603,10 @@
     "spotlight": {
       "$value": "{shadow.spotlight}",
       "$description": "Oscurece todo lo que rodea a un elemento (el marco del visor de la cámara)."
+    },
+    "glass": {
+      "$value": "{shadow.glass}",
+      "$description": "Elevación del material Liquid Glass (brillo interior + sombra suave)."
     }
   },
   "blur": {
@@ -570,6 +614,10 @@
     "material": {
       "$value": "{blur.20}",
       "$description": "Desenfoque del material translúcido de las barras (backdrop-blur-material)."
+    },
+    "glass": {
+      "$value": "{blur.30}",
+      "$description": "Desenfoque del material Liquid Glass."
     }
   },
   "motion": {
