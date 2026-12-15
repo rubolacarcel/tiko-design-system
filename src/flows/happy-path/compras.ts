@@ -1,5 +1,5 @@
 // Las compras de la demo, con todo lo que enseña su detalle. Coinciden con la lista de «Mis compras».
-import { ps5, type Compra } from "../../screens/detalle-compra/DetalleCompra";
+import { ps5, smartBand, type Compra } from "../../screens/detalle-compra/DetalleCompra";
 
 export interface CompraDemo extends Compra {
   /** Para qué es el seguro, con su artículo («tu PlayStation 5»). */
@@ -25,6 +25,7 @@ export const compras: Record<string, CompraDemo> = {
     para: "tus AirPods Pro",
     numeroTicket: "R1520-0093",
   },
+  "Xiaomi Smart Band 9": { ...smartBand, para: "tu Xiaomi Smart Band 9", numeroTicket: "ES-2512-0417731" },
   "iPhone 16": {
     producto: "iPhone 16",
     corto: "iPhone",

@@ -1,38 +1,68 @@
 // Pantalla 2: revisar los datos que Tiko ha detectado en el ticket antes de guardarlo.
 import { useState } from "react";
-import { ScanText } from "lucide-react";
+import { FileText, Mail, Phone, ScanText } from "lucide-react";
 import { Badge, Button, List, ListItem, NavigationBar, NavigationBarButton, Switch, TextField } from "../../index";
 
-export function RevisarTicket({ onSave, onBack }: { onSave?: () => void; onBack?: () => void }) {
+export interface RevisarTicketProps {
+  /** De dónde viene el ticket: foto de un ticket en papel o captura/PDF de un pedido online. */
+  origen?: "papel" | "online";
+  onSave?: () => void;
+  onBack?: () => void;
+}
+
+// Datos de ejemplo que Tiko lee de cada tipo de ticket (inventados).
+const leido = {
+  papel: { producto: "PlayStation 5 Slim", tienda: "MediaMarkt", fecha: "2025-03-12", precio: "449,99 €", fin: "12 mar 2028" },
+  online: { producto: "Xiaomi Smart Band 9", tienda: "Xiaomi Store", fecha: "2025-12-05", precio: "59,99 €", fin: "5 dic 2028" },
+} as const;
+
+export function RevisarTicket({ origen = "papel", onSave, onBack }: RevisarTicketProps) {
   const [saving, setSaving] = useState(false);
+  const online = origen === "online";
+  const datos = leido[origen];
 
   return (
     <>
       <NavigationBar
         variant="inline"
         title="Revisar ticket"
-        backLabel="Cámara"
+        backLabel={online ? "Compras" : "Cámara"}
         onBack={onBack}
-        actions={<NavigationBarButton label="Volver a escanear" icon={<ScanText />} onClick={onBack} />}
+        actions={online ? undefined : <NavigationBarButton label="Volver a escanear" icon={<ScanText />} onClick={onBack} />}
       />
       <main className="flex flex-1 flex-col gap-stack-lg overflow-auto px-screen-gutter pt-stack-md pb-safe-bottom">
         <div className="flex flex-col gap-stack-sm">
           <div>
-            <Badge tone="success">Datos leídos del ticket</Badge>
+            <Badge tone="success" icon={online ? <FileText /> : undefined}>
+              {online ? "Datos leídos del pedido online" : "Datos leídos del ticket"}
+            </Badge>
           </div>
           <p className="text-body-sm text-content-muted">Comprueba que todo está bien. Puedes corregir cualquier dato.</p>
         </div>
 
         <div className="flex flex-col gap-stack-md">
-          <TextField label="Producto" defaultValue="PlayStation 5 Slim" required />
-          <TextField label="Tienda" defaultValue="MediaMarkt" hint="Detectada por el logo del ticket." />
-          <TextField label="Fecha de compra" type="date" defaultValue="2025-03-12" required />
-          <TextField label="Precio" defaultValue="449,99 €" inputMode="decimal" />
+          <TextField label="Producto" defaultValue={datos.producto} required />
+          <TextField label="Tienda" defaultValue={datos.tienda} hint={online ? "Detectada en la cabecera de la factura." : "Detectada por el logo del ticket."} />
+          <TextField label="Fecha de compra" type="date" defaultValue={datos.fecha} required />
+          <TextField label="Precio" defaultValue={datos.precio} inputMode="decimal" />
+          {online && (
+            <>
+              <TextField label="Número de pedido" defaultValue="ES-2512-0417731" />
+              <TextField label="Número de factura" defaultValue="FES2C000000048213" hint="Te hará falta si reclamas a la tienda." />
+            </>
+          )}
         </div>
+
+        {online && (
+          <List header="Contacto de la tienda" footer="Lo guardamos con la compra para que puedas reclamar si algo falla.">
+            <ListItem leading={<Mail className="size-icon-md text-content-brand" aria-hidden="true" />} title="Correo" subtitle="soporte@xiaomistore.example" />
+            <ListItem leading={<Phone className="size-icon-md text-content-brand" aria-hidden="true" />} title="Teléfono" subtitle="900 000 000" />
+          </List>
+        )}
 
         <List header="Garantía" footer="En España, la garantía legal de un producto nuevo es de 3 años.">
           <ListItem title="Duración" value="3 años" />
-          <ListItem title="Fin de la garantía" value="12 mar 2028" />
+          <ListItem title="Fin de la garantía" value={datos.fin} />
         </List>
 
         <div className="pb-stack-lg">

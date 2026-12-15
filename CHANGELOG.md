@@ -2,6 +2,20 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.13.0] - 2026-12-15
+
+### Añadido
+- Tickets online: al pulsar + en Mis compras, una hoja pregunta si es un ticket en papel (cámara) o la captura o el PDF de un pedido online (pantalla 12, `src/screens/anadir-ticket/`).
+- Revisar datos detectados (`origen="online"`): número de pedido, número de factura y contacto de la tienda.
+- Detalle con garantía: si la compra viene de un pedido online (`compra.pedido`), enseña sus datos y «Reclamar a la tienda» con correo (asunto y cuerpo con pedido y factura ya puestos) y teléfono.
+- Ticket original: con pedido online pasa a «Factura del pedido», con número de pedido y de factura.
+- Pantallas (Storybook → Pantallas) con sus variantes para tickets online: «Revisar datos detectados» y «Detalle con garantía» tienen historias «Ticket en papel» y «Pedido online»; «Ticket original» tiene «Factura del pedido online»; en «Mis compras», + abre la hoja para elegir papel u online. El detalle tiene también «Con seguro contratado».
+- `smartBand`: compra de ejemplo con pedido online, exportada junto a `ps5` en `DetalleCompra.tsx` (la usan las historias y el flujo).
+- Flujo del happy path: reutiliza esas pantallas para la rama online de principio a fin (Xiaomi Smart Band 9, datos inventados).
+
+### Cambiado
+- Mis compras: `ocultar` (lista de compras que aún no se enseñan) sustituye a `conNuevaCompra`.
+
 ## [0.12.0] - 2026-12-15
 
 ### Añadido

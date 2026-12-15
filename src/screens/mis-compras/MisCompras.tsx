@@ -21,6 +21,7 @@ type Filtro = "todos" | "garantia" | "caducados";
 const compras: { producto: string; tienda: string; fecha: string; estado: string; tone: BadgeTone; enGarantia: boolean }[] = [
   { producto: "PlayStation 5 Slim", tienda: "MediaMarkt", fecha: "12 mar 2025", estado: "Garantía hasta mar 2028", tone: "success", enGarantia: true },
   { producto: "AirPods Pro", tienda: "Apple Store", fecha: "3 ene 2024", estado: "Caduca en 19 días", tone: "warning", enGarantia: true },
+  { producto: "Xiaomi Smart Band 9", tienda: "Xiaomi Store", fecha: "5 dic 2025", estado: "Garantía hasta dic 2028", tone: "success", enGarantia: true },
   { producto: "iPhone 16", tienda: "Amazon", fecha: "20 sep 2025", estado: "Garantía hasta sep 2028", tone: "success", enGarantia: true },
   { producto: "Aspiradora Dyson V15", tienda: "Fnac", fecha: "2 feb 2024", estado: "Garantía hasta feb 2027", tone: "success", enGarantia: true },
   { producto: "Freidora de aire", tienda: "El Corte Inglés", fecha: "8 jun 2021", estado: "Sin garantía", tone: "neutral", enGarantia: false },
@@ -31,17 +32,17 @@ export interface MisComprasProps {
   onOpen?: (producto: string) => void;
   /** Se llama al pulsar «Añadir ticket». */
   onAdd?: () => void;
-  /** false oculta la PlayStation 5 (el ticket que se añade en el flujo del happy path). */
-  conNuevaCompra?: boolean;
+  /** Compras que todavía no se enseñan (las que se añaden en el flujo del happy path). */
+  ocultar?: string[];
 }
 
-export function MisCompras({ onOpen, onAdd, conNuevaCompra = true }: MisComprasProps) {
+export function MisCompras({ onOpen, onAdd, ocultar = [] }: MisComprasProps) {
   const [filtro, setFiltro] = useState<Filtro>("todos");
   const [busqueda, setBusqueda] = useState("");
   const [tab, setTab] = useState("tickets");
 
   const visibles = compras
-    .filter((c) => conNuevaCompra || c.producto !== "PlayStation 5 Slim")
+    .filter((c) => !ocultar.includes(c.producto))
     .filter((c) => (filtro === "todos" ? true : filtro === "garantia" ? c.enGarantia : !c.enGarantia))
     .filter((c) => `${c.producto} ${c.tienda}`.toLowerCase().includes(busqueda.toLowerCase()));
 

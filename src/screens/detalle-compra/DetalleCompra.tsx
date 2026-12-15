@@ -1,6 +1,6 @@
 // Pantalla 4: detalle de una compra con el estado de su garantía.
 import { useState } from "react";
-import { CalendarClock, CircleCheck, Receipt, Share, ShieldCheck, ShieldPlus } from "lucide-react";
+import { CalendarClock, CircleCheck, FileText, Mail, Phone, Receipt, Share, ShieldCheck, ShieldPlus } from "lucide-react";
 import {
   Alert,
   Badge,
@@ -37,6 +37,8 @@ export interface Compra {
   oferta?: { titulo: string; descripcion: string };
   /** Texto del enlace a accesorios. */
   accesorios?: string;
+  /** Si el ticket viene de un pedido online (captura o PDF): sus datos y el contacto de la tienda para reclamar. */
+  pedido?: { numeroPedido: string; numeroFactura: string; vendedor: string; email: string; telefono: string };
 }
 
 export const ps5: Compra = {
@@ -51,6 +53,28 @@ export const ps5: Compra = {
   avisoActivado: true,
   oferta: { titulo: "Protege tu PlayStation", descripcion: "Seguro de daños y líquidos de Allianz desde 4,49 €/mes." },
   accesorios: "Accesorios para tu PS5",
+};
+
+/** Compra de ejemplo que viene de un pedido online (captura o PDF). Datos inventados. */
+export const smartBand: Compra = {
+  producto: "Xiaomi Smart Band 9",
+  corto: "Band 9",
+  tienda: "Xiaomi Store",
+  precio: "59,99 €",
+  fechaCompra: "5 dic 2025",
+  finGarantia: "5 dic 2028",
+  estado: "En garantía · quedan 3 años",
+  tono: "success",
+  avisoActivado: true,
+  oferta: { titulo: "Protege tu pulsera", descripcion: "Pantalla rota, líquidos y robo con Allianz desde 4,49 €/mes." },
+  accesorios: "Correas para tu Smart Band",
+  pedido: {
+    numeroPedido: "ES-2512-0417731",
+    numeroFactura: "FES2C000000048213",
+    vendedor: "Xiaomi Store España",
+    email: "soporte@xiaomistore.example",
+    telefono: "900 000 000",
+  },
 };
 
 export interface DetalleCompraProps {
@@ -109,6 +133,11 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
               <Badge tone={compra.tono} icon={<CalendarClock />}>
                 {compra.estado}
               </Badge>
+              {compra.pedido && (
+                <Badge tone="neutral" icon={<FileText />}>
+                  Pedido online
+                </Badge>
+              )}
               {asegurado && (
                 <Badge tone="info" icon={<ShieldCheck />}>
                   Asegurado con Allianz
@@ -124,8 +153,33 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
           <ListItem title="Aviso de caducidad" value={compra.avisoActivado ? "Activado" : "Desactivado"} />
         </List>
 
+        {compra.pedido && (
+          <>
+            <List header="Pedido online">
+              <ListItem title="Número de pedido" value={compra.pedido.numeroPedido} />
+              <ListItem title="Número de factura" value={compra.pedido.numeroFactura} />
+              <ListItem title="Vendido por" value={compra.pedido.vendedor} />
+              <ListItem title="Pago" value="Pagado" />
+            </List>
+            <List header="Reclamar a la tienda" footer="El correo ya lleva el número de pedido y el de factura.">
+              <ListItem
+                leading={<Mail className="size-icon-md text-content-brand" aria-hidden="true" />}
+                title="Escribir a la tienda"
+                subtitle={compra.pedido.email}
+                href={`mailto:${compra.pedido.email}?subject=${encodeURIComponent(`Reclamación del pedido ${compra.pedido.numeroPedido}`)}&body=${encodeURIComponent(`Hola:\n\nTengo un problema con ${compra.producto} (pedido ${compra.pedido.numeroPedido}, factura ${compra.pedido.numeroFactura}), comprado el ${compra.fechaCompra} y en garantía hasta el ${compra.finGarantia}.\n\n`)}`}
+              />
+              <ListItem
+                leading={<Phone className="size-icon-md text-content-brand" aria-hidden="true" />}
+                title="Llamar"
+                subtitle={compra.pedido.telefono}
+                href={`tel:${compra.pedido.telefono.replaceAll(" ", "")}`}
+              />
+            </List>
+          </>
+        )}
+
         <List header="Ticket">
-          <ListItem leading={<Receipt className="size-icon-md text-content-brand" aria-hidden="true" />} title="Ver ticket original" onClick={onTicket} />
+          <ListItem leading={<Receipt className="size-icon-md text-content-brand" aria-hidden="true" />} title={compra.pedido ? "Ver factura del pedido" : "Ver ticket original"} onClick={onTicket} />
           <ListItem leading={<Share className="size-icon-md text-content-brand" aria-hidden="true" />} title="Compartir ticket" onClick={onShare} />
         </List>
 
