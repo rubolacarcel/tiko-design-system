@@ -74,9 +74,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 
   return (
     <button ref={ref} type="button" className={classes} disabled={isDisabled} aria-busy={loading || undefined} {...props}>
-      {loading ? <Spinner size="sm" inheritColor label="Cargando" /> : iconStart && <span className="inline-flex size-icon-md" aria-hidden="true">{iconStart}</span>}
+      {loading ? <Spinner size="sm" inheritColor label="Cargando" /> : iconStart && <span className="inline-flex size-icon-md shrink-0 *:size-full" aria-hidden="true">{iconStart}</span>}
       {children}
-      {!loading && iconEnd && <span className="inline-flex size-icon-md" aria-hidden="true">{iconEnd}</span>}
+      {!loading && iconEnd && <span className="inline-flex size-icon-md shrink-0 *:size-full" aria-hidden="true">{iconEnd}</span>}
     </button>
   );
 });
