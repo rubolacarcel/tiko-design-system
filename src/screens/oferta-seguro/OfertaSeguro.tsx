@@ -28,23 +28,27 @@ type Plan = PlanSeguro;
 export const planesSeguro = planes;
 
 export interface OfertaSeguroProps {
+  /** Para qué es el seguro, con su artículo: «tu PlayStation 5», «tus AirPods Pro». */
+  para?: string;
+  /** Texto del botón atrás (el nombre corto de la compra). */
+  backLabel?: string;
   onBack?: () => void;
   /** Se llama al pulsar «Contratar» con la duración elegida. Si se da, la pantalla no se queda cargando: sigue la hoja de pago. */
   onContract?: (plan: PlanSeguro) => void;
 }
 
-export function OfertaSeguro({ onBack, onContract }: OfertaSeguroProps) {
+export function OfertaSeguro({ para = "tu PlayStation 5", backLabel = "PS5", onBack, onContract }: OfertaSeguroProps) {
   const [plan, setPlan] = useState<Plan>("1");
   const [contratando, setContratando] = useState(false);
 
   return (
     <>
-      <NavigationBar variant="inline" title="Seguro" backLabel="PS5" onBack={onBack} />
+      <NavigationBar variant="inline" title="Seguro" backLabel={backLabel} onBack={onBack} />
       <main className="flex flex-1 flex-col gap-stack-lg overflow-auto px-screen-gutter pt-stack-md pb-safe-bottom">
         <Card>
           <CardHeader>
             <div className="flex flex-col gap-stack-xs">
-              <CardTitle>Protección total para tu PlayStation 5</CardTitle>
+              <CardTitle>Protección total para {para}</CardTitle>
               <CardDescription>Allianz · Daños, líquidos y robo</CardDescription>
             </div>
             <BrandLogo name="Allianz" src="./logos/allianz.png" size="lg" />

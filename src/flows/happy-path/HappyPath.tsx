@@ -1,6 +1,6 @@
 // Flujo navegable del happy path de Tiko: abrir la app, añadir un ticket y contratar un seguro.
 // No es una pantalla nueva: encadena las pantallas de src/screens/ dentro del marco del iPhone,
-// y al lado enseña en qué paso estás y qué tocar. Es material de demostración, como IPhoneFrame.
+// y al lado enseña en qué paso estás y qué tocar. Desde la lista también se puede abrir cualquier compra guardada. Es material de demostración, como IPhoneFrame.
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
 import { Button } from "../../index";
@@ -11,23 +11,39 @@ import { RevisarTicket } from "../../screens/revisar-ticket/RevisarTicket";
 import { DetalleCompra } from "../../screens/detalle-compra/DetalleCompra";
 import { OfertaSeguro, type PlanSeguro } from "../../screens/oferta-seguro/OfertaSeguro";
 import { PagoSeguro } from "../../screens/pago-seguro/PagoSeguro";
+import { VerTicket } from "../../screens/ver-ticket/VerTicket";
 import { SeguroContratado } from "../../screens/seguro-contratado/SeguroContratado";
+import { compras } from "./compras";
 
-export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado";
+export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver";
+
+const NUEVA = "PlayStation 5 Slim";
 
 const pasos: { id: PasoHappyPath; nombre: string; toca: string }[] = [
-  { id: "inicio", nombre: "Abres Tiko", toca: "Pulsa + (arriba a la derecha) para añadir un ticket." },
+  { id: "inicio", nombre: "Abres Tiko", toca: "Pulsa + (arriba a la derecha) para añadir un ticket. También puedes tocar una compra para ver qué hay dentro." },
   { id: "escanear", nombre: "Escaneas el ticket", toca: "Pulsa el disparador blanco de abajo." },
   { id: "revisar", nombre: "Revisas los datos detectados", toca: "Pulsa «Guardar ticket», abajo del todo." },
-  { id: "guardado", nombre: "Ves la compra con su garantía", toca: "Baja hasta «Protege tu PlayStation» y pulsa «Ver seguro»." },
+  { id: "guardado", nombre: "Ves la compra con su garantía", toca: "Baja hasta la tarjeta de Allianz y pulsa «Ver seguro». También puedes pulsar «Ver ticket original»." },
   { id: "oferta", nombre: "Eliges el seguro", toca: "Elige 1 o 2 años y pulsa «Contratar»." },
   { id: "pago", nombre: "Confirmas y pagas", toca: "Marca «Acepto las condiciones» y pulsa «Pagar»." },
   { id: "contratado", nombre: "Seguro contratado", toca: "Pulsa «Volver a mi compra»." },
-  { id: "asegurado", nombre: "Tu compra, ya asegurada", toca: "Fin del recorrido. Pulsa «Compras» para volver al inicio." },
+  { id: "asegurado", nombre: "Tu compra, ya asegurada", toca: "Fin del recorrido. Pulsa «Compras»: la PS5 ya está en tu lista y puedes abrirla cuando quieras." },
 ];
+
+const verCompra = {
+  nombre: "Ves una compra que ya tenías",
+  toca: "Mira su garantía, pulsa «Ver ticket original» o «Ver seguro». Pulsa «Compras» para volver a la lista.",
+};
 
 export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyPath }) {
   const [paso, setPaso] = useState<PasoHappyPath>(pasoInicial);
+  // Compra que se está viendo, si la nueva ya se ha guardado y qué compras tienen seguro.
+  const [compraId, setCompraId] = useState(NUEVA);
+  const [nuevaGuardada, setNuevaGuardada] = useState(false);
+  const [aseguradas, setAseguradas] = useState<string[]>([]);
+  const [ticket, setTicket] = useState(false);
+  // Desde qué detalle se llegó a la oferta, para volver a él.
+  const [origen, setOrigen] = useState<PasoHappyPath>("guardado");
   const app = useRef<HTMLDivElement>(null);
   // Cada pantalla empieza arriba del todo, como al navegar en el móvil.
   useEffect(() => {
@@ -41,53 +57,119 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
   const reiniciar = () => {
     setVuelta((v) => v + 1);
     setPlan("1");
+    setCompraId(NUEVA);
+    setNuevaGuardada(false);
+    setAseguradas([]);
+    setTicket(false);
     setPaso("inicio");
   };
+  const compra = compras[compraId];
   const actual = pasos.findIndex((p) => p.id === paso);
-  const asegurada = paso === "asegurado";
+  const info = actual >= 0 ? pasos[actual] : verCompra;
+  const enDetalle = paso === "guardado" || paso === "asegurado" || paso === "ver";
+  const aviso =
+    paso === "guardado"
+      ? { title: "Ticket guardado", message: "Te avisaremos antes de que caduque la garantía." }
+      : paso === "asegurado"
+        ? { title: "Seguro activado", message: `Protección total de Allianz para ${compra.para}.` }
+        : undefined;
 
   return (
     <div className="flex flex-wrap items-start gap-stack-xl">
       <IPhoneFrame statusBar={paso === "escanear" ? "light" : "auto"}>
         {(screen) => (
           <div key={vuelta} ref={app} className="flex min-h-none flex-1 flex-col">
-            {paso === "inicio" && <MisCompras conNuevaCompra={false} onAdd={() => ir("escanear")} />}
-            {paso === "escanear" && <EscanearTicket onClose={() => ir("inicio")} onScanned={() => ir("revisar", 1000)} />}
-            {paso === "revisar" && <RevisarTicket onBack={() => ir("escanear")} onSave={() => ir("guardado", 800)} />}
-            {(paso === "guardado" || paso === "asegurado") && (
-              <DetalleCompra
-                key={paso}
-                container={screen}
-                asegurado={asegurada}
-                aviso={asegurada ? { title: "Seguro activado", message: "Tu PS5 está protegida con Allianz." } : { title: "Ticket guardado", message: "Te avisaremos antes de que caduque la garantía." }}
-                onBack={() => (asegurada ? reiniciar() : ir("inicio"))}
-                onOffer={() => ir("oferta")}
+            {paso === "inicio" && (
+              <MisCompras
+                conNuevaCompra={nuevaGuardada}
+                onAdd={() => {
+                  setCompraId(NUEVA);
+                  ir("escanear");
+                }}
+                onOpen={(producto) => {
+                  if (!compras[producto]) return;
+                  setCompraId(producto);
+                  ir("ver");
+                }}
               />
+            )}
+            {paso === "escanear" && <EscanearTicket onClose={() => ir("inicio")} onScanned={() => ir("revisar", 1000)} />}
+            {paso === "revisar" && (
+              <RevisarTicket
+                onBack={() => ir("escanear")}
+                onSave={() => {
+                  setNuevaGuardada(true);
+                  ir("guardado", 800);
+                }}
+              />
+            )}
+            {enDetalle && (
+              <>
+                <DetalleCompra
+                  key={`${paso}-${compraId}`}
+                  compra={compra}
+                  container={screen}
+                  asegurado={aseguradas.includes(compraId)}
+                  aviso={aviso}
+                  onBack={() => ir("inicio")}
+                  onTicket={() => setTicket(true)}
+                  onOffer={() => {
+                    setOrigen(paso === "ver" ? "ver" : "guardado");
+                    ir("oferta");
+                  }}
+                />
+                <VerTicket
+                  open={ticket}
+                  onOpenChange={setTicket}
+                  container={screen}
+                  producto={compra.producto}
+                  tienda={compra.tienda}
+                  fecha={compra.fechaCompra}
+                  precio={compra.precio}
+                  numero={compra.numeroTicket}
+                />
+              </>
             )}
             {(paso === "oferta" || paso === "pago") && (
               <>
                 <OfertaSeguro
-                  onBack={() => ir("guardado")}
+                  para={compra.para}
+                  backLabel={compra.corto}
+                  onBack={() => ir(origen)}
                   onContract={(p) => {
                     setPlan(p);
                     ir("pago");
                   }}
                 />
-                <PagoSeguro open={paso === "pago"} onOpenChange={(open) => !open && ir("oferta")} plan={plan} container={screen} onPaid={() => ir("contratado")} />
+                <PagoSeguro
+                  open={paso === "pago"}
+                  onOpenChange={(open) => !open && ir("oferta")}
+                  plan={plan}
+                  para={compra.para}
+                  container={screen}
+                  onPaid={() => ir("contratado")}
+                />
               </>
             )}
-            {paso === "contratado" && <SeguroContratado plan={plan} onDone={() => ir("asegurado")} />}
+            {paso === "contratado" && (
+              <SeguroContratado
+                plan={plan}
+                para={compra.para}
+                onDone={() => {
+                  setAseguradas((a) => [...a, compraId]);
+                  ir("asegurado");
+                }}
+              />
+            )}
           </div>
         )}
       </IPhoneFrame>
 
       <aside aria-label="Pasos del recorrido" className="flex max-w-mobile flex-col gap-stack-md pt-stack-xl">
         <div className="flex flex-col gap-stack-xs">
-          <p className="text-footnote text-content-muted">
-            Paso {actual + 1} de {pasos.length}
-          </p>
-          <h2 className="text-title-lg text-content-default">{pasos[actual].nombre}</h2>
-          <p className="text-body text-content-brand">{pasos[actual].toca}</p>
+          <p className="text-footnote text-content-muted">{actual >= 0 ? `Paso ${actual + 1} de ${pasos.length}` : "Fuera del recorrido principal"}</p>
+          <h2 className="text-title-lg text-content-default">{info.nombre}</h2>
+          <p className="text-body text-content-brand">{info.toca}</p>
         </div>
         <ol className="flex flex-col gap-stack-xs">
           {pasos.map((p, i) => (
