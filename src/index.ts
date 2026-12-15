@@ -9,4 +9,7 @@ export * from "./components/card";
 export * from "./components/brand-logo";
 export * from "./components/navigation-bar";
 export * from "./components/tab-bar";
+export * from "./components/list";
+export * from "./components/bottom-sheet";
+export * from "./components/action-sheet";
 export { cn } from "./lib/cn";

@@ -1,0 +1,90 @@
+{
+  "$description": "Capa 3: tokens del componente bottom-sheet. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "bottom-sheet": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Fondo de la hoja."
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.surface.scrim}",
+      "$description": "Velo detrás de la hoja."
+    },
+    "grabber": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Asa superior."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Título."
+    },
+    "description-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Descripción bajo el título."
+    },
+    "close-bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary}",
+      "$description": "Fondo del botón cerrar."
+    },
+    "close-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Icono del botón cerrar."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}",
+      "$description": "Radio de las esquinas superiores."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}",
+      "$description": "Sombra de la hoja."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno interno."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.md}",
+      "$description": "Separación entre cabecera y contenido."
+    },
+    "grabber-width": {
+      "$type": "dimension",
+      "$value": "{size.grabber.width}",
+      "$description": "Ancho del asa."
+    },
+    "grabber-height": {
+      "$type": "dimension",
+      "$value": "{size.grabber.height}",
+      "$description": "Alto del asa."
+    },
+    "close-size": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Área de toque del botón cerrar."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "Icono del botón cerrar."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{container.mobile}",
+      "$description": "Ancho máximo en pantallas grandes."
+    }
+  }
+}

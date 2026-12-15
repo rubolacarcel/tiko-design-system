@@ -1,0 +1,126 @@
+{
+  "$schema": "./_schema.json",
+  "id": "bottom-sheet",
+  "name": "BottomSheet",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/bottom-sheet/BottomSheet.tsx",
+  "story": "src/components/bottom-sheet/BottomSheet.stories.tsx",
+  "purpose": "Hoja inferior de iOS para una tarea corta sin salir de la pantalla: elegir una opción, filtrar, ver un detalle o una oferta.",
+  "whenNotToUse": [
+    "Para elegir qué hacer con algo (compartir, eliminar): usa ActionSheet.",
+    "Para un flujo largo de varios pasos: usa una pantalla nueva."
+  ],
+  "anatomy": [
+    {
+      "part": "scrim",
+      "description": "Velo oscuro detrás; pulsarlo cierra."
+    },
+    {
+      "part": "grabber",
+      "description": "Asa decorativa arriba."
+    },
+    {
+      "part": "title",
+      "description": "Título (nombre del diálogo)."
+    },
+    {
+      "part": "description",
+      "description": "Frase opcional bajo el título."
+    },
+    {
+      "part": "close",
+      "description": "Botón cerrar con icono X."
+    },
+    {
+      "part": "content",
+      "description": "Contenido libre, con scroll si no cabe."
+    }
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Abierta (controlado)."
+    },
+    "defaultOpen": {
+      "type": "boolean",
+      "description": "Estado inicial."
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "Se llama al abrir o cerrar."
+    },
+    "trigger": {
+      "type": "ReactNode",
+      "description": "Elemento que la abre."
+    },
+    "title": {
+      "type": "string",
+      "description": "Título; obligatorio para accesibilidad.",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Frase bajo el título."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Contenido."
+    },
+    "container": {
+      "type": "HTMLElement",
+      "description": "Dónde se monta; por defecto el body."
+    }
+  },
+  "states": [
+    {
+      "name": "open",
+      "tokens": [
+        "bottom-sheet.bg",
+        "bottom-sheet.scrim",
+        "bottom-sheet.shadow",
+        "bottom-sheet.grabber"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "bottom-sheet.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "bottom-sheet.bg",
+    "bottom-sheet.scrim",
+    "bottom-sheet.grabber",
+    "bottom-sheet.title-fg",
+    "bottom-sheet.description-fg",
+    "bottom-sheet.close-bg",
+    "bottom-sheet.close-fg",
+    "bottom-sheet.focus-ring",
+    "bottom-sheet.radius",
+    "bottom-sheet.shadow",
+    "bottom-sheet.padding",
+    "bottom-sheet.gap",
+    "bottom-sheet.grabber-width",
+    "bottom-sheet.grabber-height",
+    "bottom-sheet.close-size",
+    "bottom-sheet.icon-size",
+    "bottom-sheet.max-width"
+  ],
+  "accessibility": [
+    "Basada en Radix Dialog: role=dialog, foco atrapado, Escape y velo cierran, el foco vuelve al disparador.",
+    "Título obligatorio, enlazado con aria-labelledby.",
+    "Botón cerrar con aria-label y 44 pt de área de toque.",
+    "Sin animación si el sistema pide reducir movimiento."
+  ],
+  "examples": {
+    "do": [
+      "<BottomSheet title=\"Seguro de daños\" trigger={<Button>Ver planes</Button>}>…</BottomSheet>"
+    ],
+    "dont": [
+      "Una hoja que abre otra hoja",
+      "Hoja sin título"
+    ]
+  }
+}

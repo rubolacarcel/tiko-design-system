@@ -2,6 +2,16 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.4.0] - 2026-12-15
+
+### Añadido
+- List y ListItem (`draft`): lista agrupada de iOS (como Ajustes) con cabecera, pie, iconos o logos, valor a la derecha, chevron y fila destructiva.
+- BottomSheet (`draft`): hoja inferior sobre Radix Dialog, con asa, título, cerrar y contenido libre.
+- ActionSheet (`draft`): acciones de iOS con Cancelar aparte, sobre Radix AlertDialog.
+- Tokens semánticos `color.surface.scrim`, `size.grabber.width/height` y `space.none` (para pegar elementos fijos a los bordes: `inset-none`).
+- Animaciones `animate-sheet-in` y `animate-fade-in` (desactivadas si el sistema pide reducir movimiento).
+- `IPhoneFrame` acepta una función como hijo para abrir hojas dentro del marco (`container`).
+
 ## [0.3.0] - 2026-12-15
 
 Tiko pasa a ser una app de iOS (ADR 0005). Cambia el aspecto de todos los componentes.

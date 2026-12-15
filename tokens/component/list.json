@@ -1,0 +1,75 @@
+{
+  "$description": "Capa 3: tokens del componente list. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "list": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Fondo del grupo de filas."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{color.action.secondary-hover}",
+      "$description": "Fondo de una fila pulsable mientras se pulsa."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Separador entre filas; empieza donde empieza el texto."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Texto principal de la fila."
+    },
+    "secondary-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Subtítulo, valor a la derecha, chevron, cabecera y pie de sección."
+    },
+    "destructive-fg": {
+      "$type": "color",
+      "$value": "{color.content.danger}",
+      "$description": "Texto de una fila destructiva (Eliminar ticket)."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco de una fila pulsable."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$description": "Radio del grupo."
+    },
+    "row-min-height": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Alto mínimo de una fila (44 pt)."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Margen lateral de las filas, la cabecera y el pie."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Relleno vertical de una fila."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Separación entre elementos de una fila."
+    },
+    "section-gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.sm}",
+      "$description": "Separación entre la cabecera, el grupo y el pie."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "Tamaño del chevron."
+    }
+  }
+}

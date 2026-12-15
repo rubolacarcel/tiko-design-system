@@ -1,0 +1,153 @@
+{
+  "$schema": "./_schema.json",
+  "id": "list",
+  "name": "List",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/list/List.tsx",
+  "story": "src/components/list/List.stories.tsx",
+  "purpose": "Lista agrupada de iOS, como en Ajustes: una sección con cabecera, filas en un bloque redondeado y pie. Para ajustes, detalles de un ticket y menús de navegación.",
+  "whenNotToUse": [
+    "Para mostrar productos con imagen y acciones: usa Card.",
+    "Para una sola acción: usa Button."
+  ],
+  "anatomy": [
+    {
+      "part": "header",
+      "description": "Cabecera de la sección (footnote, gris)."
+    },
+    {
+      "part": "group",
+      "description": "Bloque redondeado con las filas."
+    },
+    {
+      "part": "item",
+      "description": "ListItem: leading, título, subtítulo, valor, trailing y chevron."
+    },
+    {
+      "part": "separator",
+      "description": "Línea fina entre filas, desde el texto."
+    },
+    {
+      "part": "footer",
+      "description": "Nota bajo la sección."
+    }
+  ],
+  "props": {
+    "header": {
+      "type": "string",
+      "description": "Cabecera de la sección."
+    },
+    "footer": {
+      "type": "string",
+      "description": "Pie de la sección."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Filas ListItem.",
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "description": "ListItem: texto principal.",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "ListItem: segunda línea."
+    },
+    "leading": {
+      "type": "ReactNode",
+      "description": "ListItem: icono o BrandLogo a la izquierda."
+    },
+    "value": {
+      "type": "string",
+      "description": "ListItem: dato corto a la derecha."
+    },
+    "trailing": {
+      "type": "ReactNode",
+      "description": "ListItem: elemento a la derecha (Badge)."
+    },
+    "chevron": {
+      "type": "boolean",
+      "description": "ListItem: muestra el chevron. Por defecto, sí si la fila es pulsable."
+    },
+    "destructive": {
+      "type": "boolean",
+      "default": false,
+      "description": "ListItem: acción destructiva, texto rojo centrado."
+    },
+    "onClick": {
+      "type": "function",
+      "description": "ListItem: la fila es un botón."
+    },
+    "href": {
+      "type": "string",
+      "description": "ListItem: la fila es un enlace."
+    },
+    "linkProps": {
+      "type": "object",
+      "description": "ListItem: atributos extra del enlace."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "list.bg",
+        "list.separator",
+        "list.title-fg",
+        "list.secondary-fg"
+      ]
+    },
+    {
+      "name": "pressed",
+      "tokens": [
+        "list.bg-pressed"
+      ]
+    },
+    {
+      "name": "destructive",
+      "tokens": [
+        "list.destructive-fg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "list.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "list.bg",
+    "list.bg-pressed",
+    "list.separator",
+    "list.title-fg",
+    "list.secondary-fg",
+    "list.destructive-fg",
+    "list.focus-ring",
+    "list.radius",
+    "list.row-min-height",
+    "list.padding-x",
+    "list.padding-y",
+    "list.gap",
+    "list.section-gap",
+    "list.icon-size"
+  ],
+  "accessibility": [
+    "Es un <ul> con un <li> por fila; la cabecera es un h2.",
+    "Las filas pulsables son <button> o <a>, de al menos 44 pt de alto y todo el ancho.",
+    "El chevron es decorativo (aria-hidden).",
+    "Texto secundario con contraste AA sobre el fondo de la fila."
+  ],
+  "examples": {
+    "do": [
+      "<List header=\"Garantía\"><ListItem title=\"Tienda\" value=\"MediaMarkt\" /><ListItem title=\"Ver ticket\" onClick={abrir} /></List>"
+    ],
+    "dont": [
+      "Filas con dos acciones distintas",
+      "Una List dentro de una Card"
+    ]
+  }
+}

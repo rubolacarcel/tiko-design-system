@@ -1,0 +1,136 @@
+{
+  "$schema": "./_schema.json",
+  "id": "action-sheet",
+  "name": "ActionSheet",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/action-sheet/ActionSheet.tsx",
+  "story": "src/components/action-sheet/ActionSheet.stories.tsx",
+  "purpose": "Action sheet de iOS: elegir qué hacer con algo (compartir, editar, eliminar un ticket), con un Cancelar aparte.",
+  "whenNotToUse": [
+    "Para contenido o formularios: usa BottomSheet.",
+    "Para confirmar una sola acción sin alternativas: usa una alerta."
+  ],
+  "anatomy": [
+    {
+      "part": "scrim",
+      "description": "Velo oscuro detrás."
+    },
+    {
+      "part": "header",
+      "description": "Título y mensaje en gris (opcional a la vista)."
+    },
+    {
+      "part": "actions",
+      "description": "Acciones separadas por líneas finas; la destructiva en rojo y al final."
+    },
+    {
+      "part": "cancel",
+      "description": "Botón Cancelar en un bloque aparte, en negrita."
+    }
+  ],
+  "props": {
+    "open": {
+      "type": "boolean",
+      "description": "Abierta (controlado)."
+    },
+    "onOpenChange": {
+      "type": "function",
+      "description": "Se llama al abrir o cerrar."
+    },
+    "trigger": {
+      "type": "ReactNode",
+      "description": "Elemento que la abre."
+    },
+    "title": {
+      "type": "string",
+      "description": "Título; obligatorio para accesibilidad.",
+      "required": true
+    },
+    "message": {
+      "type": "string",
+      "description": "Mensaje bajo el título."
+    },
+    "actions": {
+      "type": "ActionSheetAction[]",
+      "description": "Acciones: { label, onSelect, destructive? }.",
+      "required": true
+    },
+    "cancelLabel": {
+      "type": "string",
+      "default": "Cancelar",
+      "description": "Texto del botón cancelar."
+    },
+    "hideTitle": {
+      "type": "boolean",
+      "default": false,
+      "description": "Oculta el título a la vista; sigue para lectores de pantalla."
+    },
+    "container": {
+      "type": "HTMLElement",
+      "description": "Dónde se monta; por defecto el body."
+    }
+  },
+  "states": [
+    {
+      "name": "open",
+      "tokens": [
+        "action-sheet.bg",
+        "action-sheet.blur",
+        "action-sheet.scrim",
+        "action-sheet.separator",
+        "action-sheet.action-fg",
+        "action-sheet.title-fg"
+      ]
+    },
+    {
+      "name": "pressed",
+      "tokens": [
+        "action-sheet.bg-pressed"
+      ]
+    },
+    {
+      "name": "destructive",
+      "tokens": [
+        "action-sheet.destructive-fg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "action-sheet.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "action-sheet.bg",
+    "action-sheet.blur",
+    "action-sheet.bg-pressed",
+    "action-sheet.scrim",
+    "action-sheet.separator",
+    "action-sheet.title-fg",
+    "action-sheet.action-fg",
+    "action-sheet.destructive-fg",
+    "action-sheet.focus-ring",
+    "action-sheet.radius",
+    "action-sheet.margin",
+    "action-sheet.padding",
+    "action-sheet.action-height",
+    "action-sheet.max-width"
+  ],
+  "accessibility": [
+    "Basada en Radix AlertDialog: role=alertdialog, foco atrapado y Escape cierra.",
+    "El foco empieza en Cancelar, la opción segura.",
+    "Cada acción mide 48 pt de alto y todo el ancho.",
+    "La acción destructiva se distingue por color y por posición (la última)."
+  ],
+  "examples": {
+    "do": [
+      "<ActionSheet title=\"Ticket de PlayStation 5\" actions={[{ label: \"Compartir\", onSelect: compartir }, { label: \"Eliminar ticket\", onSelect: borrar, destructive: true }]} />"
+    ],
+    "dont": [
+      "Más de cinco acciones",
+      "Una acción destructiva sin estar la última"
+    ]
+  }
+}
