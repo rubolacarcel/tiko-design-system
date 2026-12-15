@@ -2,6 +2,21 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.4.0] - 2026-12-15
+
+### Cambiado
+- TabBar flotante (petición de Ruben, como Instagram, Slack o N26): cápsula de cristal separada de los bordes, con sombra y contorno, y la pestaña activa en una píldora. Nueva prop `showLabels` para mostrar solo iconos. Va con posición absoluta abajo; el contenido reserva espacio con `pb-screen-tab-bar-clearance` (nuevo token `space.screen.tab-bar-clearance`). `size.bar.tab` pasa a 64 pt. Contrato 0.2.0.
+- TabBar: contadores de avisos más finos (aviso de Ruben). Antes heredaban el tamaño del icono y salían grandes y recortados; ahora miden 16 pt, van en la esquina superior derecha del icono, con cifras centradas y un aro del color del fondo (`tab-bar.badge-ring`, `tab-bar.badge-offset-y`).
+- Badge: radio de 4 px en lugar de 2 px (petición de Ruben). `radius.tag` apunta a `radius.1`.
+
+### Añadido
+- List y ListItem (`draft`): lista agrupada de iOS (como Ajustes) con cabecera, pie, iconos o logos, valor a la derecha, chevron y fila destructiva.
+- BottomSheet (`draft`): hoja inferior sobre Radix Dialog, con asa, título, cerrar y contenido libre.
+- ActionSheet (`draft`): acciones de iOS con Cancelar aparte, sobre Radix AlertDialog.
+- Tokens semánticos `color.surface.scrim`, `size.grabber.width/height` y `space.none` (para pegar elementos fijos a los bordes: `inset-none`).
+- Animaciones `animate-sheet-in` y `animate-fade-in` (desactivadas si el sistema pide reducir movimiento).
+- `IPhoneFrame` acepta una función como hijo para abrir hojas dentro del marco (`container`).
+
 ## [0.3.0] - 2026-12-15
 
 Tiko pasa a ser una app de iOS (ADR 0005). Cambia el aspecto de todos los componentes.

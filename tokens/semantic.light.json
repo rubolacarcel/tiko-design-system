@@ -19,6 +19,10 @@
         "$value": "{color.chrome.light}",
         "$description": "Material translúcido de las barras de navegación y de pestañas. Úsalo siempre con backdrop-blur-material."
       },
+      "scrim": {
+        "$value": "{color.black}",
+        "$description": "Velo detrás de hojas y modales. Se usa con opacity.scrim."
+      },
       "inverse": {
         "$value": "{color.neutral.900}",
         "$description": "Fondo invertido para toasts y tooltips."
@@ -189,6 +193,10 @@
   },
   "space": {
     "$type": "dimension",
+    "none": {
+      "$value": "{space.0}",
+      "$description": "Cero. Para pegar un elemento fijo a los bordes (inset-none, bottom-none)."
+    },
     "inset": {
       "xs": {
         "$value": "{space.1}",
@@ -255,6 +263,10 @@
       "gutter": {
         "$value": "{space.4}",
         "$description": "Margen lateral de una pantalla móvil."
+      },
+      "tab-bar-clearance": {
+        "$value": "{space.20}",
+        "$description": "Espacio libre al final del contenido de una pantalla con TabBar flotante, para que la barra no tape la última fila. Se suma a pb-safe-bottom."
       }
     }
   },
@@ -300,8 +312,18 @@
         "$description": "Alto de la fila de la barra de navegación (44 pt), sin contar la zona segura superior."
       },
       "tab": {
-        "$value": "{space.12}",
-        "$description": "Alto de la barra de pestañas (48 pt, el 49 de iOS ajustado a la escala), sin contar la zona segura inferior."
+        "$value": "{space.16}",
+        "$description": "Alto de la barra de pestañas flotante (64 pt), sin contar la zona segura inferior."
+      }
+    },
+    "grabber": {
+      "width": {
+        "$value": "{space.10}",
+        "$description": "Ancho del asa de una hoja inferior (40 pt)."
+      },
+      "height": {
+        "$value": "{space.1}",
+        "$description": "Alto del asa de una hoja inferior (4 pt)."
       }
     },
     "selector": {
@@ -358,8 +380,8 @@
       "$description": "Radio de checkboxes."
     },
     "tag": {
-      "$value": "{radius.half}",
-      "$description": "Radio de etiquetas cortas como los badges: esquinas casi rectas."
+      "$value": "{radius.1}",
+      "$description": "Radio de etiquetas cortas como los badges: esquinas de 4 px, casi rectas."
     },
     "pill": {
       "$value": "{radius.full}",

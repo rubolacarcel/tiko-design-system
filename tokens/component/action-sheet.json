@@ -1,0 +1,75 @@
+{
+  "$description": "Capa 3: tokens del componente action-sheet. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "action-sheet": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.bar}",
+      "$description": "Material del grupo de acciones y del botón cancelar."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.material}",
+      "$description": "Desenfoque del material."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{color.action.secondary-hover}",
+      "$description": "Fondo de una acción mientras se pulsa."
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.surface.scrim}",
+      "$description": "Velo detrás."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Separador entre acciones."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Título y mensaje."
+    },
+    "action-fg": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Texto de una acción (tint)."
+    },
+    "destructive-fg": {
+      "$type": "color",
+      "$value": "{color.content.danger}",
+      "$description": "Texto de una acción destructiva."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$description": "Radio de los grupos."
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Margen alrededor de la hoja y entre grupos."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno del título y de las acciones."
+    },
+    "action-height": {
+      "$type": "dimension",
+      "$value": "{size.control.lg}",
+      "$description": "Alto de cada acción (48 pt; 57 en iOS, ajustado)."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{container.mobile}",
+      "$description": "Ancho máximo."
+    }
+  }
+}

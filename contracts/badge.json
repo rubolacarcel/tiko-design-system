@@ -14,7 +14,7 @@
   "anatomy": [
     {
       "part": "container",
-      "description": "Etiqueta de color con esquinas casi rectas (2 px)."
+      "description": "Etiqueta de color con esquinas casi rectas (4 px)."
     },
     {
       "part": "icon",

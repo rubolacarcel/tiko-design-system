@@ -21,24 +21,28 @@ export interface TabBarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange
   onValueChange?: (value: string) => void;
   /** Nombre de la navegación para lectores de pantalla. */
   label?: string;
+  /** Muestra el texto bajo cada icono. Sin texto, cada pestaña lleva su nombre como aria-label. */
+  showLabels?: boolean;
 }
 
 /**
- * Barra de pestañas de iOS: navegación entre las secciones principales de la app.
- * Va abajo del todo y respeta la zona segura inferior (indicador de inicio).
+ * Barra de pestañas flotante (estilo iOS 26): una cápsula de cristal sobre el contenido, con la
+ * pestaña activa resaltada en una píldora. Va pegada abajo, dentro de la zona segura inferior.
+ * Flota sobre la pantalla: el contenido debe reservar espacio al final (pb-screen-tab-bar-clearance).
  */
-export function TabBar({ items, value, onValueChange, label = "Secciones", className, ...props }: TabBarProps) {
+export function TabBar({ items, value, onValueChange, label = "Secciones", showLabels = true, className, ...props }: TabBarProps) {
   return (
     <nav
       aria-label={label}
-      className={cn(
-        "shrink-0 pb-safe-bottom px-safe border-t border-(color:--tab-bar-separator)",
-        "bg-(--tab-bar-bg) backdrop-blur-(--tab-bar-blur)",
-        className,
-      )}
+      className={cn("pointer-events-none absolute inset-x-none bottom-none z-30 px-(--tab-bar-margin-x) pb-safe-bottom", className)}
       {...props}
     >
-      <ul className="flex h-(--tab-bar-height) items-stretch">
+      <ul
+        className={cn(
+          "pointer-events-auto flex h-(--tab-bar-height) items-stretch p-(--tab-bar-padding)",
+          "rounded-(--tab-bar-radius) border border-(color:--tab-bar-edge) bg-(--tab-bar-bg) backdrop-blur-(--tab-bar-blur) shadow-(--tab-bar-shadow)",
+        )}
+      >
         {items.map((item) => {
           const selected = item.value === value;
           const count = item.badge && item.badge > 0 ? (item.badge > 99 ? "99+" : String(item.badge)) : null;
@@ -47,29 +51,33 @@ export function TabBar({ items, value, onValueChange, label = "Secciones", class
               <button
                 type="button"
                 aria-current={selected ? "page" : undefined}
+                aria-label={showLabels ? undefined : count ? `${item.label}, ${count} avisos` : item.label}
                 onClick={() => onValueChange?.(item.value)}
                 className={cn(
                   "flex min-w-(--tab-bar-item-min-width) flex-1 flex-col items-center justify-center gap-(--tab-bar-gap) cursor-pointer select-none",
-                  "text-caption-sm text-(color:--tab-bar-item-fg) aria-[current=page]:text-(color:--tab-bar-item-fg-selected)",
+                  "rounded-(--tab-bar-radius) transition-colors duration-(--motion-duration-fast) ease-standard",
+                  "text-caption-sm text-(color:--tab-bar-item-fg)",
+                  "aria-[current=page]:bg-(--tab-bar-item-bg-selected) aria-[current=page]:text-(color:--tab-bar-item-fg-selected) aria-[current=page]:font-semibold",
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(color:--tab-bar-focus-ring)",
                 )}
               >
-                <span className="relative inline-flex size-(--tab-bar-icon-size) *:size-full" aria-hidden="true">
-                  {item.icon}
+                <span className="relative inline-flex size-(--tab-bar-icon-size)" aria-hidden="true">
+                  <span className="inline-flex size-full *:size-full">{item.icon}</span>
                   {count && (
                     <span
                       className={cn(
-                        "absolute bottom-full left-full -translate-x-(--tab-bar-badge-overlap) translate-y-(--tab-bar-badge-overlap) inline-flex items-center justify-center",
+                        "absolute bottom-full left-full -translate-x-(--tab-bar-badge-overlap) translate-y-(--tab-bar-badge-offset-y) inline-flex items-center justify-center",
                         "min-w-(--tab-bar-badge-size) h-(--tab-bar-badge-size) px-(--tab-bar-badge-padding-x) rounded-(--tab-bar-badge-radius)",
-                        "bg-(--tab-bar-badge-bg) text-caption-sm text-(color:--tab-bar-badge-fg)",
+                        "bg-(--tab-bar-badge-bg) text-caption-sm leading-(--tab-bar-badge-size) font-semibold tabular-nums text-(color:--tab-bar-badge-fg)",
+                        "ring-2 ring-(color:--tab-bar-badge-ring)",
                       )}
                     >
                       {count}
                     </span>
                   )}
                 </span>
-                <span>{item.label}</span>
-                {count && <span className="sr-only">, {count} avisos</span>}
+                {showLabels && <span>{item.label}</span>}
+                {showLabels && count && <span className="sr-only">, {count} avisos</span>}
               </button>
             </li>
           );

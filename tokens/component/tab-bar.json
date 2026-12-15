@@ -11,10 +11,30 @@
       "$value": "{blur.material}",
       "$description": "Desenfoque del contenido que pasa por detrás."
     },
-    "separator": {
+    "edge": {
       "$type": "color",
-      "$value": "{color.line.default}",
-      "$description": "Línea fina superior."
+      "$value": "{color.line.raised}",
+      "$description": "Contorno fino de la cápsula: brillo de cristal en claro, borde visible en oscuro."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.floating}",
+      "$description": "Sombra: la barra flota sobre el contenido."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Forma de cápsula de la barra y de la pestaña seleccionada."
+    },
+    "margin-x": {
+      "$type": "dimension",
+      "$value": "{space.screen.gutter}",
+      "$description": "Separación de la barra con los bordes de la pantalla."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Hueco entre el borde de la barra y la píldora de la pestaña seleccionada."
     },
     "item-fg": {
       "$type": "color",
@@ -26,6 +46,11 @@
       "$value": "{color.content.brand}",
       "$description": "Icono y etiqueta de la pestaña seleccionada (tint)."
     },
+    "item-bg-selected": {
+      "$type": "color",
+      "$value": "{color.action.secondary}",
+      "$description": "Píldora detrás de la pestaña seleccionada."
+    },
     "focus-ring": {
       "$type": "color",
       "$value": "{color.line.focus}",
@@ -34,7 +59,7 @@
     "height": {
       "$type": "dimension",
       "$value": "{size.bar.tab}",
-      "$description": "Alto de la barra sin la zona segura inferior."
+      "$description": "Alto de la cápsula (64 pt)."
     },
     "item-min-width": {
       "$type": "dimension",
@@ -79,7 +104,17 @@
     "badge-overlap": {
       "$type": "dimension",
       "$value": "{space.inset.sm}",
-      "$description": "Cuánto se monta el contador sobre la esquina superior derecha del icono."
+      "$description": "Cuánto entra el contador sobre el icono en horizontal (queda en la esquina superior derecha)."
+    },
+    "badge-offset-y": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Desplazamiento vertical del contador: asoma un poco por encima del icono."
+    },
+    "badge-ring": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Aro del color del fondo alrededor del contador, para separarlo del icono."
     }
   }
 }
