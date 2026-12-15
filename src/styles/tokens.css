@@ -80,6 +80,7 @@
   --spacing-control-sm: 32px;
   --spacing-control-md: 44px;
   --spacing-control-lg: 48px;
+  --spacing-control-xl: 52px;
   --spacing-icon-sm: 16px;
   --spacing-icon-md: 20px;
   --spacing-icon-lg: 24px;
@@ -262,7 +263,7 @@
   --brand-logo-fallback-fg: var(--color-content-brand);
   --button-height-sm: var(--spacing-control-sm);
   --button-height-md: var(--spacing-control-md);
-  --button-height-lg: var(--spacing-control-lg);
+  --button-height-lg: var(--spacing-control-xl);
   --button-padding-x-sm: var(--spacing-inline-md);
   --button-padding-x-md: var(--spacing-inset-md);
   --button-padding-x-lg: var(--spacing-inset-lg);
@@ -275,6 +276,15 @@
   --button-secondary-bg: var(--color-action-tinted);
   --button-secondary-bg-hover: var(--color-action-tinted-hover);
   --button-secondary-fg: var(--color-content-brand);
+  --button-gray-bg: var(--color-action-secondary);
+  --button-gray-bg-hover: var(--color-action-secondary-hover);
+  --button-gray-fg: var(--color-content-brand);
+  --button-glass-bg: var(--color-surface-glass);
+  --button-glass-bg-hover: var(--color-action-glass-selected);
+  --button-glass-edge: var(--color-line-glass);
+  --button-glass-fg: var(--color-content-default);
+  --button-glass-shadow: var(--shadow-glass);
+  --button-glass-blur: var(--blur-glass);
   --button-ghost-bg-hover: var(--color-action-ghost-hover);
   --button-ghost-fg: var(--color-content-brand);
   --button-danger-bg: var(--color-action-danger);

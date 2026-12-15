@@ -3,7 +3,7 @@
   "id": "button",
   "name": "Button",
   "status": "stable",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source": "src/components/button/Button.tsx",
   "story": "src/components/button/Button.stories.tsx",
   "purpose": "Lanza una acción: guardar, escanear, confirmar, comprar.",
@@ -36,18 +36,20 @@
   "props": {
     "variant": {
       "type": "enum",
-      "description": "Jerarquía visual.",
+      "description": "Estilo de iOS 26: primary = Filled, secondary = Tinted, gray = Gray, ghost = Plain, glass = Glass (Liquid Glass), danger = Filled destructivo.",
       "values": [
         "primary",
         "secondary",
+        "gray",
         "ghost",
+        "glass",
         "danger"
       ],
       "default": "primary"
     },
     "size": {
       "type": "enum",
-      "description": "Alto del botón. sm solo en escritorio.",
+      "description": "Alto del botón: sm 32 (escritorio o barras, como small de iOS), md 44 (medium con área de toque) y lg 52 (large de iOS).",
       "values": [
         "sm",
         "md",
@@ -146,6 +148,15 @@
     "button.secondary.bg",
     "button.secondary.bg-hover",
     "button.secondary.fg",
+    "button.gray.bg",
+    "button.gray.bg-hover",
+    "button.gray.fg",
+    "button.glass.bg",
+    "button.glass.bg-hover",
+    "button.glass.edge",
+    "button.glass.fg",
+    "button.glass.shadow",
+    "button.glass.blur",
     "button.ghost.bg-hover",
     "button.ghost.fg",
     "button.danger.bg",
@@ -164,11 +175,13 @@
   "examples": {
     "do": [
       "<Button size=\"lg\" fullWidth iconStart={<Camera />}>Escanear ticket</Button>",
-      "<Button variant=\"danger\">Eliminar compra</Button>"
+      "<Button variant=\"danger\">Eliminar compra</Button>",
+      "<Button variant=\"glass\" iconStart={<Flashlight />}>Linterna</Button> (sobre la cámara)"
     ],
     "dont": [
       "<Button className=\"bg-red-500\">…</Button> (colores a mano: usa variant=\"danger\")",
-      "Dos <Button variant=\"primary\"> juntos"
+      "Dos <Button variant=\"primary\"> juntos",
+      "<Button variant=\"glass\"> sobre un fondo liso: el cristal solo luce encima de imágenes"
     ]
   }
 }
