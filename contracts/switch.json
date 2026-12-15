@@ -3,7 +3,7 @@
   "id": "switch",
   "name": "Switch",
   "status": "stable",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source": "src/components/switch/Switch.tsx",
   "story": "src/components/switch/Switch.stories.tsx",
   "purpose": "Enciende o apaga un ajuste que se aplica al instante.",
@@ -21,11 +21,11 @@
     },
     {
       "part": "track",
-      "description": "Pista."
+      "description": "Pista de 64×28: verde encendida, gris apagada, como el interruptor de iOS 26."
     },
     {
       "part": "thumb",
-      "description": "Círculo deslizante."
+      "description": "Bola blanca en forma de cápsula (40×24), como en iOS 26."
     }
   ],
   "props": {
@@ -87,7 +87,8 @@
     "switch.track-width",
     "switch.track-height",
     "switch.thumb-size",
-    "switch.thumb-travel"
+    "switch.thumb-travel",
+    "switch.thumb-width"
   ],
   "accessibility": [
     "Basado en Radix Switch: role=switch y teclado incluidos.",

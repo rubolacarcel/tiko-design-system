@@ -123,6 +123,9 @@
       "unselected": {
         "$value": "{color.gray.600}"
       },
+      "toggle-on": {
+        "$value": "{color.green.500}"
+      },
       "glass-selected": {
         "$value": "{color.glass.tint-dark}"
       }

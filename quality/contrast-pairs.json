@@ -270,6 +270,16 @@
       "fg": "color.action.primary",
       "bg": "color.surface.raised",
       "min": 3
+    },
+    {
+      "fg": "color.action.toggle-on",
+      "bg": "color.surface.default",
+      "min": 3
+    },
+    {
+      "fg": "color.action.toggle-on",
+      "bg": "color.surface.raised",
+      "min": 3
     }
   ]
 }

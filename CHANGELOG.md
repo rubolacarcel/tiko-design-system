@@ -11,6 +11,7 @@ Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantal
 
 ### Añadido
 - List 1.4.0: `ListItem` acepta `meta` (dato pequeño en la línea del título, como la hora), `unread` (punto de no leído y «Sin leer» para lectores de pantalla) y `subtitleLines={2}` (mensaje en dos líneas con «…»). Historia «Avisos» en Storybook.
+- Switch 1.2.0 (petición de Ruben): interruptor de iOS 26. Pista de 64×28 y bola en cápsula de 40×24 (antes 52×32 con bola redonda), verde al encenderse como en iOS. Token semántico nuevo `color.action.toggle-on` (green.500, el verde más cercano al de iOS que cumple 3:1 sobre el fondo) y `size.toggle.thumb-width`; cambian `size.toggle.*` y el token de componente `switch.track-bg-on`. Token de componente nuevo `switch.thumb-width`.
 - Token semántico `size.indicator` (8 px) y tokens de componente `list.meta-gap`, `list.unread` y `list.unread-size`. Par de contraste `action.primary` sobre `surface.raised` (3:1).
 
 ## [0.21.0] - 2026-12-15

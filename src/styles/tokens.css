@@ -43,6 +43,7 @@
   --color-action-disabled: #e5e5ea;
   --color-action-selected: #3c66fb;
   --color-action-unselected: #848a90;
+  --color-action-toggle-on: #32a155;
   --color-action-glass-selected: rgb(0 0 0 / 0.06);
   --color-feedback-success-surface: #d1f9d8;
   --color-feedback-success-content: #005521;
@@ -92,9 +93,10 @@
   --spacing-grabber-width: 40px;
   --spacing-grabber-height: 4px;
   --spacing-selector-md: 20px;
-  --spacing-toggle-track-width: 52px;
-  --spacing-toggle-track-height: 32px;
-  --spacing-toggle-thumb: 28px;
+  --spacing-toggle-track-width: 64px;
+  --spacing-toggle-track-height: 28px;
+  --spacing-toggle-thumb: 24px;
+  --spacing-toggle-thumb-width: 40px;
   --spacing-toggle-thumb-travel: 20px;
   --spacing-logo-sm: 24px;
   --spacing-logo-md: 40px;
@@ -413,7 +415,7 @@
   --spinner-color: var(--color-content-brand);
   --spinner-track: var(--color-line-default);
   --switch-track-bg-off: var(--color-action-unselected);
-  --switch-track-bg-on: var(--color-action-selected);
+  --switch-track-bg-on: var(--color-action-toggle-on);
   --switch-thumb-bg: var(--color-control-thumb);
   --switch-radius: var(--radius-pill);
   --switch-gap: var(--spacing-inline-md);
@@ -422,6 +424,7 @@
   --switch-track-width: var(--spacing-toggle-track-width);
   --switch-track-height: var(--spacing-toggle-track-height);
   --switch-thumb-size: var(--spacing-toggle-thumb);
+  --switch-thumb-width: var(--spacing-toggle-thumb-width);
   --switch-thumb-travel: var(--spacing-toggle-thumb-travel);
   --tab-bar-bg: var(--color-surface-glass);
   --tab-bar-blur: var(--blur-glass);
@@ -502,6 +505,7 @@
   --color-action-disabled: #2c2c2e;
   --color-action-selected: #3c66fb;
   --color-action-unselected: #8e8e93;
+  --color-action-toggle-on: #32a155;
   --color-action-glass-selected: rgb(255 255 255 / 0.12);
   --color-feedback-success-surface: #004014;
   --color-feedback-success-content: #d1f9d8;
