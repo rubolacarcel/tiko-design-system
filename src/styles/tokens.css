@@ -168,7 +168,7 @@
   --action-sheet-bg-pressed: var(--color-action-secondary-hover);
   --action-sheet-scrim: var(--color-surface-scrim);
   --action-sheet-separator: var(--color-line-default);
-  --action-sheet-title-fg: var(--color-content-muted);
+  --action-sheet-title-fg: var(--color-content-default);
   --action-sheet-action-fg: var(--color-content-brand);
   --action-sheet-destructive-fg: var(--color-content-danger);
   --action-sheet-focus-ring: var(--color-line-focus);

@@ -13,6 +13,8 @@ export interface VerTicketProps {
   numero?: string;
   /** Si viene de un pedido online: número de pedido y de factura. */
   pedido?: { numeroPedido: string; numeroFactura: string };
+  /** Todos los artículos del ticket o pedido, si hay más de uno. */
+  articulos?: { producto: string; precio: string }[];
   /** Dónde se abre la hoja (en Storybook, la pantalla del iPhone). */
   container?: HTMLElement | null;
 }
@@ -26,6 +28,7 @@ export function VerTicket({
   precio = "449,99 €",
   numero = "0457-118",
   pedido,
+  articulos,
   container,
 }: VerTicketProps) {
   return (
@@ -51,7 +54,11 @@ export function VerTicket({
             <ListItem title="Número de ticket" value={numero} />
           )}
           <ListItem title="Fecha" value={fecha} />
-          <ListItem title="Artículo" subtitle={producto} value={precio} />
+          {articulos && articulos.length > 1 ? (
+            articulos.map((a, i) => <ListItem key={a.producto} title={`Artículo ${i + 1}`} subtitle={a.producto} value={a.precio} />)
+          ) : (
+            <ListItem title="Artículo" subtitle={producto} value={precio} />
+          )}
           <ListItem title="Pago" value={pedido ? "Pagado online" : "Tarjeta ···4821"} />
         </List>
 

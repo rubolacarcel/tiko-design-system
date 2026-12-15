@@ -124,6 +124,8 @@ export function DatePicker({
       <Label.Root htmlFor={fieldId} className="text-label text-(color:--date-picker-label)">
         {label}
         {required && <span aria-hidden="true"> *</span>}
+        {/* Un botón no admite aria-required: el lector de pantalla lo oye en la etiqueta. */}
+        {required && <span className="sr-only"> (obligatorio)</span>}
       </Label.Root>
       <Dialog.Root open={open} onOpenChange={abrir}>
         <Dialog.Trigger
@@ -131,7 +133,6 @@ export function DatePicker({
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? messageId : undefined}
-          aria-required={required || undefined}
           className={cn(
             "flex h-(--date-picker-field-height) w-full items-center justify-between gap-(--date-picker-gap) px-(--date-picker-field-padding-x) rounded-(--date-picker-field-radius) cursor-pointer",
             "border border-(color:--date-picker-border) bg-(--date-picker-field-bg) text-body text-start",

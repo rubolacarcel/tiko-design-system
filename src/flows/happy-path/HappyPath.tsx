@@ -21,12 +21,12 @@ export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "of
 // Compras que se pueden añadir en el recorrido: la PS5 (ticket en papel) y la Smart Band (pedido online).
 const PAPEL = "PlayStation 5 Slim";
 const ONLINE = "Xiaomi Smart Band 9";
-const NUEVAS = [PAPEL, ONLINE];
+const NUEVAS = [PAPEL, ONLINE, "Xiaomi Redmi Buds 6"];
 
 const pasos: { id: PasoHappyPath; nombre: string; toca: string }[] = [
   { id: "inicio", nombre: "Abres Tiko", toca: "Pulsa + (arriba a la derecha) y elige ticket en papel o pedido online. También puedes tocar una compra para ver qué hay dentro." },
   { id: "escanear", nombre: "Escaneas el ticket (si es de papel)", toca: "Pulsa el disparador blanco de abajo." },
-  { id: "revisar", nombre: "Revisas los datos detectados", toca: "Pulsa «Guardar ticket», abajo del todo." },
+  { id: "revisar", nombre: "Revisas los datos detectados", toca: "Pulsa «Guardar», abajo del todo. Si el pedido trae varios artículos, elige cuáles guardar: cada uno tendrá su ficha." },
   { id: "guardado", nombre: "Ves la compra con su garantía", toca: "Baja hasta la tarjeta de Allianz y pulsa «Ver seguro». Si es un pedido online, verás también sus datos y «Reclamar a la tienda»." },
   { id: "oferta", nombre: "Eliges el seguro", toca: "Elige 1 o 2 años y pulsa «Contratar»." },
   { id: "pago", nombre: "Confirmas y pagas", toca: "Marca «Acepto las condiciones» y pulsa «Pagar»." },
@@ -118,8 +118,9 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                 origen={online ? "online" : "papel"}
                 container={screen}
                 onBack={() => ir(online ? "inicio" : "escanear")}
-                onSave={() => {
-                  setGuardadas((g) => [...g, compraId]);
+                onSave={(productos) => {
+                  setGuardadas((g) => [...g, ...productos]);
+                  if (productos[0]) setCompraId(productos[0]);
                   ir("guardado", 800);
                 }}
               />
@@ -134,6 +135,11 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                   aviso={aviso}
                   onBack={() => ir("inicio")}
                   onTicket={() => setTicket(true)}
+                  onOpenCompra={(producto) => {
+                    if (!compras[producto]) return;
+                    setCompraId(producto);
+                    ir("ver");
+                  }}
                   onOffer={() => {
                     setOrigen(paso === "ver" ? "ver" : "guardado");
                     ir("oferta");
@@ -149,6 +155,13 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                   precio={compra.precio}
                   numero={compra.numeroTicket}
                   pedido={compra.pedido}
+                  articulos={
+                    compra.pedido
+                      ? Object.values(compras)
+                          .filter((c) => c.pedido?.numeroPedido === compra.pedido?.numeroPedido)
+                          .map((c) => ({ producto: c.producto, precio: c.precio }))
+                      : undefined
+                  }
                 />
               </>
             )}

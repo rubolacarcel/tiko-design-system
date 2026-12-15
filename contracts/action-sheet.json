@@ -3,7 +3,7 @@
   "id": "action-sheet",
   "name": "ActionSheet",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "source": "src/components/action-sheet/ActionSheet.tsx",
   "story": "src/components/action-sheet/ActionSheet.stories.tsx",
   "purpose": "Action sheet de iOS: elegir qué hacer con algo (compartir, editar, eliminar un ticket), con un Cancelar aparte.",

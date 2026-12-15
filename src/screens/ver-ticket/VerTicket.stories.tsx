@@ -4,6 +4,11 @@ import { VerTicket } from "./VerTicket";
 import { DetalleCompra, ps5, smartBand } from "../detalle-compra/DetalleCompra";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
 
+const articulosPedido = [
+  { producto: "Xiaomi Smart Band 9", precio: "59,99 €" },
+  { producto: "Xiaomi Redmi Buds 6", precio: "39,99 €" },
+];
+
 const meta = {
   title: "Pantallas/11. Ticket original",
   parameters: {
@@ -29,6 +34,7 @@ function Ejemplo({ online = false }: { online?: boolean }) {
             fecha={compra.fechaCompra}
             precio={compra.precio}
             pedido={compra.pedido}
+            articulos={compra.pedido ? articulosPedido : undefined}
           />
         </>
       )}

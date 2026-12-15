@@ -1,6 +1,6 @@
 // Pantalla 4: detalle de una compra con el estado de su garantía.
 import { useState } from "react";
-import { CalendarClock, CircleCheck, FileText, Mail, Phone, Receipt, Share, ShieldCheck, ShieldPlus } from "lucide-react";
+import { CalendarClock, CircleCheck, FileText, Mail, Package, Phone, Receipt, Share, ShieldCheck, ShieldPlus } from "lucide-react";
 import {
   Alert,
   Badge,
@@ -38,7 +38,15 @@ export interface Compra {
   /** Texto del enlace a accesorios. */
   accesorios?: string;
   /** Si el ticket viene de un pedido online (captura o PDF): sus datos y el contacto de la tienda para reclamar. */
-  pedido?: { numeroPedido: string; numeroFactura: string; vendedor: string; email: string; telefono: string };
+  pedido?: {
+    numeroPedido: string;
+    numeroFactura: string;
+    vendedor: string;
+    email: string;
+    telefono: string;
+    /** Otros artículos del mismo pedido. Cada uno tiene su propia ficha y su propia garantía. */
+    otrosArticulos?: string[];
+  };
 }
 
 export const ps5: Compra = {
@@ -55,7 +63,16 @@ export const ps5: Compra = {
   accesorios: "Accesorios para tu PS5",
 };
 
-/** Compra de ejemplo que viene de un pedido online (captura o PDF). Datos inventados. */
+/** Datos del pedido online de ejemplo: dos artículos en el mismo pedido. Inventados. */
+const pedidoXiaomi = {
+  numeroPedido: "ES-2512-0417731",
+  numeroFactura: "FES2C000000048213",
+  vendedor: "Xiaomi Store España",
+  email: "soporte@xiaomistore.example",
+  telefono: "900 000 000",
+};
+
+/** Compra de ejemplo que viene de un pedido online (captura o PDF) con dos artículos. */
 export const smartBand: Compra = {
   producto: "Xiaomi Smart Band 9",
   corto: "Band 9",
@@ -68,13 +85,22 @@ export const smartBand: Compra = {
   avisoActivado: true,
   oferta: { titulo: "Protege tu pulsera", descripcion: "Pantalla rota, líquidos y robo con Allianz desde 4,49 €/mes." },
   accesorios: "Correas para tu Smart Band",
-  pedido: {
-    numeroPedido: "ES-2512-0417731",
-    numeroFactura: "FES2C000000048213",
-    vendedor: "Xiaomi Store España",
-    email: "soporte@xiaomistore.example",
-    telefono: "900 000 000",
-  },
+  pedido: { ...pedidoXiaomi, otrosArticulos: ["Xiaomi Redmi Buds 6"] },
+};
+
+/** El otro artículo del mismo pedido: su propia ficha, con su propia garantía. */
+export const redmiBuds: Compra = {
+  producto: "Xiaomi Redmi Buds 6",
+  corto: "Buds 6",
+  tienda: "Xiaomi Store",
+  precio: "39,99 €",
+  fechaCompra: "5 dic 2025",
+  finGarantia: "5 dic 2028",
+  estado: "En garantía · quedan 3 años",
+  tono: "success",
+  avisoActivado: true,
+  oferta: { titulo: "Protege tus auriculares", descripcion: "Pérdida, robo y daños con Allianz desde 4,49 €/mes." },
+  pedido: { ...pedidoXiaomi, otrosArticulos: ["Xiaomi Smart Band 9"] },
 };
 
 export interface DetalleCompraProps {
@@ -84,6 +110,8 @@ export interface DetalleCompraProps {
   onShare?: () => void;
   /** Se llama al pulsar «Ver ticket original». */
   onTicket?: () => void;
+  /** Abre otra compra (por ejemplo, otro artículo del mismo pedido). */
+  onOpenCompra?: (producto: string) => void;
   onOffer?: () => void;
   onAccessories?: () => void;
   /** Aviso arriba al llegar (por ejemplo, «Ticket guardado»). */
@@ -94,7 +122,7 @@ export interface DetalleCompraProps {
   container?: HTMLElement | null;
 }
 
-export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTicket = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
+export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTicket = () => {}, onOpenCompra = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
   const [confirmar, setConfirmar] = useState(false);
   const [avisoVisible, setAvisoVisible] = useState(true);
 
@@ -161,6 +189,13 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
               <ListItem title="Vendido por" value={compra.pedido.vendedor} />
               <ListItem title="Pago" value="Pagado" />
             </List>
+            {compra.pedido.otrosArticulos && compra.pedido.otrosArticulos.length > 0 && (
+              <List header="En el mismo pedido" footer="Cada artículo tiene su propia ficha y su propia garantía.">
+                {compra.pedido.otrosArticulos.map((otro) => (
+                  <ListItem key={otro} leading={<Package className="size-icon-md text-content-brand" aria-hidden="true" />} title={otro} onClick={() => onOpenCompra(otro)} />
+                ))}
+              </List>
+            )}
             <List header="Reclamar a la tienda" footer="El correo ya lleva el número de pedido y el de factura.">
               <ListItem
                 leading={<Mail className="size-icon-md text-content-brand" aria-hidden="true" />}
