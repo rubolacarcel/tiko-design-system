@@ -1,0 +1,85 @@
+{
+  "$schema": "./_schema.json",
+  "id": "page-control",
+  "name": "PageControl",
+  "status": "stable",
+  "version": "1.0.0",
+  "source": "src/components/page-control/PageControl.tsx",
+  "story": "src/components/page-control/PageControl.stories.tsx",
+  "purpose": "Puntos de paginación de iOS (UIPageControl): indican en qué página de un carrusel horizontal estás, como en la bienvenida de una app.",
+  "whenNotToUse": [
+    "Para cambiar de vista entre opciones del mismo nivel: usa SegmentedControl.",
+    "Para secciones principales de la app: usa TabBar.",
+    "Para más de 10 páginas: los puntos dejan de leerse; usa una lista."
+  ],
+  "anatomy": [
+    {
+      "part": "control",
+      "description": "Cápsula invisible de 44 px de alto que recibe toques y foco."
+    },
+    {
+      "part": "dot",
+      "description": "Un punto de 8 px por página. El actual, en color de texto; el resto, más tenues."
+    }
+  ],
+  "props": {
+    "count": {
+      "type": "number",
+      "description": "Número de páginas.",
+      "required": true
+    },
+    "value": {
+      "type": "number",
+      "description": "Página actual, empezando en 0.",
+      "required": true
+    },
+    "onValueChange": {
+      "type": "function",
+      "description": "Se llama con la página nueva al tocar a un lado del punto actual o con las flechas del teclado."
+    },
+    "label": {
+      "type": "string",
+      "description": "Nombre accesible. Por defecto, «Página» («Page» en inglés)."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "page-control.current",
+        "page-control.other"
+      ]
+    },
+    {
+      "name": "focus",
+      "tokens": [
+        "page-control.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "page-control.dot",
+    "page-control.gap",
+    "page-control.height",
+    "page-control.padding",
+    "page-control.radius",
+    "page-control.current",
+    "page-control.other",
+    "page-control.focus-ring"
+  ],
+  "accessibility": [
+    "Un solo control ajustable (role=slider), como UIPageControl en VoiceOver: se anuncia «Página 2 de 4».",
+    "Flechas, Inicio y Fin cambian de página con el teclado; foco visible en cápsula.",
+    "Área de toque de 44 px de alto: tocar a la izquierda del punto actual retrocede y a la derecha avanza.",
+    "Los puntos son decorativos (aria-hidden); la página actual va también en el título de cada página."
+  ],
+  "examples": {
+    "do": [
+      "<PageControl count={4} value={pagina} onValueChange={setPagina} />"
+    ],
+    "dont": [
+      "Puntos dibujados a mano con <span className=\"rounded-full\">",
+      "<PageControl> para elegir entre opciones (usa SegmentedControl)"
+    ]
+  }
+}

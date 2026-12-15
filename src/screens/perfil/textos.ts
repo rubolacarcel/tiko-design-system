@@ -32,7 +32,7 @@ export const textos = defineTextos({
     },
     aparienciaValores: { auto: "Automática", clara: "Clara", oscura: "Oscura" },
     aparienciaHoja: { titulo: "Apariencia", mensaje: "Automática sigue el modo de tu iPhone." },
-    ayuda: { titulo: "Ayuda", centro: "Centro de ayuda", privacidad: "Privacidad y datos", valorar: "Valorar Tiko" },
+    ayuda: { titulo: "Ayuda", centro: "Centro de ayuda", comoFunciona: "Cómo funciona Tiko", privacidad: "Privacidad y datos", valorar: "Valorar Tiko" },
     cerrarSesion: "Cerrar sesión",
     alerta: {
       titulo: "¿Cerrar sesión?",
@@ -70,7 +70,7 @@ export const textos = defineTextos({
     },
     aparienciaValores: { auto: "Automatic", clara: "Light", oscura: "Dark" },
     aparienciaHoja: { titulo: "Appearance", mensaje: "Automatic follows your iPhone's setting." },
-    ayuda: { titulo: "Help", centro: "Help center", privacidad: "Privacy and data", valorar: "Rate Tiko" },
+    ayuda: { titulo: "Help", centro: "Help center", comoFunciona: "How Tiko works", privacidad: "Privacy and data", valorar: "Rate Tiko" },
     cerrarSesion: "Sign out",
     alerta: {
       titulo: "Sign out?",

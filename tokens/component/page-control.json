@@ -1,0 +1,45 @@
+{
+  "$description": "Capa 3: tokens del componente page-control. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "page-control": {
+    "dot": {
+      "$type": "dimension",
+      "$value": "{size.indicator}",
+      "$description": "Lado de cada punto (8 px), como en UIPageControl de iOS."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}",
+      "$description": "Separación entre puntos."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Alto del control: área de toque mínima de 44 px."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno a los lados de los puntos, para que el área de toque sea cómoda."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Puntos redondos y foco en cápsula."
+    },
+    "current": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Punto de la página actual."
+    },
+    "other": {
+      "$type": "color",
+      "$value": "{color.content.disabled}",
+      "$description": "Puntos del resto de páginas (más tenues, como en iOS)."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    }
+  }
+}

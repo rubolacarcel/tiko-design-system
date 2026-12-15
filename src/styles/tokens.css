@@ -424,6 +424,14 @@
   --navigation-bar-title-padding-x: var(--spacing-screen-gutter);
   --navigation-bar-title-padding-bottom: var(--spacing-stack-sm);
   --navigation-bar-gap: var(--spacing-inline-xs);
+  --page-control-dot: var(--spacing-indicator);
+  --page-control-gap: var(--spacing-inline-sm);
+  --page-control-height: var(--spacing-touch-min);
+  --page-control-padding: var(--spacing-inset-md);
+  --page-control-radius: var(--radius-pill);
+  --page-control-current: var(--color-content-default);
+  --page-control-other: var(--color-content-disabled);
+  --page-control-focus-ring: var(--color-line-focus);
   --search-field-bg: var(--color-surface-field);
   --search-field-fg: var(--color-content-default);
   --search-field-placeholder: var(--color-content-field-muted);

@@ -16,6 +16,7 @@ import { AnadirTicket } from "../../screens/anadir-ticket/AnadirTicket";
 import { Garantias } from "../../screens/garantias/Garantias";
 import { Avisos } from "../../screens/avisos/Avisos";
 import { Perfil } from "../../screens/perfil/Perfil";
+import { Bienvenida } from "../../screens/bienvenida/Bienvenida";
 import { SeguroContratado } from "../../screens/seguro-contratado/SeguroContratado";
 import { compras as comprasPorIdioma } from "./compras";
 import { textos, type PasoHappyPath } from "./textos";
@@ -29,7 +30,7 @@ const NUEVAS = [PAPEL, ONLINE, "redmi-buds-6"];
 // El «hoy» de la demo (el mismo que usan Garantías y el detalle de cada compra).
 const HOY = "2025-12-15";
 
-export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyPath }) {
+export function HappyPath({ pasoInicial = "bienvenida" }: { pasoInicial?: PasoHappyPath }) {
   const t = useTextos(textos);
   const compras = useTextos(comprasPorIdioma);
   const pasos = t.pasos;
@@ -75,14 +76,14 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
     setAseguradas([]);
     setTicket(false);
     setLista("inicio");
-    setPaso("inicio");
+    setPaso(pasoInicial);
   };
   const compra = compras[compraId];
   // Compras que ya se ven en la app (las nuevas, solo cuando se han guardado), para el resumen del perfil.
   const visibles = Object.values(compras).filter((c) => !NUEVAS.includes(c.id) || guardadas.includes(c.id));
   const online = compraId === ONLINE;
   const actual = pasos.findIndex((p) => p.id === paso);
-  const info = actual >= 0 ? pasos[actual] : paso === "garantias" ? t.verGarantias : paso === "avisos" ? t.verAvisos : paso === "perfil" ? t.verPerfil : t.verCompra;
+  const info = actual >= 0 ? pasos[actual] : paso === "garantias" ? t.verGarantias : paso === "avisos" ? t.verAvisos : paso === "perfil" ? t.verPerfil : paso === "bienvenida" ? t.verBienvenida : t.verCompra;
   const enDetalle = paso === "guardado" || paso === "asegurado" || paso === "ver";
   const aviso =
     paso === "guardado"
@@ -96,6 +97,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
       <IPhoneFrame statusBar={paso === "escanear" ? "light" : "auto"}>
         {(screen) => (
           <div key={vuelta} ref={app} className="flex min-h-none flex-1 flex-col">
+            {paso === "bienvenida" && <Bienvenida container={screen} onDone={() => ir("inicio")} />}
             {paso === "inicio" && (
               <>
                 <MisCompras
@@ -153,6 +155,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
               <Perfil
                 container={screen}
                 onTab={cambiarPestana}
+                onOpen={(id) => id === "bienvenida" && ir("bienvenida")}
                 resumen={{
                   tickets: visibles.length,
                   garantias: visibles.filter((c) => c.finGarantia > HOY).length,
@@ -253,7 +256,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
 
       <aside aria-label={t.pasosDelRecorrido} className="flex max-w-mobile flex-col gap-stack-md pt-stack-xl">
         <div className="flex flex-col gap-stack-xs">
-          <p className="text-footnote text-content-muted">{actual >= 0 ? t.pasoNdeM(actual + 1, pasos.length) : t.fueraDelRecorrido}</p>
+          <p className="text-footnote text-content-muted">{actual >= 0 ? t.pasoNdeM(actual + 1, pasos.length) : paso === "bienvenida" ? t.antesDelRecorrido : t.fueraDelRecorrido}</p>
           <h2 className="text-title-lg text-content-default">{info.nombre}</h2>
           <p className="text-body text-content-brand">{info.toca}</p>
         </div>
