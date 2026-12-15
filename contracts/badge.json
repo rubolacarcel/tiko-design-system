@@ -1,0 +1,87 @@
+{
+  "$schema": "./_schema.json",
+  "id": "badge",
+  "name": "Badge",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/badge/Badge.tsx",
+  "story": "src/components/badge/Badge.stories.tsx",
+  "purpose": "Etiqueta corta y no interactiva que indica un estado o una categoría.",
+  "whenNotToUse": [
+    "Para acciones, usa Button.",
+    "Para mensajes largos, usa un aviso o un toast."
+  ],
+  "anatomy": [
+    {
+      "part": "container",
+      "description": "Píldora de color."
+    },
+    {
+      "part": "icon",
+      "description": "Icono opcional."
+    },
+    {
+      "part": "label",
+      "description": "Una o tres palabras."
+    }
+  ],
+  "props": {
+    "tone": {
+      "type": "enum",
+      "description": "Significado del estado.",
+      "values": [
+        "neutral",
+        "success",
+        "warning",
+        "danger",
+        "info"
+      ],
+      "default": "neutral"
+    },
+    "icon": {
+      "type": "ReactNode",
+      "description": "Icono opcional."
+    },
+    "children": {
+      "type": "ReactNode",
+      "description": "Texto del badge.",
+      "required": true
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "badge.neutral.bg",
+        "badge.neutral.fg"
+      ]
+    }
+  ],
+  "tokens": [
+    "badge.padding-x",
+    "badge.padding-y",
+    "badge.radius",
+    "badge.neutral.bg",
+    "badge.neutral.fg",
+    "badge.success.bg",
+    "badge.success.fg",
+    "badge.warning.bg",
+    "badge.warning.fg",
+    "badge.danger.bg",
+    "badge.danger.fg",
+    "badge.info.bg",
+    "badge.info.fg"
+  ],
+  "accessibility": [
+    "El color nunca es la única pista: el texto dice el estado.",
+    "Contraste AA del texto sobre su fondo en todos los tonos."
+  ],
+  "examples": {
+    "do": [
+      "<Badge tone=\"warning\">Caduca en 30 días</Badge>"
+    ],
+    "dont": [
+      "<Badge tone=\"danger\" /> sin texto"
+    ]
+  }
+}

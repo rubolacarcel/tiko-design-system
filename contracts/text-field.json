@@ -1,0 +1,120 @@
+{
+  "$schema": "./_schema.json",
+  "id": "text-field",
+  "name": "TextField",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/text-field/TextField.tsx",
+  "story": "src/components/text-field/TextField.stories.tsx",
+  "purpose": "Campo para escribir un dato de una línea, con etiqueta, ayuda y error.",
+  "whenNotToUse": [
+    "Para elegir entre opciones conocidas, usa un select (pendiente).",
+    "Para textos de varias líneas, usa un textarea (pendiente)."
+  ],
+  "anatomy": [
+    {
+      "part": "label",
+      "description": "Etiqueta visible, obligatoria."
+    },
+    {
+      "part": "input",
+      "description": "Caja de texto."
+    },
+    {
+      "part": "message",
+      "description": "Ayuda o error bajo el campo."
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Etiqueta visible.",
+      "required": true
+    },
+    "hint": {
+      "type": "string",
+      "description": "Texto de ayuda."
+    },
+    "error": {
+      "type": "string",
+      "description": "Mensaje de error; activa el estado de error."
+    },
+    "required": {
+      "type": "boolean",
+      "description": "Obligatorio; añade un asterisco.",
+      "default": false
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Deshabilitado.",
+      "default": false
+    },
+    "placeholder": {
+      "type": "string",
+      "description": "Ejemplo de valor. No sustituye a la etiqueta."
+    },
+    "type": {
+      "type": "string",
+      "description": "Tipo de input HTML (text, email, date…).",
+      "default": "text"
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "text-field.border",
+        "text-field.bg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "text-field.border-focus"
+      ]
+    },
+    {
+      "name": "error",
+      "tokens": [
+        "text-field.border-error",
+        "text-field.error"
+      ]
+    },
+    {
+      "name": "disabled",
+      "tokens": [
+        "text-field.bg-disabled"
+      ]
+    }
+  ],
+  "tokens": [
+    "text-field.height",
+    "text-field.padding-x",
+    "text-field.gap",
+    "text-field.radius",
+    "text-field.bg",
+    "text-field.bg-disabled",
+    "text-field.fg",
+    "text-field.placeholder",
+    "text-field.label",
+    "text-field.hint",
+    "text-field.error",
+    "text-field.border",
+    "text-field.border-focus",
+    "text-field.border-error"
+  ],
+  "accessibility": [
+    "La etiqueta está unida al input (htmlFor).",
+    "La ayuda o el error se anuncian con aria-describedby.",
+    "El error activa aria-invalid.",
+    "Alto de 44 px."
+  ],
+  "examples": {
+    "do": [
+      "<TextField label=\"Tienda\" hint=\"Detectada en el ticket.\" />"
+    ],
+    "dont": [
+      "<TextField label=\"\" placeholder=\"Tienda\" /> (placeholder como etiqueta)"
+    ]
+  }
+}

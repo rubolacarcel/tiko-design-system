@@ -1,0 +1,75 @@
+{
+  "$description": "Capa 3: tokens del componente text-field. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "text-field": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "Alto del campo."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Relleno lateral."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.xs}",
+      "$description": "Separación entre etiqueta, campo y ayuda."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio del campo."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.default}",
+      "$description": "Fondo del campo."
+    },
+    "bg-disabled": {
+      "$type": "color",
+      "$value": "{color.surface.subtle}",
+      "$description": "Fondo deshabilitado."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Texto escrito."
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Placeholder."
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Etiqueta."
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Texto de ayuda."
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.content.danger}",
+      "$description": "Mensaje de error."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.input}",
+      "$description": "Borde en reposo."
+    },
+    "border-focus": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Borde con foco."
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.line.danger}",
+      "$description": "Borde con error."
+    }
+  }
+}

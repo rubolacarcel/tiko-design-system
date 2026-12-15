@@ -1,0 +1,35 @@
+{
+  "$description": "Capa 3: tokens del componente card. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "card": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Fondo de la tarjeta."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Borde de la variante outlined."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$description": "Radio."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno interno."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.sm}",
+      "$description": "Separación entre partes."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.raised}",
+      "$description": "Sombra de la variante elevated."
+    }
+  }
+}

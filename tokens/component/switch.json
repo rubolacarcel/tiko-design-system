@@ -1,0 +1,55 @@
+{
+  "$description": "Capa 3: tokens del componente switch. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "switch": {
+    "track-bg-off": {
+      "$type": "color",
+      "$value": "{color.action.unselected}",
+      "$description": "Pista apagada."
+    },
+    "track-bg-on": {
+      "$type": "color",
+      "$value": "{color.action.selected}",
+      "$description": "Pista encendida."
+    },
+    "thumb-bg": {
+      "$type": "color",
+      "$value": "{color.control.thumb}",
+      "$description": "Círculo deslizante."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Forma de píldora."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Separación entre switch y etiqueta."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.fast}",
+      "$description": "Duración del cambio."
+    },
+    "track-width": {
+      "$type": "dimension",
+      "$value": "{size.toggle.track-width}",
+      "$description": "Ancho de la pista."
+    },
+    "track-height": {
+      "$type": "dimension",
+      "$value": "{size.toggle.track-height}",
+      "$description": "Alto de la pista."
+    },
+    "thumb-size": {
+      "$type": "dimension",
+      "$value": "{size.toggle.thumb}",
+      "$description": "Diámetro del círculo; también es su recorrido al encender."
+    }
+  }
+}

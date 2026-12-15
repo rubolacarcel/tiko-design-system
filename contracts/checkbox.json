@@ -1,0 +1,110 @@
+{
+  "$schema": "./_schema.json",
+  "id": "checkbox",
+  "name": "Checkbox",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/checkbox/Checkbox.tsx",
+  "story": "src/components/checkbox/Checkbox.stories.tsx",
+  "purpose": "Activa una opción independiente o permite elegir varias de una lista.",
+  "whenNotToUse": [
+    "Para un ajuste que se aplica al instante, usa Switch.",
+    "Para elegir solo una opción de varias, usa radio (pendiente)."
+  ],
+  "anatomy": [
+    {
+      "part": "box",
+      "description": "Casilla."
+    },
+    {
+      "part": "indicator",
+      "description": "Marca o guion."
+    },
+    {
+      "part": "label",
+      "description": "Etiqueta pulsable."
+    },
+    {
+      "part": "description",
+      "description": "Texto secundario opcional."
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Etiqueta visible.",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Texto secundario."
+    },
+    "checked": {
+      "type": "boolean | 'indeterminate'",
+      "description": "Estado controlado."
+    },
+    "defaultChecked": {
+      "type": "boolean | 'indeterminate'",
+      "description": "Estado inicial."
+    },
+    "onCheckedChange": {
+      "type": "function",
+      "description": "Se llama al cambiar."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Deshabilitado.",
+      "default": false
+    }
+  },
+  "states": [
+    {
+      "name": "unchecked",
+      "tokens": [
+        "checkbox.border"
+      ]
+    },
+    {
+      "name": "checked",
+      "tokens": [
+        "checkbox.bg-checked",
+        "checkbox.fg-checked"
+      ]
+    },
+    {
+      "name": "indeterminate",
+      "tokens": [
+        "checkbox.bg-checked",
+        "checkbox.fg-checked"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "checkbox.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "checkbox.size",
+    "checkbox.radius",
+    "checkbox.gap",
+    "checkbox.border",
+    "checkbox.bg-checked",
+    "checkbox.fg-checked",
+    "checkbox.focus-ring"
+  ],
+  "accessibility": [
+    "Basado en Radix Checkbox: teclado (espacio) y roles ARIA incluidos.",
+    "La fila entera mide al menos 44 px de alto.",
+    "Borde con contraste 3:1."
+  ],
+  "examples": {
+    "do": [
+      "<Checkbox label=\"Añadir seguro\" description=\"2 años de cobertura.\" />"
+    ],
+    "dont": [
+      "Checkbox sin etiqueta"
+    ]
+  }
+}

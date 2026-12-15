@@ -1,0 +1,15 @@
+{
+  "$description": "Capa 3: tokens del componente spinner. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "spinner": {
+    "color": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Color del arco."
+    },
+    "track": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Color de la pista."
+    }
+  }
+}

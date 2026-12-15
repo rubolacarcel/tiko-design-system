@@ -1,0 +1,40 @@
+{
+  "$description": "Capa 3: tokens del componente checkbox. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "checkbox": {
+    "size": {
+      "$type": "dimension",
+      "$value": "{size.selector.md}",
+      "$description": "Lado de la caja."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.selector}",
+      "$description": "Radio de la caja."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Separación entre caja y etiqueta."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.input}",
+      "$description": "Borde sin marcar."
+    },
+    "bg-checked": {
+      "$type": "color",
+      "$value": "{color.action.selected}",
+      "$description": "Fondo marcado."
+    },
+    "fg-checked": {
+      "$type": "color",
+      "$value": "{color.content.on-action}",
+      "$description": "Icono de marca."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    }
+  }
+}

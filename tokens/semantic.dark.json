@@ -1,0 +1,138 @@
+{
+  "$description": "Capa 2: tokens semánticos, modo oscuro. Solo redefine los colores; el resto se hereda del modo claro.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "default": {
+        "$value": "{color.neutral.950}"
+      },
+      "subtle": {
+        "$value": "{color.neutral.900}"
+      },
+      "raised": {
+        "$value": "{color.neutral.900}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.50}"
+      },
+      "brand-subtle": {
+        "$value": "{color.teal.950}"
+      }
+    },
+    "content": {
+      "default": {
+        "$value": "{color.neutral.50}"
+      },
+      "muted": {
+        "$value": "{color.neutral.300}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.600}"
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}"
+      },
+      "brand": {
+        "$value": "{color.teal.300}"
+      },
+      "on-action": {
+        "$value": "{color.neutral.950}"
+      },
+      "danger": {
+        "$value": "{color.red.300}"
+      },
+      "success": {
+        "$value": "{color.green.300}"
+      },
+      "warning": {
+        "$value": "{color.amber.300}"
+      }
+    },
+    "line": {
+      "default": {
+        "$value": "{color.neutral.800}"
+      },
+      "input": {
+        "$value": "{color.neutral.500}"
+      },
+      "focus": {
+        "$value": "{color.teal.400}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.teal.400}"
+      },
+      "primary-hover": {
+        "$value": "{color.teal.300}"
+      },
+      "primary-pressed": {
+        "$value": "{color.teal.200}"
+      },
+      "secondary": {
+        "$value": "{color.neutral.800}"
+      },
+      "secondary-hover": {
+        "$value": "{color.neutral.700}"
+      },
+      "ghost-hover": {
+        "$value": "{color.neutral.800}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      },
+      "danger-hover": {
+        "$value": "{color.red.300}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.800}"
+      },
+      "selected": {
+        "$value": "{color.teal.400}"
+      },
+      "unselected": {
+        "$value": "{color.neutral.500}"
+      }
+    },
+    "feedback": {
+      "success-surface": {
+        "$value": "{color.green.900}"
+      },
+      "success-content": {
+        "$value": "{color.green.100}"
+      },
+      "warning-surface": {
+        "$value": "{color.amber.900}"
+      },
+      "warning-content": {
+        "$value": "{color.amber.100}"
+      },
+      "danger-surface": {
+        "$value": "{color.red.900}"
+      },
+      "danger-content": {
+        "$value": "{color.red.100}"
+      },
+      "info-surface": {
+        "$value": "{color.blue.900}"
+      },
+      "info-content": {
+        "$value": "{color.blue.100}"
+      },
+      "neutral-surface": {
+        "$value": "{color.neutral.800}"
+      },
+      "neutral-content": {
+        "$value": "{color.neutral.200}"
+      }
+    },
+    "control": {
+      "thumb": {
+        "$value": "{color.neutral.50}"
+      }
+    }
+  }
+}

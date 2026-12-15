@@ -1,0 +1,495 @@
+{
+  "$description": "Capa 2: tokens semánticos, modo claro. Dicen para qué sirve cada valor. Son los únicos que pueden usar las pantallas.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "default": {
+        "$value": "{color.white}",
+        "$description": "Fondo principal de la pantalla."
+      },
+      "subtle": {
+        "$value": "{color.neutral.50}",
+        "$description": "Fondo secundario: zonas agrupadas, filas alternas, fondo de la app detrás de tarjetas."
+      },
+      "raised": {
+        "$value": "{color.white}",
+        "$description": "Fondo de elementos elevados: tarjetas, hojas inferiores, menús."
+      },
+      "inverse": {
+        "$value": "{color.neutral.900}",
+        "$description": "Fondo invertido para toasts y tooltips."
+      },
+      "brand-subtle": {
+        "$value": "{color.teal.50}",
+        "$description": "Fondo suave de marca para destacar un bloque sin usar el color de acción."
+      }
+    },
+    "content": {
+      "default": {
+        "$value": "{color.neutral.900}",
+        "$description": "Texto e iconos principales."
+      },
+      "muted": {
+        "$value": "{color.neutral.600}",
+        "$description": "Texto secundario: descripciones, metadatos, placeholders."
+      },
+      "disabled": {
+        "$value": "{color.neutral.400}",
+        "$description": "Texto de elementos deshabilitados. No cumple contraste AA a propósito (WCAG lo exime)."
+      },
+      "inverse": {
+        "$value": "{color.white}",
+        "$description": "Texto sobre surface.inverse."
+      },
+      "brand": {
+        "$value": "{color.teal.700}",
+        "$description": "Texto o icono de marca: enlaces, cifras destacadas."
+      },
+      "on-action": {
+        "$value": "{color.white}",
+        "$description": "Texto sobre action.primary y action.danger."
+      },
+      "danger": {
+        "$value": "{color.red.700}",
+        "$description": "Texto de error."
+      },
+      "success": {
+        "$value": "{color.green.700}",
+        "$description": "Texto de éxito."
+      },
+      "warning": {
+        "$value": "{color.amber.700}",
+        "$description": "Texto de aviso."
+      }
+    },
+    "line": {
+      "default": {
+        "$value": "{color.neutral.200}",
+        "$description": "Bordes y divisores decorativos."
+      },
+      "input": {
+        "$value": "{color.neutral.500}",
+        "$description": "Borde de controles de formulario (3:1 sobre el fondo, WCAG 1.4.11)."
+      },
+      "focus": {
+        "$value": "{color.teal.600}",
+        "$description": "Anillo de foco visible."
+      },
+      "danger": {
+        "$value": "{color.red.600}",
+        "$description": "Borde de un control con error."
+      }
+    },
+    "action": {
+      "primary": {
+        "$value": "{color.teal.600}",
+        "$description": "Fondo de la acción principal."
+      },
+      "primary-hover": {
+        "$value": "{color.teal.700}",
+        "$description": "Acción principal al pasar el ratón."
+      },
+      "primary-pressed": {
+        "$value": "{color.teal.800}",
+        "$description": "Acción principal pulsada."
+      },
+      "secondary": {
+        "$value": "{color.neutral.100}",
+        "$description": "Fondo de la acción secundaria."
+      },
+      "secondary-hover": {
+        "$value": "{color.neutral.200}",
+        "$description": "Acción secundaria al pasar el ratón o pulsada."
+      },
+      "ghost-hover": {
+        "$value": "{color.neutral.100}",
+        "$description": "Fondo de una acción sin relleno al pasar el ratón."
+      },
+      "danger": {
+        "$value": "{color.red.600}",
+        "$description": "Fondo de una acción destructiva."
+      },
+      "danger-hover": {
+        "$value": "{color.red.700}",
+        "$description": "Acción destructiva al pasar el ratón o pulsada."
+      },
+      "disabled": {
+        "$value": "{color.neutral.100}",
+        "$description": "Fondo de una acción deshabilitada."
+      },
+      "selected": {
+        "$value": "{color.teal.600}",
+        "$description": "Control activado: checkbox marcado, switch encendido."
+      },
+      "unselected": {
+        "$value": "{color.neutral.500}",
+        "$description": "Pista de un switch apagado (3:1 sobre el fondo)."
+      }
+    },
+    "feedback": {
+      "success-surface": {
+        "$value": "{color.green.100}",
+        "$description": "Fondo de un mensaje o badge de tipo success."
+      },
+      "success-content": {
+        "$value": "{color.green.800}",
+        "$description": "Texto de un mensaje o badge de tipo success, sobre feedback.success-surface."
+      },
+      "warning-surface": {
+        "$value": "{color.amber.100}",
+        "$description": "Fondo de un mensaje o badge de tipo warning."
+      },
+      "warning-content": {
+        "$value": "{color.amber.800}",
+        "$description": "Texto de un mensaje o badge de tipo warning, sobre feedback.warning-surface."
+      },
+      "danger-surface": {
+        "$value": "{color.red.100}",
+        "$description": "Fondo de un mensaje o badge de tipo danger."
+      },
+      "danger-content": {
+        "$value": "{color.red.800}",
+        "$description": "Texto de un mensaje o badge de tipo danger, sobre feedback.danger-surface."
+      },
+      "info-surface": {
+        "$value": "{color.blue.100}",
+        "$description": "Fondo de un mensaje o badge de tipo info."
+      },
+      "info-content": {
+        "$value": "{color.blue.800}",
+        "$description": "Texto de un mensaje o badge de tipo info, sobre feedback.info-surface."
+      },
+      "neutral-surface": {
+        "$value": "{color.neutral.100}",
+        "$description": "Fondo de un mensaje o badge de tipo neutral."
+      },
+      "neutral-content": {
+        "$value": "{color.neutral.700}",
+        "$description": "Texto de un mensaje o badge de tipo neutral, sobre feedback.neutral-surface."
+      }
+    },
+    "control": {
+      "thumb": {
+        "$value": "{color.white}",
+        "$description": "Círculo deslizante de un switch. Claro en los dos modos."
+      }
+    }
+  },
+  "space": {
+    "$type": "dimension",
+    "inset": {
+      "xs": {
+        "$value": "{space.1}",
+        "$description": "Relleno interno mínimo (badges)."
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$description": "Relleno interno pequeño."
+      },
+      "md": {
+        "$value": "{space.4}",
+        "$description": "Relleno interno estándar de tarjetas y controles."
+      },
+      "lg": {
+        "$value": "{space.6}",
+        "$description": "Relleno interno amplio."
+      },
+      "xl": {
+        "$value": "{space.8}",
+        "$description": "Relleno de secciones grandes."
+      }
+    },
+    "stack": {
+      "xs": {
+        "$value": "{space.1}",
+        "$description": "Separación vertical mínima entre elementos muy relacionados (etiqueta y ayuda)."
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$description": "Separación vertical entre elementos relacionados."
+      },
+      "md": {
+        "$value": "{space.4}",
+        "$description": "Separación vertical estándar entre bloques."
+      },
+      "lg": {
+        "$value": "{space.6}",
+        "$description": "Separación entre grupos."
+      },
+      "xl": {
+        "$value": "{space.10}",
+        "$description": "Separación entre secciones de una pantalla."
+      }
+    },
+    "inline": {
+      "xs": {
+        "$value": "{space.1}",
+        "$description": "Separación horizontal mínima (icono y texto pequeño)."
+      },
+      "sm": {
+        "$value": "{space.2}",
+        "$description": "Separación horizontal entre icono y etiqueta."
+      },
+      "md": {
+        "$value": "{space.3}",
+        "$description": "Separación horizontal entre controles."
+      },
+      "lg": {
+        "$value": "{space.4}",
+        "$description": "Separación horizontal entre grupos."
+      }
+    },
+    "screen": {
+      "gutter": {
+        "$value": "{space.4}",
+        "$description": "Margen lateral de una pantalla móvil."
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": {
+        "$value": "{space.8}",
+        "$description": "Alto de control compacto (32 px). Solo escritorio, no cumple el toque mínimo."
+      },
+      "md": {
+        "$value": "{space.11}",
+        "$description": "Alto de control estándar (44 px), cumple el toque mínimo en móvil."
+      },
+      "lg": {
+        "$value": "{space.12}",
+        "$description": "Alto de control grande (48 px) para la acción principal en móvil."
+      }
+    },
+    "icon": {
+      "sm": {
+        "$value": "{space.4}",
+        "$description": "Icono pequeño (16 px)."
+      },
+      "md": {
+        "$value": "{space.5}",
+        "$description": "Icono estándar (20 px)."
+      },
+      "lg": {
+        "$value": "{space.6}",
+        "$description": "Icono grande (24 px)."
+      }
+    },
+    "touch": {
+      "min": {
+        "$value": "{space.11}",
+        "$description": "Área de toque mínima en móvil (44 px)."
+      }
+    },
+    "selector": {
+      "md": {
+        "$value": "{space.5}",
+        "$description": "Lado de un checkbox o radio (20 px). El área de toque se amplía con la etiqueta."
+      }
+    },
+    "toggle": {
+      "track-width": {
+        "$value": "{space.11}",
+        "$description": "Ancho de la pista de un switch (44 px)."
+      },
+      "track-height": {
+        "$value": "{space.6}",
+        "$description": "Alto de la pista de un switch (24 px)."
+      },
+      "thumb": {
+        "$value": "{space.5}",
+        "$description": "Diámetro del círculo de un switch (20 px)."
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{radius.2}",
+      "$description": "Radio de botones, inputs y controles."
+    },
+    "container": {
+      "$value": "{radius.4}",
+      "$description": "Radio de tarjetas y contenedores."
+    },
+    "sheet": {
+      "$value": "{radius.6}",
+      "$description": "Radio superior de bottom sheets y modales."
+    },
+    "selector": {
+      "$value": "{radius.1}",
+      "$description": "Radio de checkboxes."
+    },
+    "pill": {
+      "$value": "{radius.full}",
+      "$description": "Forma de píldora: badges, switches, avatares."
+    }
+  },
+  "typography": {
+    "$type": "typography",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.800}",
+        "fontWeight": "{font.weight.bold}",
+        "lineHeight": "{font.lineHeight.tight}",
+        "letterSpacing": "{font.letterSpacing.tight}"
+      },
+      "$description": "Cifra o titular muy grande. Máximo uno por pantalla."
+    },
+    "title-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.600}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.tight}",
+        "letterSpacing": "{font.letterSpacing.tight}"
+      },
+      "$description": "Título de pantalla."
+    },
+    "title-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.500}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Título de sección o de hoja inferior."
+    },
+    "title-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.300}",
+        "fontWeight": "{font.weight.semibold}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Título de tarjeta o de elemento de lista."
+    },
+    "body": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.300}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.normal}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Texto de lectura estándar."
+    },
+    "body-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.200}",
+        "fontWeight": "{font.weight.regular}",
+        "lineHeight": "{font.lineHeight.normal}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Texto secundario y descripciones."
+    },
+    "label": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.200}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.normal}"
+      },
+      "$description": "Etiquetas de controles y botones."
+    },
+    "caption": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": "{font.size.100}",
+        "fontWeight": "{font.weight.medium}",
+        "lineHeight": "{font.lineHeight.snug}",
+        "letterSpacing": "{font.letterSpacing.wide}"
+      },
+      "$description": "Metadatos y badges."
+    }
+  },
+  "fontFamily": {
+    "$type": "fontFamily",
+    "base": {
+      "$value": "{font.family.sans}",
+      "$description": "Familia tipográfica de toda la interfaz."
+    },
+    "mono": {
+      "$value": "{font.family.mono}",
+      "$description": "Cifras tabulares o códigos (por ejemplo, número de ticket)."
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "raised": {
+      "$value": "{shadow.1}",
+      "$description": "Tarjetas sobre el fondo."
+    },
+    "floating": {
+      "$value": "{shadow.2}",
+      "$description": "Menús, toasts y elementos flotantes."
+    },
+    "overlay": {
+      "$value": "{shadow.3}",
+      "$description": "Modales y hojas inferiores."
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "fast": {
+        "$value": "{duration.100}",
+        "$description": "Cambios de estado (hover, pulsado)."
+      },
+      "base": {
+        "$value": "{duration.200}",
+        "$description": "Aparición de elementos pequeños."
+      },
+      "slow": {
+        "$value": "{duration.300}",
+        "$description": "Entrada de hojas y modales."
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": "{easing.standard}",
+        "$description": "Curva por defecto."
+      },
+      "enter": {
+        "$value": "{easing.decelerate}",
+        "$description": "Elementos que entran."
+      },
+      "exit": {
+        "$value": "{easing.accelerate}",
+        "$description": "Elementos que salen."
+      }
+    }
+  },
+  "opacity": {
+    "$type": "number",
+    "scrim": {
+      "$value": "{opacity.40}",
+      "$description": "Opacidad del velo detrás de modales y hojas."
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "tablet": {
+      "$value": "{viewport.768}",
+      "$description": "Desde aquí, diseño de tablet."
+    },
+    "desktop": {
+      "$value": "{viewport.1280}",
+      "$description": "Desde aquí, diseño de escritorio."
+    }
+  },
+  "container": {
+    "$type": "dimension",
+    "mobile": {
+      "$value": "{viewport.390}",
+      "$description": "Ancho máximo del contenido en la demo móvil (iPhone estándar)."
+    }
+  }
+}

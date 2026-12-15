@@ -1,0 +1,104 @@
+{
+  "$schema": "./_schema.json",
+  "id": "switch",
+  "name": "Switch",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/switch/Switch.tsx",
+  "story": "src/components/switch/Switch.stories.tsx",
+  "purpose": "Enciende o apaga un ajuste que se aplica al instante.",
+  "whenNotToUse": [
+    "Si hace falta pulsar Guardar después, usa Checkbox."
+  ],
+  "anatomy": [
+    {
+      "part": "label",
+      "description": "Qué se activa."
+    },
+    {
+      "part": "description",
+      "description": "Texto secundario opcional."
+    },
+    {
+      "part": "track",
+      "description": "Pista."
+    },
+    {
+      "part": "thumb",
+      "description": "Círculo deslizante."
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Etiqueta visible.",
+      "required": true
+    },
+    "description": {
+      "type": "string",
+      "description": "Texto secundario."
+    },
+    "checked": {
+      "type": "boolean",
+      "description": "Estado controlado."
+    },
+    "defaultChecked": {
+      "type": "boolean",
+      "description": "Estado inicial."
+    },
+    "onCheckedChange": {
+      "type": "function",
+      "description": "Se llama al cambiar."
+    },
+    "disabled": {
+      "type": "boolean",
+      "description": "Deshabilitado.",
+      "default": false
+    }
+  },
+  "states": [
+    {
+      "name": "off",
+      "tokens": [
+        "switch.track-bg-off"
+      ]
+    },
+    {
+      "name": "on",
+      "tokens": [
+        "switch.track-bg-on"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "switch.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "switch.track-bg-off",
+    "switch.track-bg-on",
+    "switch.thumb-bg",
+    "switch.radius",
+    "switch.gap",
+    "switch.focus-ring",
+    "switch.duration",
+    "switch.track-width",
+    "switch.track-height",
+    "switch.thumb-size"
+  ],
+  "accessibility": [
+    "Basado en Radix Switch: role=switch y teclado incluidos.",
+    "Pista apagada con contraste 3:1.",
+    "Fila de al menos 44 px."
+  ],
+  "examples": {
+    "do": [
+      "<Switch label=\"Fin de garantía\" description=\"30 días antes.\" />"
+    ],
+    "dont": [
+      "Switch dentro de un formulario con botón Guardar"
+    ]
+  }
+}
