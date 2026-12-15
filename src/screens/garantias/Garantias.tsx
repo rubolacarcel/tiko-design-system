@@ -43,7 +43,7 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
   // El aviso de venta cruzada es para la primera que caduca y aún no tiene seguro.
   const urgente = pronto.find((g) => !aseguradas.includes(g.id));
 
-  const logo = (g: Garantia) => <BrandLogo name={g.tienda} src={logos[g.tienda]} size="sm" decorative />;
+  const logo = (g: Garantia) => <BrandLogo name={g.tienda} src={logos[g.tienda]} size="md" decorative />;
   const hasta = (g: Garantia) => `${t.hasta(f.fecha(g.fin))}${aseguradas.includes(g.id) ? ` · ${t.conSeguro}` : ""}`;
 
   return (
@@ -101,7 +101,7 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
           {activas.length > 0 && (
             <List header={t.secciones.activas}>
               {activas.map((g) => (
-                <ListItem key={g.id} leading={logo(g)} title={g.producto} subtitle={hasta(g)} value={t.meses(g.meses ?? 0)} onClick={() => onOpen?.(g.id)} />
+                <ListItem key={g.id} leading={logo(g)} title={g.producto} subtitle={hasta(g)} trailing={<Badge tone="success">{t.meses(g.meses ?? 0)}</Badge>} onClick={() => onOpen?.(g.id)} />
               ))}
             </List>
           )}
