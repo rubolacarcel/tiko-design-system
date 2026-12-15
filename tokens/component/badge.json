@@ -14,7 +14,7 @@
     "radius": {
       "$type": "dimension",
       "$value": "{radius.tag}",
-      "$description": "Radio del badge (2 px)."
+      "$description": "Radio del badge (4 px)."
     },
     "neutral": {
       "$type": "color",

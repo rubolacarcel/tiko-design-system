@@ -7,6 +7,7 @@ Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantal
 ### Cambiado
 - TabBar flotante (petición de Ruben, como Instagram, Slack o N26): cápsula de cristal separada de los bordes, con sombra y contorno, y la pestaña activa en una píldora. Nueva prop `showLabels` para mostrar solo iconos. Va con posición absoluta abajo; el contenido reserva espacio con `pb-screen-tab-bar-clearance` (nuevo token `space.screen.tab-bar-clearance`). `size.bar.tab` pasa a 64 pt. Contrato 0.2.0.
 - TabBar: contadores de avisos más finos (aviso de Ruben). Antes heredaban el tamaño del icono y salían grandes y recortados; ahora miden 16 pt, van en la esquina superior derecha del icono, con cifras centradas y un aro del color del fondo (`tab-bar.badge-ring`, `tab-bar.badge-offset-y`).
+- Badge: radio de 4 px en lugar de 2 px (petición de Ruben). `radius.tag` apunta a `radius.1`.
 
 ### Añadido
 - List y ListItem (`draft`): lista agrupada de iOS (como Ajustes) con cabecera, pie, iconos o logos, valor a la derecha, chevron y fila destructiva.
