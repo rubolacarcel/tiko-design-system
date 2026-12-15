@@ -8,7 +8,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Datos leídos del ticket, editables antes de guardar. Con un ticket en papel vienen de la foto; con un pedido online (captura o PDF) se leen además el número de pedido, el de factura y el contacto de la tienda. Montada solo con componentes stable a través del servidor MCP; `npm run check` lo comprueba.",
+          "Datos leídos del ticket, editables antes de guardar. La fecha de compra se cambia con el selector de ruedas de iOS (DatePicker). Con un ticket en papel vienen de la foto; con un pedido online (captura o PDF) se leen además el número de pedido, el de factura y el contacto de la tienda. Montada solo con componentes stable a través del servidor MCP; `npm run check` lo comprueba.",
       },
     },
   },
@@ -18,17 +18,13 @@ export default meta;
 export const TicketEnPapel: StoryObj = {
   name: "Ticket en papel",
   render: () => (
-    <IPhoneFrame>
-      <RevisarTicket origen="papel" />
-    </IPhoneFrame>
+    <IPhoneFrame>{(screen) => <RevisarTicket origen="papel" container={screen} />}</IPhoneFrame>
   ),
 };
 
 export const PedidoOnline: StoryObj = {
   name: "Pedido online",
   render: () => (
-    <IPhoneFrame>
-      <RevisarTicket origen="online" />
-    </IPhoneFrame>
+    <IPhoneFrame>{(screen) => <RevisarTicket origen="online" container={screen} />}</IPhoneFrame>
   ),
 };

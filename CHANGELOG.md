@@ -2,6 +2,12 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.14.0] - 2026-12-15
+
+### Cambiado
+- DatePicker pasa de `draft` a `stable` (aprobado por Ruben). Contrato a 1.0.0.
+- Revisar datos detectados: «Fecha de compra» usa DatePicker (ruedas de iOS) en vez del calendario del navegador, en papel y online. Nueva prop `container` para abrir el selector dentro del iPhone.
+
 ## [0.13.0] - 2026-12-15
 
 ### Añadido
