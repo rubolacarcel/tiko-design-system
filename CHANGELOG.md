@@ -21,6 +21,9 @@ Pase de refinado visual: los componentes se ven más finos y modernos, en la lí
 - TextField 1.1.0 y DatePicker 1.2.0: campo de 48 px y etiqueta más ligera (`label-sm`).
 - Switch 1.1.0: tamaño de iOS (52 × 32) y etiqueta en peso normal. Checkbox 1.1.0: etiqueta en peso normal.
 - BrandLogo 1.1.0: las iniciales sin logo van en azul sobre azul suave y con letra más fina.
+- List 1.1.0: filas de 52 px como mínimo (`size.row.min`, nuevo), con más aire arriba y abajo.
+- Iconos de lucide-react con trazo de 1,6 en lugar de 2 (`global.css`), más cerca de SF Symbols.
+- Pantallas: logos reales de MediaMarkt, Apple, Xiaomi, Fnac, Sony y Samsung (SVG de Simple Icons, CC0) en Mis compras, Detalle, Ticket original, Avisos y Accesorios. Amazon, El Corte Inglés y PcComponentes siguen con iniciales.
 
 ## [0.17.0] - 2026-12-15
 

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Bell, Receipt, ShieldCheck, User } from "lucide-react";
 import { Badge, Banner, BrandLogo, List, ListItem, NavigationBar, Switch, TabBar, useFormato, useTextos } from "../../index";
 import { textos } from "./textos";
+import { logos } from "./logos";
 
 /** onOpen recibe el id de la compra: "airpods", "dyson" o "freidora". */
 export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
@@ -20,7 +21,7 @@ export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
             <Banner
               title={t.banner.titulo}
               message={t.banner.mensaje}
-              leading={<BrandLogo name="Apple Store" size="sm" decorative />}
+              leading={<BrandLogo name="Apple Store" src={logos["Apple Store"]} size="sm" decorative />}
               action={{ label: t.banner.accion, onClick: () => onOpen?.("airpods") }}
               onDismiss={() => setBanner(false)}
             />
@@ -28,14 +29,14 @@ export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
 
           <List header={t.proximos}>
             <ListItem
-              leading={<BrandLogo name="Apple Store" size="sm" decorative />}
+              leading={<BrandLogo name="Apple Store" src={logos["Apple Store"]} size="sm" decorative />}
               title={t.productos.airpods}
               subtitle={t.hasta(f.fecha("2026-01-03"))}
               trailing={<Badge tone="warning">{t.dias(19)}</Badge>}
               onClick={() => onOpen?.("airpods")}
             />
             <ListItem
-              leading={<BrandLogo name="Fnac" size="sm" decorative />}
+              leading={<BrandLogo name="Fnac" src={logos["Fnac"]} size="sm" decorative />}
               title={t.productos.dyson}
               subtitle={t.hasta(f.fecha("2027-02-02"))}
               trailing={<Badge tone="warning">{t.dias(49)}</Badge>}
@@ -45,7 +46,7 @@ export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
 
           <List header={t.caducados}>
             <ListItem
-              leading={<BrandLogo name="El Corte Inglés" size="sm" decorative />}
+              leading={<BrandLogo name="El Corte Inglés" src={logos["El Corte Inglés"]} size="sm" decorative />}
               title={t.productos.freidora}
               subtitle={t.terminada(f.fecha("2023-06-08"))}
               trailing={<Badge tone="neutral">{t.caducada}</Badge>}

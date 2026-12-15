@@ -17,6 +17,7 @@ import {
   useTextos,
 } from "../../index";
 import { textos } from "./textos";
+import { logos } from "./logos";
 
 type Filtro = "todos" | "garantia" | "caducados";
 
@@ -72,7 +73,7 @@ export function MisCompras({ onOpen, onAdd, ocultar = [] }: MisComprasProps) {
               >
                 <CardHeader>
                   <div className="flex items-center gap-inline-md">
-                    <BrandLogo name={c.tienda} size="md" decorative />
+                    <BrandLogo name={c.tienda} src={logos[c.tienda]} size="md" decorative />
                     <div className="flex flex-col gap-stack-xs">
                       <CardTitle>{c.producto}</CardTitle>
                       <CardDescription>

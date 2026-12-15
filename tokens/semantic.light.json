@@ -344,6 +344,12 @@
         "$description": "Área de toque mínima en móvil (44 px)."
       }
     },
+    "row": {
+      "min": {
+        "$value": "{space.13}",
+        "$description": "Alto mínimo de una fila de lista agrupada (52 pt, como en iOS 26)."
+      }
+    },
     "bar": {
       "nav": {
         "$value": "{space.11}",

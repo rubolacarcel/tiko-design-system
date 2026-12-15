@@ -81,6 +81,7 @@
   --spacing-icon-md: 20px;
   --spacing-icon-lg: 24px;
   --spacing-touch-min: 44px;
+  --spacing-row-min: 52px;
   --spacing-bar-nav: 44px;
   --spacing-bar-tab: 64px;
   --spacing-grabber-width: 40px;
@@ -347,7 +348,7 @@
   --list-destructive-fg: var(--color-content-danger);
   --list-focus-ring: var(--color-line-focus);
   --list-radius: var(--radius-container);
-  --list-row-min-height: var(--spacing-touch-min);
+  --list-row-min-height: var(--spacing-row-min);
   --list-padding-x: var(--spacing-inset-md);
   --list-padding-y: var(--spacing-inset-sm);
   --list-gap: var(--spacing-inline-md);
