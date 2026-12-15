@@ -33,7 +33,6 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
   const t = useTextos(textos);
   const f = useFormato();
   const [tab, setTab] = useState("garantias");
-  const [banner, setBanner] = useState(true);
 
   const todas = t.garantias.filter((g) => !ocultar.includes(g.id));
   const pronto = todas.filter((g) => g.estado === "pronto");
@@ -73,13 +72,12 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
             </div>
           </Card>
 
-          {banner && urgente && urgente.dias && (
+          {urgente && urgente.dias && (
             <Banner
               title={t.banner.titulo(urgente.producto, urgente.dias)}
               message={t.banner.mensaje(f.precio(4.49))}
               leading={<BrandLogo name="Allianz" src="./logos/allianz.png" size="md" decorative />}
               action={{ label: t.banner.accion, onClick: () => onOffer?.(urgente.id) }}
-              onDismiss={() => setBanner(false)}
             />
           )}
 
