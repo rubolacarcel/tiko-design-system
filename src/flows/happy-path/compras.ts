@@ -49,7 +49,7 @@ export const compras = defineTextos({
     },
     {
       ...garmin,
-      estado: "En garantía · quedan 1 año y 6 meses",
+      estado: "En garantía · quedan 2 años y 6 meses",
       oferta: { titulo: "Protege tu reloj", descripcion: "Golpes, líquidos y robo con Allianz desde 4,49 €/mes." },
       accesorios: "Correas y cargadores para tu Garmin",
       para: "tu Garmin Forerunner 265",
@@ -84,7 +84,7 @@ export const compras = defineTextos({
     },
     {
       ...garmin,
-      estado: "Under warranty · 1 year 6 months left",
+      estado: "Under warranty · 2 years 6 months left",
       oferta: { titulo: "Protect your watch", descripcion: "Drops, liquids and theft with Allianz, from €4.49/month." },
       accesorios: "Straps and chargers for your Garmin",
       para: "your Garmin Forerunner 265",

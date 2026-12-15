@@ -67,6 +67,8 @@ export interface DetalleCompraProps {
   /** La compra que se enseña. Por defecto, la PlayStation 5 de la demo. */
   compra?: Compra;
   onBack?: () => void;
+  /** Texto del botón atrás. Por defecto, «Compras». */
+  backLabel?: string;
   onShare?: () => void;
   /** Se llama al pulsar «Ver ticket original». */
   onTicket?: () => void;
@@ -82,7 +84,7 @@ export interface DetalleCompraProps {
   container?: HTMLElement | null;
 }
 
-export function DetalleCompra({ compra: dada, onBack, onShare = () => {}, onTicket = () => {}, onOpenCompra = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
+export function DetalleCompra({ compra: dada, onBack, backLabel, onShare = () => {}, onTicket = () => {}, onOpenCompra = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
   const t = useTextos(textos);
   const f = useFormato();
   const compra = dada ?? t.ejemplos.ps5;
@@ -94,7 +96,7 @@ export function DetalleCompra({ compra: dada, onBack, onShare = () => {}, onTick
       <NavigationBar
         variant="inline"
         title={compra.producto}
-        backLabel={t.volver}
+        backLabel={backLabel ?? t.volver}
         onBack={onBack}
         actions={<NavigationBarButton label={t.compartir} icon={<Share />} onClick={onShare} />}
       />

@@ -1,7 +1,7 @@
 // Textos del flujo «Añadir ticket y contratar seguro» (panel lateral y avisos), en español y en inglés.
 import { defineTextos } from "../../i18n";
 
-export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver";
+export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver" | "garantias" | "avisos";
 
 export const textos = defineTextos({
   es: {
@@ -19,6 +19,16 @@ export const textos = defineTextos({
       nombre: "Ves una compra que ya tenías",
       toca: "Mira su garantía, pulsa «Ver ticket original» o «Ver seguro». Pulsa «Compras» para volver a la lista.",
     },
+    verGarantias: {
+      nombre: "Miras tus garantías",
+      toca: "Toca una compra para ver su detalle o «Ver seguro» en el aviso de Allianz. Pulsa «Compras» en la barra de abajo para volver.",
+    },
+    verAvisos: {
+      nombre: "Miras tus avisos",
+      toca: "Toca un aviso para abrir la compra. Pulsa «Compras» o «Garantías» en la barra de abajo para cambiar de sección.",
+    },
+    volverGarantias: "Atrás",
+    volverAvisos: "Avisos",
     guardado: { title: "Ticket guardado", message: "Te avisaremos antes de que caduque la garantía." },
     asegurado: { title: "Seguro activado", message: (para: string) => `Protección total de Allianz para ${para}.` },
     pasosDelRecorrido: "Pasos del recorrido",
@@ -41,6 +51,16 @@ export const textos = defineTextos({
       nombre: "You open a purchase you already had",
       toca: "Check its warranty, tap “View original receipt” or “View insurance”. Tap “Back” to return to the list.",
     },
+    verGarantias: {
+      nombre: "You check your warranties",
+      toca: "Tap a purchase to see its details, or “View insurance” on the Allianz banner. Tap “Purchases” in the bottom bar to go back.",
+    },
+    verAvisos: {
+      nombre: "You check your alerts",
+      toca: "Tap an alert to open the purchase. Tap “Purchases” or “Warranties” in the bottom bar to switch sections.",
+    },
+    volverGarantias: "Back",
+    volverAvisos: "Alerts",
     guardado: { title: "Receipt saved", message: "We’ll remind you before the warranty expires." },
     asegurado: { title: "You’re covered", message: (para: string) => `Full protection from Allianz for ${para}.` },
     pasosDelRecorrido: "Walkthrough steps",
