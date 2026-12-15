@@ -1,0 +1,125 @@
+{
+  "$schema": "./_schema.json",
+  "id": "banner",
+  "name": "Banner",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/banner/Banner.tsx",
+  "story": "src/components/banner/Banner.stories.tsx",
+  "purpose": "Aviso tipo banner de iOS: tarjeta flotante que informa sin interrumpir (garantía a punto de caducar, ticket guardado).",
+  "whenNotToUse": [
+    "Si hay que decidir algo antes de seguir: usa Alert.",
+    "Para un estado fijo de un elemento: usa Badge."
+  ],
+  "anatomy": [
+    {
+      "part": "leading",
+      "description": "Icono o logo."
+    },
+    {
+      "part": "title",
+      "description": "Qué ha pasado."
+    },
+    {
+      "part": "message",
+      "description": "Detalle."
+    },
+    {
+      "part": "action",
+      "description": "Botón de acción opcional."
+    },
+    {
+      "part": "close",
+      "description": "Botón cerrar opcional."
+    }
+  ],
+  "props": {
+    "title": {
+      "type": "string",
+      "description": "Título corto.",
+      "required": true
+    },
+    "message": {
+      "type": "string",
+      "description": "Detalle."
+    },
+    "leading": {
+      "type": "ReactNode",
+      "description": "Icono o BrandLogo."
+    },
+    "action": {
+      "type": "object",
+      "description": "{ label, onClick }: botón a la derecha."
+    },
+    "onDismiss": {
+      "type": "function",
+      "description": "Si se da, aparece el botón cerrar."
+    },
+    "urgent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lo anuncia al momento (role=alert)."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "banner.bg",
+        "banner.blur",
+        "banner.shadow",
+        "banner.edge",
+        "banner.title-fg",
+        "banner.message-fg"
+      ]
+    },
+    {
+      "name": "with-action",
+      "tokens": [
+        "banner.action-fg"
+      ]
+    },
+    {
+      "name": "dismissible",
+      "tokens": [
+        "banner.close-fg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "banner.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "banner.bg",
+    "banner.blur",
+    "banner.shadow",
+    "banner.edge",
+    "banner.title-fg",
+    "banner.message-fg",
+    "banner.action-fg",
+    "banner.close-fg",
+    "banner.focus-ring",
+    "banner.radius",
+    "banner.padding",
+    "banner.gap",
+    "banner.button-size",
+    "banner.icon-size"
+  ],
+  "accessibility": [
+    "role=status (o alert si urgent) para que lo anuncien los lectores de pantalla.",
+    "No desaparece solo: si la pantalla lo oculta con un tiempo, debe dejar al menos 5 segundos y permitir cerrarlo.",
+    "Acción y cerrar con 44 pt de área de toque; cerrar con aria-label."
+  ],
+  "examples": {
+    "do": [
+      "<Banner title=\"Tu garantía caduca en 19 días\" message=\"AirPods Pro · Apple Store\" action={{ label: \"Ver\", onClick: abrir }} onDismiss={cerrar} />"
+    ],
+    "dont": [
+      "Dos banners a la vez",
+      "Banner para pedir una confirmación"
+    ]
+  }
+}

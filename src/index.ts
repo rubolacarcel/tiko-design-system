@@ -12,4 +12,8 @@ export * from "./components/tab-bar";
 export * from "./components/list";
 export * from "./components/bottom-sheet";
 export * from "./components/action-sheet";
+export * from "./components/segmented-control";
+export * from "./components/search-field";
+export * from "./components/alert";
+export * from "./components/banner";
 export { cn } from "./lib/cn";

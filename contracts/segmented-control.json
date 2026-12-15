@@ -1,0 +1,107 @@
+{
+  "$schema": "./_schema.json",
+  "id": "segmented-control",
+  "name": "SegmentedControl",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/segmented-control/SegmentedControl.tsx",
+  "story": "src/components/segmented-control/SegmentedControl.stories.tsx",
+  "purpose": "Control segmentado de iOS: cambia entre vistas o filtros de la misma pantalla (Todos, En garantía, Caducados).",
+  "whenNotToUse": [
+    "Para moverse entre secciones de la app: usa TabBar.",
+    "Con más de cinco opciones o textos largos: usa una List o un menú.",
+    "Para activar algo: usa Switch."
+  ],
+  "anatomy": [
+    {
+      "part": "track",
+      "description": "Pista gris."
+    },
+    {
+      "part": "segment",
+      "description": "Cada opción."
+    },
+    {
+      "part": "selected",
+      "description": "Segmento elegido: fondo claro, sombra y texto en negrita."
+    }
+  ],
+  "props": {
+    "items": {
+      "type": "SegmentedControlItem[]",
+      "description": "Entre 2 y 5 segmentos: { value, label }.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "Segmento seleccionado (controlado)."
+    },
+    "defaultValue": {
+      "type": "string",
+      "description": "Segmento inicial; por defecto, el primero."
+    },
+    "onValueChange": {
+      "type": "function",
+      "description": "Se llama al elegir otro segmento."
+    },
+    "label": {
+      "type": "string",
+      "description": "Nombre del grupo para lectores de pantalla.",
+      "required": true
+    },
+    "fullWidth": {
+      "type": "boolean",
+      "default": true,
+      "description": "Ocupa todo el ancho."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "segmented-control.track-bg",
+        "segmented-control.fg"
+      ]
+    },
+    {
+      "name": "selected",
+      "tokens": [
+        "segmented-control.segment-bg",
+        "segmented-control.shadow"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "segmented-control.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "segmented-control.track-bg",
+    "segmented-control.segment-bg",
+    "segmented-control.fg",
+    "segmented-control.separator",
+    "segmented-control.focus-ring",
+    "segmented-control.shadow",
+    "segmented-control.height",
+    "segmented-control.padding",
+    "segmented-control.radius",
+    "segmented-control.duration"
+  ],
+  "accessibility": [
+    "Basado en Radix ToggleGroup: flechas para moverse entre segmentos y aria-pressed en cada uno.",
+    "Etiqueta del grupo obligatoria (prop label).",
+    "44 pt de alto (iOS usa 32; aquí manda el área de toque mínima).",
+    "La selección se marca con fondo, sombra y negrita, no solo con color."
+  ],
+  "examples": {
+    "do": [
+      "<SegmentedControl label=\"Filtrar tickets\" items={[{ value: \"todos\", label: \"Todos\" }, { value: \"garantia\", label: \"En garantía\" }]} />"
+    ],
+    "dont": [
+      "Usarlo como barra de pestañas de la app",
+      "Segmentos con iconos y texto a la vez"
+    ]
+  }
+}

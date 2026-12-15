@@ -2,6 +2,16 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.5.0] - 2026-12-15
+
+### Añadido
+- SegmentedControl (`draft`): control segmentado de iOS sobre Radix ToggleGroup. 44 pt de alto por el área de toque mínima.
+- SearchField (`draft`): buscador de iOS con lupa y botón para borrar.
+- Alert (`draft`): alerta de iOS con uno a tres botones (default, cancel, destructive), sobre Radix AlertDialog.
+- Banner (`draft`): aviso flotante con icono, acción y cerrar; role=status o alert.
+- Tokens semánticos `color.surface.field`, `color.content.field-muted` y `color.control.segment`.
+- Historias con `parameters.iphone` para que el marco de iPhone no herede el decorador de la historia.
+
 ## [0.4.0] - 2026-12-15
 
 ### Cambiado

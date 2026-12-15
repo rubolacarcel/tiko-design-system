@@ -23,6 +23,10 @@
         "$value": "{color.black}",
         "$description": "Velo detrás de hojas y modales. Se usa con opacity.scrim."
       },
+      "field": {
+        "$value": "{color.gray.200}",
+        "$description": "Fondo gris de campos de iOS sin borde, como el buscador. Se ve sobre cualquier fondo, también el agrupado."
+      },
       "inverse": {
         "$value": "{color.neutral.900}",
         "$description": "Fondo invertido para toasts y tooltips."
@@ -44,6 +48,10 @@
       "muted": {
         "$value": "{color.gray.700}",
         "$description": "Texto secundario: descripciones, metadatos, placeholders."
+      },
+      "field-muted": {
+        "$value": "{color.gray.750}",
+        "$description": "Texto secundario y placeholder sobre surface.field (un poco más oscuro que muted para llegar a AA)."
       },
       "disabled": {
         "$value": "{color.gray.500}",
@@ -188,6 +196,10 @@
       "thumb": {
         "$value": "{color.white}",
         "$description": "Círculo deslizante de un switch. Claro en los dos modos."
+      },
+      "segment": {
+        "$value": "{color.white}",
+        "$description": "Segmento seleccionado de un control segmentado. Más claro que la pista en los dos modos."
       }
     }
   },

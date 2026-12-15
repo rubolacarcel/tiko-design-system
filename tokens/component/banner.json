@@ -1,0 +1,75 @@
+{
+  "$description": "Capa 3: tokens del componente banner. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "banner": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.bar}",
+      "$description": "Material del aviso."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.material}",
+      "$description": "Desenfoque del material."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.floating}",
+      "$description": "Sombra: el aviso flota sobre la pantalla."
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "{color.line.raised}",
+      "$description": "Contorno fino, visible en oscuro."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Título."
+    },
+    "message-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Mensaje."
+    },
+    "action-fg": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Botón de acción (tint)."
+    },
+    "close-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Botón cerrar."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$description": "Radio."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Relleno interno."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Separación entre icono, texto y acciones."
+    },
+    "button-size": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Área de toque de la acción y del cerrar."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "Icono del botón cerrar."
+    }
+  }
+}

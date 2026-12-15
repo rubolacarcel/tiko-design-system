@@ -1,0 +1,90 @@
+{
+  "$description": "Capa 3: tokens del componente alert. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "alert": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.bar}",
+      "$description": "Material de la alerta."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.material}",
+      "$description": "Desenfoque del material."
+    },
+    "bg-pressed": {
+      "$type": "color",
+      "$value": "{color.action.secondary-hover}",
+      "$description": "Botón mientras se pulsa."
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.surface.scrim}",
+      "$description": "Velo detrás."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Líneas entre el texto y los botones."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Título."
+    },
+    "message-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Mensaje."
+    },
+    "action-fg": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Texto de los botones (tint)."
+    },
+    "destructive-fg": {
+      "$type": "color",
+      "$value": "{color.content.danger}",
+      "$description": "Botón destructivo."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}",
+      "$description": "Sombra."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.container}",
+      "$description": "Radio."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno del texto."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.xs}",
+      "$description": "Separación entre título y mensaje."
+    },
+    "margin": {
+      "$type": "dimension",
+      "$value": "{space.stack.xl}",
+      "$description": "Margen lateral: la alerta es estrecha, como en iOS."
+    },
+    "action-height": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Alto de cada botón."
+    },
+    "max-width": {
+      "$type": "dimension",
+      "$value": "{container.mobile}",
+      "$description": "Ancho máximo."
+    }
+  }
+}

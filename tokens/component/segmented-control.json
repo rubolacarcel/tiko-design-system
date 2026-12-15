@@ -1,0 +1,55 @@
+{
+  "$description": "Capa 3: tokens del componente segmented-control. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "segmented-control": {
+    "track-bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary}",
+      "$description": "Pista del control."
+    },
+    "segment-bg": {
+      "$type": "color",
+      "$value": "{color.control.segment}",
+      "$description": "Fondo del segmento seleccionado."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Texto de los segmentos."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Línea entre segmentos no seleccionados."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.raised}",
+      "$description": "Sombra del segmento seleccionado."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Alto del control (44 pt de área de toque)."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Hueco entre la pista y el segmento seleccionado."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio de la pista y del segmento."
+    },
+    "duration": {
+      "$type": "duration",
+      "$value": "{motion.duration.base}",
+      "$description": "Duración del cambio de segmento."
+    }
+  }
+}

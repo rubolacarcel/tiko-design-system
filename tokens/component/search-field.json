@@ -1,0 +1,55 @@
+{
+  "$description": "Capa 3: tokens del componente search-field. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "search-field": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.field}",
+      "$description": "Fondo gris del campo, como en iOS."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Texto escrito."
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.content.field-muted}",
+      "$description": "Texto de ejemplo y lupa."
+    },
+    "clear-fg": {
+      "$type": "color",
+      "$value": "{color.content.field-muted}",
+      "$description": "Botón para borrar."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Alto del campo (44 pt)."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}",
+      "$description": "Relleno lateral."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.xs}",
+      "$description": "Separación entre lupa, texto y botón borrar."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "Tamaño de la lupa y del botón borrar."
+    }
+  }
+}
