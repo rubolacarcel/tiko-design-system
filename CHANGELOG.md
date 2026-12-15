@@ -2,6 +2,15 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.21.0] - 2026-12-15
+
+### Cambiado (revisión de Ruben)
+- Garantías: la tarjeta de resumen deja los divisores y usa tres bloques iguales (número arriba, etiqueta abajo) con el mismo ritmo de espacios: 16 px de relleno y entre bloques de contenido, 8 px entre recuentos, 4 px dentro de cada texto. «Caducan pronto» pasa a «Por caducar» para que quepa.
+- Garantías: el logo de Allianz del aviso y los logos de las tiendas en las listas pasan a tamaño mediano.
+- Garantías: el aviso de Allianz ya no se puede cerrar (decisión de Ruben): desaparece solo al contratar el seguro o cuando termina la garantía.
+- Garantías: los meses que quedan en «En garantía» van en un chip verde, igual que los días de «Caducan pronto».
+- List 1.3.0: en filas con subtítulo, el dato de la derecha («14 meses») usa 13 px, como el subtítulo, y el título y el subtítulo se cortan con «…» en una línea para que todas las filas midan lo mismo (idea de Ruben).
+
 ## [0.20.0] - 2026-12-15
 
 ### Añadido

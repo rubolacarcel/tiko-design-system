@@ -70,16 +70,16 @@ export function ListItem({
       )}
       <span
         className={cn(
-          "flex min-h-(--list-row-min-height) flex-1 items-center gap-(--list-gap) py-(--list-padding-y) pe-(--list-padding-x)",
+          "flex min-h-(--list-row-min-height) min-w-none flex-1 items-center gap-(--list-gap) py-(--list-padding-y) pe-(--list-padding-x)",
           "border-b border-(color:--list-separator) group-last/item:border-b-0",
         )}
       >
-        <span className={cn("flex flex-1 flex-col gap-(--list-text-gap) text-start", destructive && "items-center")}>
-          <span className={cn(subtitle ? "text-label-sm" : "text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
-          {subtitle && <span className="text-footnote text-(color:--list-secondary-fg)">{subtitle}</span>}
+        <span className={cn("flex min-w-none flex-1 flex-col gap-(--list-text-gap) text-start", destructive && "items-center")}>
+          <span className={cn(subtitle ? "truncate text-label-sm" : "text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
+          {subtitle && <span className="truncate text-footnote text-(color:--list-secondary-fg)">{subtitle}</span>}
         </span>
-        {value && <span className={cn(subtitle ? "text-body-sm" : "text-body", "text-(color:--list-secondary-fg)")}>{value}</span>}
-        {trailing}
+        {value && <span className={cn(subtitle ? "text-footnote" : "text-body", "shrink-0 text-(color:--list-secondary-fg)")}>{value}</span>}
+        {trailing && <span className="inline-flex shrink-0 items-center">{trailing}</span>}
         {showChevron && <ChevronRight aria-hidden="true" className="size-(--list-icon-size) shrink-0 text-(color:--list-secondary-fg)" />}
       </span>
     </>

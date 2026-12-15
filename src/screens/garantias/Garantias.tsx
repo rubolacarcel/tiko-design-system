@@ -6,8 +6,6 @@ import {
   Banner,
   BrandLogo,
   Card,
-  CardDescription,
-  CardHeader,
   List,
   ListItem,
   NavigationBar,
@@ -35,7 +33,6 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
   const t = useTextos(textos);
   const f = useFormato();
   const [tab, setTab] = useState("garantias");
-  const [banner, setBanner] = useState(true);
 
   const todas = t.garantias.filter((g) => !ocultar.includes(g.id));
   const pronto = todas.filter((g) => g.estado === "pronto");
@@ -45,7 +42,7 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
   // El aviso de venta cruzada es para la primera que caduca y aún no tiene seguro.
   const urgente = pronto.find((g) => !aseguradas.includes(g.id));
 
-  const logo = (g: Garantia) => <BrandLogo name={g.tienda} src={logos[g.tienda]} size="sm" decorative />;
+  const logo = (g: Garantia) => <BrandLogo name={g.tienda} src={logos[g.tienda]} size="md" decorative />;
   const hasta = (g: Garantia) => `${t.hasta(f.fecha(g.fin))}${aseguradas.includes(g.id) ? ` · ${t.conSeguro}` : ""}`;
 
   return (
@@ -54,34 +51,33 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
       <main className="flex flex-1 flex-col overflow-auto">
         <div className="flex flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
           <Card>
-            <CardHeader>
+            <div className="flex flex-col gap-stack-md">
               <div className="flex flex-col gap-stack-xs">
-                <CardDescription>{t.resumen.titulo}</CardDescription>
+                <p className="text-footnote text-content-muted">{t.resumen.titulo}</p>
                 <p className="text-display text-content-default">{f.precio(valor)}</p>
-                <CardDescription>{t.resumen.descripcion(pronto.length + activas.length)}</CardDescription>
+                <p className="text-body-sm text-content-muted">{t.resumen.descripcion(pronto.length + activas.length)}</p>
               </div>
-            </CardHeader>
-            <dl className="grid grid-cols-3 divide-x divide-line-default border-t border-line-default pt-stack-md">
-              {[
-                { n: activas.length, label: t.resumen.activas, color: "text-content-success" },
-                { n: pronto.length, label: t.resumen.pronto, color: "text-content-warning" },
-                { n: caducadas.length, label: t.resumen.caducadas, color: "text-content-muted" },
-              ].map((s) => (
-                <div key={s.label} className="flex flex-col-reverse items-center justify-end gap-stack-xs px-inline-xs text-center">
-                  <dt className="text-footnote text-content-muted">{s.label}</dt>
-                  <dd className={`text-title-lg ${s.color}`}>{f.numero(s.n)}</dd>
-                </div>
-              ))}
-            </dl>
+              <dl className="grid grid-cols-3 gap-inline-sm">
+                {[
+                  { n: activas.length, label: t.resumen.activas, color: "text-content-success" },
+                  { n: pronto.length, label: t.resumen.pronto, color: "text-content-warning" },
+                  { n: caducadas.length, label: t.resumen.caducadas, color: "text-content-default" },
+                ].map((s) => (
+                  <div key={s.label} className="flex flex-col-reverse justify-end gap-stack-xs rounded-control bg-surface-subtle p-inset-sm">
+                    <dt className="text-footnote text-content-muted">{s.label}</dt>
+                    <dd className={`text-title-md ${s.color}`}>{f.numero(s.n)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </Card>
 
-          {banner && urgente && urgente.dias && (
+          {urgente && urgente.dias && (
             <Banner
               title={t.banner.titulo(urgente.producto, urgente.dias)}
               message={t.banner.mensaje(f.precio(4.49))}
-              leading={<BrandLogo name="Allianz" src="./logos/allianz.png" size="sm" decorative />}
+              leading={<BrandLogo name="Allianz" src="./logos/allianz.png" size="md" decorative />}
               action={{ label: t.banner.accion, onClick: () => onOffer?.(urgente.id) }}
-              onDismiss={() => setBanner(false)}
             />
           )}
 
@@ -103,7 +99,7 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
           {activas.length > 0 && (
             <List header={t.secciones.activas}>
               {activas.map((g) => (
-                <ListItem key={g.id} leading={logo(g)} title={g.producto} subtitle={hasta(g)} value={t.meses(g.meses ?? 0)} onClick={() => onOpen?.(g.id)} />
+                <ListItem key={g.id} leading={logo(g)} title={g.producto} subtitle={hasta(g)} trailing={<Badge tone="success">{t.meses(g.meses ?? 0)}</Badge>} onClick={() => onOpen?.(g.id)} />
               ))}
             </List>
           )}

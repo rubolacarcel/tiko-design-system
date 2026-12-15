@@ -24,7 +24,7 @@ export const textos = defineTextos({
       titulo: "Valor protegido",
       descripcion: (n: number) => `En ${n} compras con garantía`,
       activas: "Activas",
-      pronto: "Caducan pronto",
+      pronto: "Por caducar",
       caducadas: "Caducadas",
     },
     banner: {
@@ -64,7 +64,7 @@ export const textos = defineTextos({
       titulo: "Value covered",
       descripcion: (n: number) => `Across ${n} purchases under warranty`,
       activas: "Active",
-      pronto: "Expiring soon",
+      pronto: "Expiring",
       caducadas: "Expired",
     },
     banner: {
