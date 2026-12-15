@@ -13,8 +13,8 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.pill}",
-      "$description": "Forma de píldora."
+      "$value": "{radius.tag}",
+      "$description": "Radio del badge (2 px)."
     },
     "neutral": {
       "$type": "color",

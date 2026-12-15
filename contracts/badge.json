@@ -3,7 +3,7 @@
   "id": "badge",
   "name": "Badge",
   "status": "draft",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "source": "src/components/badge/Badge.tsx",
   "story": "src/components/badge/Badge.stories.tsx",
   "purpose": "Etiqueta corta y no interactiva que indica un estado o una categoría.",
@@ -14,7 +14,7 @@
   "anatomy": [
     {
       "part": "container",
-      "description": "Píldora de color."
+      "description": "Etiqueta de color con esquinas casi rectas (2 px)."
     },
     {
       "part": "icon",

@@ -339,6 +339,10 @@
       "$value": "{radius.1}",
       "$description": "Radio de checkboxes."
     },
+    "tag": {
+      "$value": "{radius.half}",
+      "$description": "Radio de etiquetas cortas como los badges: esquinas casi rectas."
+    },
     "pill": {
       "$value": "{radius.full}",
       "$description": "Forma de píldora: badges, switches, avatares."
