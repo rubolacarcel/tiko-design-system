@@ -16,11 +16,50 @@ import {
   ListItem,
   NavigationBar,
   NavigationBarButton,
+  type BadgeTone,
 } from "../../index";
 
+/** Datos de una compra para su detalle. */
+export interface Compra {
+  producto: string;
+  /** Nombre corto para la barra de navegación de las pantallas siguientes («PS5»). */
+  corto: string;
+  tienda: string;
+  precio: string;
+  fechaCompra: string;
+  finGarantia: string;
+  /** Estado de la garantía, en la insignia de la tarjeta. */
+  estado: string;
+  tono: BadgeTone;
+  /** Si el aviso de caducidad está activado. */
+  avisoActivado: boolean;
+  /** Seguro que se ofrece. Sin él no aparece la tarjeta de oferta (por ejemplo, si ya no tiene garantía). */
+  oferta?: { titulo: string; descripcion: string };
+  /** Texto del enlace a accesorios. */
+  accesorios?: string;
+}
+
+export const ps5: Compra = {
+  producto: "PlayStation 5 Slim",
+  corto: "PS5",
+  tienda: "MediaMarkt",
+  precio: "449,99 €",
+  fechaCompra: "12 mar 2025",
+  finGarantia: "12 mar 2028",
+  estado: "En garantía · quedan 2 años y 3 meses",
+  tono: "success",
+  avisoActivado: true,
+  oferta: { titulo: "Protege tu PlayStation", descripcion: "Seguro de daños y líquidos de Allianz desde 4,49 €/mes." },
+  accesorios: "Accesorios para tu PS5",
+};
+
 export interface DetalleCompraProps {
+  /** La compra que se enseña. Por defecto, la PlayStation 5 de la demo. */
+  compra?: Compra;
   onBack?: () => void;
   onShare?: () => void;
+  /** Se llama al pulsar «Ver ticket original». */
+  onTicket?: () => void;
   onOffer?: () => void;
   onAccessories?: () => void;
   /** Aviso arriba al llegar (por ejemplo, «Ticket guardado»). */
@@ -31,7 +70,7 @@ export interface DetalleCompraProps {
   container?: HTMLElement | null;
 }
 
-export function DetalleCompra({ onBack, onShare = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
+export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTicket = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
   const [confirmar, setConfirmar] = useState(false);
   const [avisoVisible, setAvisoVisible] = useState(true);
 
@@ -39,7 +78,7 @@ export function DetalleCompra({ onBack, onShare = () => {}, onOffer, onAccessori
     <>
       <NavigationBar
         variant="inline"
-        title="PlayStation 5 Slim"
+        title={compra.producto}
         backLabel="Compras"
         onBack={onBack}
         actions={<NavigationBarButton label="Compartir ticket" icon={<Share />} onClick={onShare} />}
@@ -56,35 +95,37 @@ export function DetalleCompra({ onBack, onShare = () => {}, onOffer, onAccessori
         <Card>
           <CardHeader>
             <div className="flex items-center gap-inline-md">
-              <BrandLogo name="MediaMarkt" size="lg" decorative />
+              <BrandLogo name={compra.tienda} size="lg" decorative />
               <div className="flex flex-col gap-stack-xs">
-                <CardTitle>PlayStation 5 Slim</CardTitle>
-                <CardDescription>MediaMarkt · 449,99 €</CardDescription>
+                <CardTitle>{compra.producto}</CardTitle>
+                <CardDescription>
+                  {compra.tienda} · {compra.precio}
+                </CardDescription>
               </div>
             </div>
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-inline-sm">
-              <Badge tone="success" icon={<CalendarClock />}>
-                En garantía · quedan 2 años y 3 meses
+              <Badge tone={compra.tono} icon={<CalendarClock />}>
+                {compra.estado}
               </Badge>
               {asegurado && (
                 <Badge tone="info" icon={<ShieldCheck />}>
-                  Asegurada con Allianz
+                  Asegurado con Allianz
                 </Badge>
               )}
             </div>
           </CardContent>
         </Card>
 
-        <List header="Garantía" footer="Te avisaremos 30 días antes de que termine.">
-          <ListItem title="Fecha de compra" value="12 mar 2025" />
-          <ListItem title="Fin de la garantía" value="12 mar 2028" />
-          <ListItem title="Aviso de caducidad" value="Activado" />
+        <List header="Garantía" footer={compra.avisoActivado ? "Te avisaremos 30 días antes de que termine." : undefined}>
+          <ListItem title="Fecha de compra" value={compra.fechaCompra} />
+          <ListItem title="Fin de la garantía" value={compra.finGarantia} />
+          <ListItem title="Aviso de caducidad" value={compra.avisoActivado ? "Activado" : "Desactivado"} />
         </List>
 
         <List header="Ticket">
-          <ListItem leading={<Receipt className="size-icon-md text-content-brand" aria-hidden="true" />} title="Ver ticket original" onClick={() => {}} />
+          <ListItem leading={<Receipt className="size-icon-md text-content-brand" aria-hidden="true" />} title="Ver ticket original" onClick={onTicket} />
           <ListItem leading={<Share className="size-icon-md text-content-brand" aria-hidden="true" />} title="Compartir ticket" onClick={onShare} />
         </List>
 
@@ -93,12 +134,12 @@ export function DetalleCompra({ onBack, onShare = () => {}, onOffer, onAccessori
             <ListItem leading={<BrandLogo name="Allianz" src="./logos/allianz.png" size="sm" decorative />} title="Protección total" subtitle="Daños, líquidos y robo" value="Activo" />
             <ListItem title="Número de póliza" value="ALZ-48213" />
           </List>
-        ) : (
+        ) : compra.oferta ? (
           <Card variant="outlined">
             <CardHeader>
               <div className="flex flex-col gap-stack-xs">
-                <CardTitle>Protege tu PlayStation</CardTitle>
-                <CardDescription>Seguro de daños y líquidos de Allianz desde 4,99 €/mes.</CardDescription>
+                <CardTitle>{compra.oferta.titulo}</CardTitle>
+                <CardDescription>{compra.oferta.descripcion}</CardDescription>
               </div>
               <BrandLogo name="Allianz" src="./logos/allianz.png" size="md" />
             </CardHeader>
@@ -106,12 +147,14 @@ export function DetalleCompra({ onBack, onShare = () => {}, onOffer, onAccessori
               <Button variant="secondary" fullWidth iconStart={<ShieldPlus />} onClick={onOffer}>
                 Ver seguro
               </Button>
-              <Button variant="ghost" fullWidth onClick={onAccessories}>
-                Accesorios para tu PS5
-              </Button>
+              {compra.accesorios && (
+                <Button variant="ghost" fullWidth onClick={onAccessories}>
+                  {compra.accesorios}
+                </Button>
+              )}
             </CardContent>
           </Card>
-        )}
+        ) : null}
 
         <div className="pb-stack-lg">
           <List>

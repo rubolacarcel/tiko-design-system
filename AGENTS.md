@@ -96,7 +96,7 @@ Para montar una pantalla de Tiko, usa el servidor MCP `tiko` (`.mcp.json`, detal
 Flujo: `reglas_de_pantalla` → `listar_componentes` → `ver_componente` → `buscar_tokens` → escribir en `src/screens/<id>/` → `validar_pantalla` hasta cero problemas.
 Si falta algo, `pedir_componente` y para. `npm run check` aplica la misma validación a todo `src/screens/`, y `npm run evals` comprueba los briefs de `evals/pantallas.json` y que las trampas de `evals/trampas/` se rechazan.
 
-Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos, compartir ticket, confirmar y pagar seguro, y seguro contratado.
+Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos, compartir ticket, confirmar y pagar seguro, seguro contratado y ticket original.
 
 Flujos (Storybook → Flujos, código en `src/flows/<id>/`): prototipos navegables que encadenan pantallas dentro de `IPhoneFrame`. Un flujo no crea interfaz: solo decide qué pantalla se ve y con qué datos, y a su lado explica el paso. Si un paso necesita una pantalla nueva, se monta antes en `src/screens/` con el MCP. Actual: añadir ticket y contratar seguro (happy path).
 

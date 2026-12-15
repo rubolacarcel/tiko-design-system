@@ -5,11 +5,13 @@ import { BrandLogo, Button, List, ListItem, NavigationBar } from "../../index";
 export interface SeguroContratadoProps {
   /** Duración contratada: "1" o "2" años. */
   plan?: "1" | "2";
+  /** Para qué es el seguro, con su artículo: «tu PlayStation 5». */
+  para?: string;
   /** Vuelve al detalle de la compra. */
   onDone?: () => void;
 }
 
-export function SeguroContratado({ plan = "1", onDone }: SeguroContratadoProps) {
+export function SeguroContratado({ plan = "1", para = "tu PlayStation 5", onDone }: SeguroContratadoProps) {
   return (
     <>
       <NavigationBar variant="inline" title="Seguro contratado" />
@@ -18,8 +20,8 @@ export function SeguroContratado({ plan = "1", onDone }: SeguroContratadoProps) 
           <div className="flex size-control-lg items-center justify-center rounded-pill bg-feedback-success-surface">
             <CircleCheck className="size-icon-lg text-feedback-success-content" aria-hidden="true" />
           </div>
-          <h2 className="text-title-lg text-content-default">Tu PlayStation está protegida</h2>
-          <p className="text-body-sm text-content-muted">Te hemos enviado la póliza por correo. También la tienes en el detalle de la compra.</p>
+          <h2 className="text-title-lg text-content-default">Seguro activado</h2>
+          <p className="text-body-sm text-content-muted">Ya tienes protección total de Allianz para {para}. Te hemos enviado la póliza por correo y también la tienes en el detalle de la compra.</p>
         </div>
 
         <List header="Tu póliza">

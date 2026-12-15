@@ -6,6 +6,12 @@ Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantal
 
 ### Añadido
 - DatePicker (`draft`): campo de fecha con el selector de ruedas de iOS. Al tocarlo sube una hoja con día, mes y año, Cancelar y OK, en vez del calendario del navegador. Basado en Radix Dialog; cada rueda es un listbox que se maneja con el dedo, la rueda del ratón o las flechas. Tokens `date-picker.*` y utilidad `scrollbar-none`.
+- Flujo del happy path: desde «Mis compras» se puede abrir cualquier compra guardada y ver su detalle (garantía, ticket original y seguro). También se puede asegurar cualquiera de ellas, y al volver a la lista la PS5 recién añadida ya aparece. Datos de las compras de la demo en `src/flows/happy-path/compras.ts`.
+- Pantalla 11, ticket original (`src/screens/ver-ticket/`): hoja con los datos del ticket y descargar PDF.
+
+### Cambiado
+- Detalle con garantía: recibe la compra que enseña (`compra`) y `onTicket`; sin oferta (compra sin garantía) no enseña la tarjeta de Allianz.
+- Oferta de seguro, pagar seguro y seguro contratado: reciben para qué es el seguro (`para`), para servir a cualquier compra. La confirmación dice «Seguro activado».
 
 ## [0.10.1] - 2026-12-15
 

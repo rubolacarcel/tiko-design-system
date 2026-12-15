@@ -13,19 +13,21 @@ export interface PagoSeguroProps {
   onOpenChange?: (open: boolean) => void;
   /** Duración elegida en la oferta: "1" o "2" años. */
   plan?: keyof typeof planes;
+  /** Para qué es el seguro, con su artículo: «tu PlayStation 5 Slim». */
+  para?: string;
   /** Se llama cuando el pago termina. */
   onPaid?: () => void;
   /** Dónde se abre la hoja (en Storybook, la pantalla del iPhone). */
   container?: HTMLElement | null;
 }
 
-export function PagoSeguro({ open, onOpenChange, plan = "1", onPaid, container }: PagoSeguroProps) {
+export function PagoSeguro({ open, onOpenChange, plan = "1", para = "tu PlayStation 5 Slim", onPaid, container }: PagoSeguroProps) {
   const [acepto, setAcepto] = useState(false);
   const [pagando, setPagando] = useState(false);
   const elegido = planes[plan];
 
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} container={container} title="Confirmar y pagar" description="Protección total de Allianz para tu PlayStation 5 Slim">
+    <BottomSheet open={open} onOpenChange={onOpenChange} container={container} title="Confirmar y pagar" description={`Protección total de Allianz para ${para}`}>
       <div className="flex flex-col gap-stack-lg">
         <List header="Resumen" footer={`Total: ${elegido.total}. Sin permanencia.`}>
           <ListItem title="Seguro" value="Daños, líquidos y robo" />
