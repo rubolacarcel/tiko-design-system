@@ -91,4 +91,4 @@ Antes de dar una tarea por terminada, `npm run verify` tiene que pasar.
 
 ## Componentes actuales
 
-Button, Badge, Spinner, TextField, Checkbox, Switch, Card. Todos en `draft`. Su estado real está en el campo `status` de cada contrato.
+Button, Badge, Spinner, TextField, Checkbox, Switch, Card, BrandLogo. Todos en `draft`. Su estado real está en el campo `status` de cada contrato.

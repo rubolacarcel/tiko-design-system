@@ -1,0 +1,50 @@
+{
+  "$description": "Capa 3: tokens del componente brand-logo. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "brand-logo": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.logo.sm}",
+        "$description": "Lado sm."
+      },
+      "md": {
+        "$value": "{size.logo.md}",
+        "$description": "Lado md."
+      },
+      "lg": {
+        "$value": "{size.logo.lg}",
+        "$description": "Lado lg."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio de la placa."
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Margen entre el logo y el borde de la placa."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.logo}",
+      "$description": "Placa detrás de la imagen del logo."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Borde de la placa."
+    },
+    "fallback-bg": {
+      "$type": "color",
+      "$value": "{color.surface.subtle}",
+      "$description": "Fondo cuando no hay imagen (iniciales)."
+    },
+    "fallback-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Iniciales cuando no hay imagen."
+    }
+  }
+}

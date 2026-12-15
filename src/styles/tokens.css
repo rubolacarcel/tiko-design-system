@@ -9,6 +9,7 @@
   --color-surface-raised: #ffffff;
   --color-surface-inverse: #303337;
   --color-surface-brand-subtle: #e1fff7;
+  --color-surface-logo: #ffffff;
   --color-content-default: #303337;
   --color-content-muted: #6a6f75;
   --color-content-disabled: #9fa5ac;
@@ -70,6 +71,9 @@
   --spacing-toggle-track-width: 44px;
   --spacing-toggle-track-height: 24px;
   --spacing-toggle-thumb: 20px;
+  --spacing-logo-sm: 24px;
+  --spacing-logo-md: 40px;
+  --spacing-logo-lg: 48px;
   --radius-control: 8px;
   --radius-container: 16px;
   --radius-sheet: 24px;
@@ -140,6 +144,15 @@
   --badge-danger-fg: var(--color-feedback-danger-content);
   --badge-info-bg: var(--color-feedback-info-surface);
   --badge-info-fg: var(--color-feedback-info-content);
+  --brand-logo-size-sm: var(--spacing-logo-sm);
+  --brand-logo-size-md: var(--spacing-logo-md);
+  --brand-logo-size-lg: var(--spacing-logo-lg);
+  --brand-logo-radius: var(--radius-control);
+  --brand-logo-padding: var(--spacing-inset-xs);
+  --brand-logo-bg: var(--color-surface-logo);
+  --brand-logo-border: var(--color-line-default);
+  --brand-logo-fallback-bg: var(--color-surface-subtle);
+  --brand-logo-fallback-fg: var(--color-content-default);
   --button-height-sm: var(--spacing-control-sm);
   --button-height-md: var(--spacing-control-md);
   --button-height-lg: var(--spacing-control-lg);
@@ -211,6 +224,7 @@
   --color-surface-raised: #303337;
   --color-surface-inverse: #f5f7f9;
   --color-surface-brand-subtle: #00291f;
+  --color-surface-logo: #ffffff;
   --color-content-default: #f5f7f9;
   --color-content-muted: #c0c5ca;
   --color-content-disabled: #6a6f75;

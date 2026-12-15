@@ -17,6 +17,9 @@
       },
       "brand-subtle": {
         "$value": "{color.teal.950}"
+      },
+      "logo": {
+        "$value": "{color.white}"
       }
     },
     "content": {
