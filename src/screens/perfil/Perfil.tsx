@@ -14,6 +14,7 @@ import {
   Receipt,
   ScanFace,
   ShieldCheck,
+  Sparkles,
   Star,
   User,
 } from "lucide-react";
@@ -128,6 +129,7 @@ export function Perfil({ resumen = RESUMEN, onTab, onOpen, sinLeer = 2, containe
           </List>
 
           <List header={t.ayuda.titulo}>
+            <ListItem icon={<Sparkles />} iconTone="violet" title={t.ayuda.comoFunciona} onClick={abrir("bienvenida")} />
             <ListItem icon={<CircleHelp />} iconTone="blue" title={t.ayuda.centro} onClick={abrir("ayuda")} />
             <ListItem icon={<Lock />} iconTone="gray" title={t.ayuda.privacidad} onClick={abrir("privacidad")} />
             <ListItem icon={<Star />} iconTone="orange" title={t.ayuda.valorar} onClick={abrir("valorar")} />

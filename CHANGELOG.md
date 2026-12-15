@@ -2,6 +2,14 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.24.0] - 2026-12-15
+
+### Añadido
+- Pantalla 15, «Bienvenida» (onboarding): lo primero que se ve al abrir Tiko por primera vez. Cuatro páginas que se pasan deslizando o con «Continuar», cada una con una ilustración hecha con piezas reales de la app: «Tus tickets, a mano» (ticket detectado), «Garantías bajo control» (lista con el tiempo que queda), «Te avisamos a tiempo» (dos avisos) y «Protege lo que compras» (seguro de Allianz y accesorios). En la tercera, «Activar avisos» pide permiso con la alerta del sistema de iOS. «Saltar» arriba a la derecha; el título y el texto no saltan al cambiar de página. Montada solo con componentes stable; brief en `evals/pantallas.json`.
+- PageControl 1.0.0 (componente nuevo, pasado a stable con la aprobación de Ruben): los puntos de paginación de iOS (UIPageControl). Un solo control de 44 px de alto: tocar a la izquierda del punto actual retrocede y a la derecha avanza; con teclado, flechas, Inicio y Fin; VoiceOver lo anuncia como «Página 2 de 4». Tokens de componente `page-control.*`.
+- Prototipo: el flujo empieza ahora con la bienvenida, como la primera vez que abres la app; «Empezar» o «Saltar» llevan a Mis compras. Historia nueva «Sin bienvenida» que empieza directamente en Mis compras.
+- Perfil: fila «Cómo funciona Tiko» en Ayuda, que en el prototipo vuelve a abrir la bienvenida.
+
 ## [0.23.0] - 2026-12-15
 
 ### Añadido

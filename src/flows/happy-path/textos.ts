@@ -1,7 +1,7 @@
 // Textos del flujo «Añadir ticket y contratar seguro» (panel lateral y avisos), en español y en inglés.
 import { defineTextos } from "../../i18n";
 
-export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver" | "garantias" | "avisos" | "perfil";
+export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver" | "garantias" | "avisos" | "perfil" | "bienvenida";
 
 export const textos = defineTextos({
   es: {
@@ -29,8 +29,13 @@ export const textos = defineTextos({
     },
     verPerfil: {
       nombre: "Miras tu perfil",
-      toca: "Toca «Apariencia» para elegir el modo o «Cerrar sesión» para ver la confirmación. Pulsa otra pestaña de la barra de abajo para cambiar de sección.",
+      toca: "Toca «Apariencia» para elegir el modo o «Cerrar sesión» para ver la confirmación. «Cómo funciona Tiko» vuelve a abrir la bienvenida. Pulsa otra pestaña de la barra de abajo para cambiar de sección.",
     },
+    verBienvenida: {
+      nombre: "Abres Tiko por primera vez",
+      toca: "Desliza o pulsa «Continuar» para ver cómo funciona. En la tercera página, «Activar avisos» pide permiso para las notificaciones. «Empezar» o «Saltar» te llevan a tus compras.",
+    },
+    antesDelRecorrido: "Bienvenida",
     volverGarantias: "Atrás",
     volverAvisos: "Avisos",
     guardado: { title: "Ticket guardado", message: "Te avisaremos antes de que caduque la garantía." },
@@ -65,8 +70,13 @@ export const textos = defineTextos({
     },
     verPerfil: {
       nombre: "You check your profile",
-      toca: "Tap “Appearance” to pick a mode, or “Sign out” to see the confirmation. Tap another tab in the bottom bar to switch sections.",
+      toca: "Tap “Appearance” to pick a mode, or “Sign out” to see the confirmation. “How Tiko works” opens the welcome again. Tap another tab in the bottom bar to switch sections.",
     },
+    verBienvenida: {
+      nombre: "You open Tiko for the first time",
+      toca: "Swipe or tap “Continue” to see how it works. On the third page, “Turn on alerts” asks for notification permission. “Get started” or “Skip” takes you to your purchases.",
+    },
+    antesDelRecorrido: "Welcome",
     volverGarantias: "Back",
     volverAvisos: "Alerts",
     guardado: { title: "Receipt saved", message: "We’ll remind you before the warranty expires." },
