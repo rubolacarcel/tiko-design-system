@@ -94,6 +94,6 @@ Antes de dar una tarea por terminada, `npm run verify` tiene que pasar.
 
 ## Componentes actuales
 
-Button, Badge, Spinner, TextField, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner. Todos en `draft`.
+Button, Badge, Spinner, TextField, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner. Todos en `stable` desde la v0.7.0 (aprobado por Ruben).
 
 Para ver una pantalla como en el iPhone, envuélvela en `IPhoneFrame` (`src/foundations/IPhoneFrame.tsx`) dentro de su historia. Su estado real está en el campo `status` de cada contrato.
