@@ -1063,6 +1063,81 @@
           "alpha": 0.16
         }
       }
+    },
+    "glass": {
+      "$description": "Material Liquid Glass de iOS 26: rellenos y brillos translúcidos.",
+      "fill-light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.6
+        }
+      },
+      "fill-dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0.149,
+            0.149,
+            0.157
+          ],
+          "hex": "#262628",
+          "alpha": 0.55
+        }
+      },
+      "edge-light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.75
+        }
+      },
+      "edge-dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.14
+        }
+      },
+      "tint-light": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            0,
+            0,
+            0
+          ],
+          "hex": "#000000",
+          "alpha": 0.06
+        }
+      },
+      "tint-dark": {
+        "$value": {
+          "colorSpace": "srgb",
+          "components": [
+            1,
+            1,
+            1
+          ],
+          "hex": "#ffffff",
+          "alpha": 0.12
+        }
+      }
     }
   },
   "space": {
@@ -1589,6 +1664,96 @@
           }
         }
       ]
+    },
+    "glass": {
+      "$description": "Sombra del cristal: brillo interior arriba y sombra exterior suave.",
+      "$value": [
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              1,
+              1,
+              1
+            ],
+            "alpha": 0.55,
+            "hex": "#ffffff"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 0,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          },
+          "inset": true
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.06,
+              0.09,
+              0.12
+            ],
+            "alpha": 0.06,
+            "hex": "#10171f"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -1,
+            "unit": "px"
+          }
+        },
+        {
+          "color": {
+            "colorSpace": "srgb",
+            "components": [
+              0.06,
+              0.09,
+              0.12
+            ],
+            "alpha": 0.12,
+            "hex": "#10171f"
+          },
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 12,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 32,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -8,
+            "unit": "px"
+          }
+        }
+      ]
     }
   },
   "blur": {
@@ -1597,6 +1762,12 @@
     "20": {
       "$value": {
         "value": 20,
+        "unit": "px"
+      }
+    },
+    "30": {
+      "$value": {
+        "value": 30,
         "unit": "px"
       }
     }

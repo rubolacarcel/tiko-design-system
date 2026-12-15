@@ -38,6 +38,10 @@
       "logo": {
         "$value": "{color.white}",
         "$description": "Placa clara detrás del logo de una marca. Es blanca en los dos modos porque los logos están pensados para fondo claro."
+      },
+      "glass": {
+        "$value": "{color.glass.fill-light}",
+        "$description": "Material Liquid Glass de controles flotantes (barra de pestañas). Muy translúcido: siempre con blur.glass."
       }
     },
     "content": {
@@ -102,6 +106,10 @@
       "danger": {
         "$value": "{color.red.600}",
         "$description": "Borde de un control con error."
+      },
+      "glass": {
+        "$value": "{color.glass.edge-light}",
+        "$description": "Borde luminoso del material Liquid Glass."
       }
     },
     "action": {
@@ -156,6 +164,10 @@
       "unselected": {
         "$value": "{color.neutral.500}",
         "$description": "Pista de un switch apagado (3:1 sobre el fondo)."
+      },
+      "glass-selected": {
+        "$value": "{color.glass.tint-light}",
+        "$description": "Píldora del elemento seleccionado sobre Liquid Glass."
       }
     },
     "feedback": {
@@ -591,6 +603,10 @@
     "spotlight": {
       "$value": "{shadow.spotlight}",
       "$description": "Oscurece todo lo que rodea a un elemento (el marco del visor de la cámara)."
+    },
+    "glass": {
+      "$value": "{shadow.glass}",
+      "$description": "Elevación del material Liquid Glass (brillo interior + sombra suave)."
     }
   },
   "blur": {
@@ -598,6 +614,10 @@
     "material": {
       "$value": "{blur.20}",
       "$description": "Desenfoque del material translúcido de las barras (backdrop-blur-material)."
+    },
+    "glass": {
+      "$value": "{blur.30}",
+      "$description": "Desenfoque del material Liquid Glass."
     }
   },
   "motion": {

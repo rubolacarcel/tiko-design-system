@@ -26,6 +26,9 @@
       },
       "logo": {
         "$value": "{color.white}"
+      },
+      "glass": {
+        "$value": "{color.glass.fill-dark}"
       }
     },
     "content": {
@@ -75,6 +78,9 @@
       },
       "danger": {
         "$value": "{color.red.400}"
+      },
+      "glass": {
+        "$value": "{color.glass.edge-dark}"
       }
     },
     "action": {
@@ -116,6 +122,9 @@
       },
       "unselected": {
         "$value": "{color.gray.600}"
+      },
+      "glass-selected": {
+        "$value": "{color.glass.tint-dark}"
       }
     },
     "feedback": {

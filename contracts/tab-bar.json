@@ -3,7 +3,7 @@
   "id": "tab-bar",
   "name": "TabBar",
   "status": "stable",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source": "src/components/tab-bar/TabBar.tsx",
   "story": "src/components/tab-bar/TabBar.stories.tsx",
   "purpose": "Barra de pestañas flotante (estilo iOS 26, como Instagram, Slack o N26): cápsula de cristal sobre el contenido para moverse entre las secciones principales.",

@@ -3,22 +3,22 @@
   "tab-bar": {
     "bg": {
       "$type": "color",
-      "$value": "{color.surface.bar}",
+      "$value": "{color.surface.glass}",
       "$description": "Material translúcido de la barra."
     },
     "blur": {
       "$type": "dimension",
-      "$value": "{blur.material}",
+      "$value": "{blur.glass}",
       "$description": "Desenfoque del contenido que pasa por detrás."
     },
     "edge": {
       "$type": "color",
-      "$value": "{color.line.raised}",
+      "$value": "{color.line.glass}",
       "$description": "Contorno fino de la cápsula: brillo de cristal en claro, borde visible en oscuro."
     },
     "shadow": {
       "$type": "shadow",
-      "$value": "{elevation.floating}",
+      "$value": "{elevation.glass}",
       "$description": "Sombra: la barra flota sobre el contenido."
     },
     "radius": {
@@ -48,7 +48,7 @@
     },
     "item-bg-selected": {
       "$type": "color",
-      "$value": "{color.action.secondary}",
+      "$value": "{color.action.glass-selected}",
       "$description": "Píldora detrás de la pestaña seleccionada."
     },
     "focus-ring": {

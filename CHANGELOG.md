@@ -24,6 +24,7 @@ Pase de refinado visual: los componentes se ven más finos y modernos, en la lí
 - List 1.1.0: filas de 52 px como mínimo (`size.row.min`, nuevo), con más aire arriba y abajo.
 - Iconos de lucide-react con trazo de 1,6 en lugar de 2 (`global.css`), más cerca de SF Symbols.
 - Pantallas: logos reales de MediaMarkt, Apple, Xiaomi, Fnac, Sony y Samsung (SVG de Simple Icons, CC0) en Mis compras, Detalle, Ticket original, Avisos y Accesorios. Amazon, El Corte Inglés y PcComponentes siguen con iniciales.
+- TabBar 1.2.0: material Liquid Glass. Fondo más translúcido (`color.surface.glass`), desenfoque más fuerte (`blur.glass`), borde luminoso (`color.line.glass`), brillo interior (`elevation.glass`) y pestaña activa como píldora de cristal (`color.action.glass-selected`). Primitivos nuevos: `color.glass.*`, `shadow.glass` y `blur.30`.
 
 ## [0.17.0] - 2026-12-15
 
