@@ -61,14 +61,15 @@ export function TabBar({ items, value, onValueChange, label = "Secciones", showL
                   "focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-(color:--tab-bar-focus-ring)",
                 )}
               >
-                <span className="relative inline-flex size-(--tab-bar-icon-size) *:size-full" aria-hidden="true">
-                  {item.icon}
+                <span className="relative inline-flex size-(--tab-bar-icon-size)" aria-hidden="true">
+                  <span className="inline-flex size-full *:size-full">{item.icon}</span>
                   {count && (
                     <span
                       className={cn(
-                        "absolute bottom-full left-full -translate-x-(--tab-bar-badge-overlap) translate-y-(--tab-bar-badge-overlap) inline-flex items-center justify-center",
+                        "absolute bottom-full left-full -translate-x-(--tab-bar-badge-overlap) translate-y-(--tab-bar-badge-offset-y) inline-flex items-center justify-center",
                         "min-w-(--tab-bar-badge-size) h-(--tab-bar-badge-size) px-(--tab-bar-badge-padding-x) rounded-(--tab-bar-badge-radius)",
-                        "bg-(--tab-bar-badge-bg) text-caption-sm text-(color:--tab-bar-badge-fg)",
+                        "bg-(--tab-bar-badge-bg) text-caption-sm leading-(--tab-bar-badge-size) font-semibold tabular-nums text-(color:--tab-bar-badge-fg)",
+                        "ring-2 ring-(color:--tab-bar-badge-ring)",
                       )}
                     >
                       {count}

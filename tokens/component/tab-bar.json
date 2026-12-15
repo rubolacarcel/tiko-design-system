@@ -104,7 +104,17 @@
     "badge-overlap": {
       "$type": "dimension",
       "$value": "{space.inset.sm}",
-      "$description": "Cuánto se monta el contador sobre la esquina superior derecha del icono."
+      "$description": "Cuánto entra el contador sobre el icono en horizontal (queda en la esquina superior derecha)."
+    },
+    "badge-offset-y": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Desplazamiento vertical del contador: asoma un poco por encima del icono."
+    },
+    "badge-ring": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Aro del color del fondo alrededor del contador, para separarlo del icono."
     }
   }
 }

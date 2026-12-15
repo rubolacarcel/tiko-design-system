@@ -82,7 +82,8 @@
       "name": "badge",
       "tokens": [
         "tab-bar.badge-bg",
-        "tab-bar.badge-fg"
+        "tab-bar.badge-fg",
+        "tab-bar.badge-ring"
       ]
     },
     {
@@ -113,7 +114,9 @@
     "tab-bar.badge-size",
     "tab-bar.badge-padding-x",
     "tab-bar.badge-radius",
-    "tab-bar.badge-overlap"
+    "tab-bar.badge-overlap",
+    "tab-bar.badge-offset-y",
+    "tab-bar.badge-ring"
   ],
   "accessibility": [
     "Es un <nav> con etiqueta; la pestaña activa lleva aria-current=page.",

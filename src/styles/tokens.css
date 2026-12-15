@@ -304,6 +304,8 @@
   --tab-bar-badge-padding-x: var(--spacing-inset-xs);
   --tab-bar-badge-radius: var(--radius-pill);
   --tab-bar-badge-overlap: var(--spacing-inset-sm);
+  --tab-bar-badge-offset-y: var(--spacing-inline-md);
+  --tab-bar-badge-ring: var(--color-surface-raised);
   --text-field-height: var(--spacing-control-md);
   --text-field-padding-x: var(--spacing-inline-md);
   --text-field-gap: var(--spacing-stack-xs);
