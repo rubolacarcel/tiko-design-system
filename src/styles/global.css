@@ -47,6 +47,14 @@
   padding-right: var(--safe-area-right);
 }
 
+/* Listas con scroll sin barra visible (ruedas del selector de fecha, como en iOS). */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-sheet-in,
   .animate-fade-in {

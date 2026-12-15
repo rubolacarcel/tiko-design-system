@@ -1,0 +1,193 @@
+{
+  "$schema": "./_schema.json",
+  "id": "date-picker",
+  "name": "DatePicker",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/date-picker/DatePicker.tsx",
+  "story": "src/components/date-picker/DatePicker.stories.tsx",
+  "purpose": "Campo de fecha con el selector de ruedas de iOS: al tocarlo sube una hoja con día, mes y año, Cancelar y OK. Sustituye al calendario del navegador (fecha de compra, fin de garantía).",
+  "whenNotToUse": [
+    "Para escribir texto o números: usa TextField.",
+    "Para elegir un rango de fechas o ver un mes entero: hace falta un calendario (pendiente)."
+  ],
+  "anatomy": [
+    {
+      "part": "label",
+      "description": "Etiqueta visible, obligatoria."
+    },
+    {
+      "part": "field",
+      "description": "Botón con aspecto de campo que enseña la fecha («12 mar 2025») y un icono de calendario."
+    },
+    {
+      "part": "sheet",
+      "description": "Hoja inferior con Cancelar, título y OK."
+    },
+    {
+      "part": "wheels",
+      "description": "Tres ruedas (día, mes, año) con la franja de la fila elegida."
+    },
+    {
+      "part": "message",
+      "description": "Ayuda o error bajo el campo."
+    }
+  ],
+  "props": {
+    "label": {
+      "type": "string",
+      "description": "Etiqueta visible.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "Fecha elegida en ISO (AAAA-MM-DD). Controlado."
+    },
+    "defaultValue": {
+      "type": "string",
+      "description": "Fecha inicial si no se controla."
+    },
+    "onValueChange": {
+      "type": "function",
+      "description": "Se llama al pulsar OK con la fecha en ISO."
+    },
+    "placeholder": {
+      "type": "string",
+      "default": "Elegir fecha",
+      "description": "Texto del campo sin fecha."
+    },
+    "sheetTitle": {
+      "type": "string",
+      "description": "Título de la hoja; por defecto, la etiqueta."
+    },
+    "minYear": {
+      "type": "number",
+      "description": "Primer año de la rueda; por defecto, hace 15 años."
+    },
+    "maxYear": {
+      "type": "number",
+      "description": "Último año de la rueda; por defecto, el actual."
+    },
+    "hint": {
+      "type": "string",
+      "description": "Texto de ayuda."
+    },
+    "error": {
+      "type": "string",
+      "description": "Mensaje de error; sustituye a la ayuda."
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "description": "Marca el campo como obligatorio."
+    },
+    "disabled": {
+      "type": "boolean",
+      "default": false,
+      "description": "Desactiva el campo."
+    },
+    "container": {
+      "type": "HTMLElement",
+      "description": "Dónde se monta la hoja; por defecto el body."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "date-picker.field-bg",
+        "date-picker.border",
+        "date-picker.field-fg",
+        "date-picker.label",
+        "date-picker.icon"
+      ]
+    },
+    {
+      "name": "empty",
+      "tokens": [
+        "date-picker.placeholder"
+      ]
+    },
+    {
+      "name": "error",
+      "tokens": [
+        "date-picker.border-error",
+        "date-picker.error"
+      ]
+    },
+    {
+      "name": "disabled",
+      "tokens": [
+        "date-picker.field-bg-disabled"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "date-picker.focus-ring"
+      ]
+    },
+    {
+      "name": "open",
+      "tokens": [
+        "date-picker.sheet-bg",
+        "date-picker.scrim",
+        "date-picker.sheet-shadow",
+        "date-picker.band-bg",
+        "date-picker.item-fg",
+        "date-picker.item-muted-fg",
+        "date-picker.cancel-fg",
+        "date-picker.confirm-fg",
+        "date-picker.title-fg"
+      ]
+    }
+  ],
+  "tokens": [
+    "date-picker.field-height",
+    "date-picker.field-padding-x",
+    "date-picker.gap",
+    "date-picker.field-radius",
+    "date-picker.field-bg",
+    "date-picker.field-bg-disabled",
+    "date-picker.field-fg",
+    "date-picker.placeholder",
+    "date-picker.icon",
+    "date-picker.label",
+    "date-picker.hint",
+    "date-picker.error",
+    "date-picker.border",
+    "date-picker.border-error",
+    "date-picker.focus-ring",
+    "date-picker.icon-size",
+    "date-picker.sheet-bg",
+    "date-picker.scrim",
+    "date-picker.sheet-radius",
+    "date-picker.sheet-shadow",
+    "date-picker.sheet-padding",
+    "date-picker.sheet-max-width",
+    "date-picker.title-fg",
+    "date-picker.cancel-fg",
+    "date-picker.confirm-fg",
+    "date-picker.button-size",
+    "date-picker.row-height",
+    "date-picker.band-bg",
+    "date-picker.band-radius",
+    "date-picker.item-fg",
+    "date-picker.item-muted-fg"
+  ],
+  "accessibility": [
+    "El campo es un botón asociado a su etiqueta; abre un diálogo (Radix Dialog) con título, foco atrapado y Escape para cerrar.",
+    "Cada rueda es un listbox con nombre (Día, Mes, Año) y opción marcada; se maneja con flechas arriba y abajo, Re Pág/Av Pág, Inicio y Fin.",
+    "Cancelar y OK tienen 44 pt de área de toque. La fecha solo cambia al pulsar OK.",
+    "El día se ajusta solo si no existe en el mes elegido (31 de abril pasa a 30)."
+  ],
+  "examples": {
+    "do": [
+      "<DatePicker label=\"Fecha de compra\" defaultValue=\"2025-03-12\" required container={screen} />"
+    ],
+    "dont": [
+      "TextField type=\"date\" en pantallas de Tiko: abre el calendario del navegador, no el de iOS.",
+      "Usar el DatePicker para escribir horas o rangos."
+    ]
+  }
+}
