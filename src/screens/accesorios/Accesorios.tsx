@@ -12,39 +12,34 @@ import {
   CardTitle,
   NavigationBar,
   SegmentedControl,
+  useFormato,
+  useTextos,
 } from "../../index";
-
-type Categoria = "mandos" | "audio" | "almacenamiento";
-
-const accesorios: { categoria: Categoria; nombre: string; marca: string; tienda: string; precio: string; destacado?: string }[] = [
-  { categoria: "mandos", nombre: "Mando DualSense", marca: "Sony", tienda: "Amazon", precio: "64,99 €", destacado: "El más vendido" },
-  { categoria: "mandos", nombre: "Estación de carga DualSense", marca: "Sony", tienda: "MediaMarkt", precio: "29,99 €" },
-  { categoria: "audio", nombre: "Auriculares Pulse 3D", marca: "Sony", tienda: "Fnac", precio: "99,99 €" },
-  { categoria: "audio", nombre: "Arctis Nova 7P", marca: "SteelSeries", tienda: "Amazon", precio: "179,99 €" },
-  { categoria: "almacenamiento", nombre: "SSD 990 PRO 2 TB", marca: "Samsung", tienda: "PcComponentes", precio: "169,99 €", destacado: "Compatible con PS5" },
-];
+import { textos, type Categoria } from "./textos";
 
 export function Accesorios({ onBack }: { onBack?: () => void }) {
+  const t = useTextos(textos);
+  const f = useFormato();
   const [categoria, setCategoria] = useState<Categoria>("mandos");
 
   return (
     <>
-      <NavigationBar variant="inline" title="Accesorios" backLabel="PS5" onBack={onBack} />
+      <NavigationBar variant="inline" title={t.titulo} backLabel={t.volver} onBack={onBack} />
       <main className="flex flex-1 flex-col gap-stack-md overflow-auto px-screen-gutter pt-stack-md pb-safe-bottom">
-        <p className="text-body-sm text-content-muted">Elegidos para tu PlayStation 5 Slim.</p>
+        <p className="text-body-sm text-content-muted">{t.intro}</p>
         <SegmentedControl
-          label="Tipo de accesorio"
+          label={t.tipo}
           fullWidth
           value={categoria}
           onValueChange={(v) => setCategoria(v as Categoria)}
           items={[
-            { value: "mandos", label: "Mandos" },
-            { value: "audio", label: "Audio" },
-            { value: "almacenamiento", label: "Memoria" },
+            { value: "mandos", label: t.categorias.mandos },
+            { value: "audio", label: t.categorias.audio },
+            { value: "almacenamiento", label: t.categorias.almacenamiento },
           ]}
         />
         <div className="flex flex-col gap-stack-md pb-stack-lg">
-          {accesorios
+          {t.accesorios
             .filter((a) => a.categoria === categoria)
             .map((a) => (
               <Card key={a.nombre}>
@@ -54,7 +49,7 @@ export function Accesorios({ onBack }: { onBack?: () => void }) {
                     <div className="flex flex-col gap-stack-xs">
                       <CardTitle>{a.nombre}</CardTitle>
                       <CardDescription>
-                        {a.precio} · {a.tienda}
+                        {f.precio(a.precio)} · {a.tienda}
                       </CardDescription>
                     </div>
                   </div>
@@ -66,7 +61,7 @@ export function Accesorios({ onBack }: { onBack?: () => void }) {
                     </div>
                   )}
                   <Button variant="secondary" fullWidth iconEnd={<ExternalLink />}>
-                    Ver en {a.tienda}
+                    {t.verEn(a.tienda)}
                   </Button>
                 </CardContent>
               </Card>

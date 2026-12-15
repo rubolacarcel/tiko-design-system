@@ -1,13 +1,9 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { DetalleCompra, ps5, redmiBuds, smartBand, type Compra } from "./DetalleCompra";
+import { DetalleCompra, useComprasDeEjemplo } from "./DetalleCompra";
 import { VerTicket } from "../ver-ticket/VerTicket";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
 
-const articulosPedido = [
-  { producto: "Xiaomi Smart Band 9", precio: "59,99 €" },
-  { producto: "Xiaomi Redmi Buds 6", precio: "39,99 €" },
-];
 
 const meta = {
   title: "Pantallas/4. Detalle con garantía",
@@ -22,14 +18,18 @@ const meta = {
 } satisfies Meta;
 export default meta;
 
-function Ejemplo({ compra: inicial, asegurado = false }: { compra: Compra; asegurado?: boolean }) {
+function Ejemplo({ inicial, asegurado = false }: { inicial: "ps5" | "smartBand"; asegurado?: boolean }) {
+  // Las compras de ejemplo cambian con el idioma; se guarda cuál se ve, no sus textos.
+  const ejemplos = useComprasDeEjemplo();
   const [ticket, setTicket] = useState(false);
-  const [compra, setCompra] = useState(inicial);
+  const [id, setId] = useState<keyof typeof ejemplos>(inicial);
+  const compra = ejemplos[id];
+  const articulosPedido = [ejemplos.smartBand, ejemplos.redmiBuds].map((c) => ({ producto: c.producto, precio: c.precio }));
   return (
     <IPhoneFrame>
       {(screen) => (
         <>
-          <DetalleCompra key={compra.producto} compra={compra} asegurado={asegurado} container={screen} onTicket={() => setTicket(true)} onOpenCompra={(p) => setCompra(p === redmiBuds.producto ? redmiBuds : smartBand)} />
+          <DetalleCompra key={compra.id} compra={compra} asegurado={asegurado} container={screen} onTicket={() => setTicket(true)} onOpenCompra={(otro) => setId(otro === ejemplos.redmiBuds.id ? "redmiBuds" : "smartBand")} />
           <VerTicket
             open={ticket}
             onOpenChange={setTicket}
@@ -47,6 +47,6 @@ function Ejemplo({ compra: inicial, asegurado = false }: { compra: Compra; asegu
   );
 }
 
-export const TicketEnPapel: StoryObj = { name: "Ticket en papel", render: () => <Ejemplo compra={ps5} /> };
-export const PedidoOnline: StoryObj = { name: "Pedido online", render: () => <Ejemplo compra={smartBand} /> };
-export const Asegurada: StoryObj = { name: "Con seguro contratado", render: () => <Ejemplo compra={ps5} asegurado /> };
+export const TicketEnPapel: StoryObj = { name: "Ticket en papel", render: () => <Ejemplo inicial="ps5" /> };
+export const PedidoOnline: StoryObj = { name: "Pedido online", render: () => <Ejemplo inicial="smartBand" /> };
+export const Asegurada: StoryObj = { name: "Con seguro contratado", render: () => <Ejemplo inicial="ps5" asegurado /> };

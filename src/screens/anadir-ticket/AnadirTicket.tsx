@@ -1,5 +1,6 @@
 // Pantalla 12: elegir de dónde viene el ticket (papel o pedido online) al pulsar «Añadir ticket».
-import { ActionSheet } from "../../index";
+import { ActionSheet, useTextos } from "../../index";
+import { textos } from "./textos";
 
 export interface AnadirTicketProps {
   open?: boolean;
@@ -13,16 +14,17 @@ export interface AnadirTicketProps {
 }
 
 export function AnadirTicket({ open, onOpenChange, onScan = () => {}, onImport = () => {}, container }: AnadirTicketProps) {
+  const t = useTextos(textos);
   return (
     <ActionSheet
       open={open}
       onOpenChange={onOpenChange}
       container={container}
-      title="Añadir ticket"
-      message="¿Cómo tienes el ticket?"
+      title={t.titulo}
+      message={t.pregunta}
       actions={[
-        { label: "Escanear un ticket en papel", onSelect: onScan },
-        { label: "Subir captura o PDF de un pedido online", onSelect: onImport },
+        { label: t.papel, onSelect: onScan },
+        { label: t.online, onSelect: onImport },
       ]}
     />
   );

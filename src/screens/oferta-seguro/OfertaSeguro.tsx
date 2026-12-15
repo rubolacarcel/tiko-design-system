@@ -14,21 +14,23 @@ import {
   ListItem,
   NavigationBar,
   SegmentedControl,
+  useFormato,
+  useTextos,
 } from "../../index";
+import { textos } from "./textos";
 
-const planes = {
-  "1": { precio: "4,99 €/mes", total: "59,88 € el primer año" },
-  "2": { precio: "4,49 €/mes", total: "107,76 € en dos años" },
+/** Cuota al mes y total de cada duración, en euros. La hoja de pago y la confirmación usan los mismos. */
+export const planesSeguro = {
+  "1": { cuota: 4.99, total: 59.88 },
+  "2": { cuota: 4.49, total: 107.76 },
 } as const;
 
-export type PlanSeguro = keyof typeof planes;
-type Plan = PlanSeguro;
+export type PlanSeguro = keyof typeof planesSeguro;
 
-/** Precio y total de cada duración, para la hoja de pago. */
-export const planesSeguro = planes;
+const iconos = [Hammer, Droplets, ShieldCheck];
 
 export interface OfertaSeguroProps {
-  /** Para qué es el seguro, con su artículo: «tu PlayStation 5», «tus AirPods Pro». */
+  /** Para qué es el seguro, con su artículo: «tu PlayStation 5», «tus AirPods Pro». Por defecto, la PlayStation 5 de la demo. */
   para?: string;
   /** Texto del botón atrás (el nombre corto de la compra). */
   backLabel?: string;
@@ -37,52 +39,56 @@ export interface OfertaSeguroProps {
   onContract?: (plan: PlanSeguro) => void;
 }
 
-export function OfertaSeguro({ para = "tu PlayStation 5", backLabel = "PS5", onBack, onContract }: OfertaSeguroProps) {
-  const [plan, setPlan] = useState<Plan>("1");
+export function OfertaSeguro({ para, backLabel, onBack, onContract }: OfertaSeguroProps) {
+  const t = useTextos(textos);
+  const f = useFormato();
+  const [plan, setPlan] = useState<PlanSeguro>("1");
   const [contratando, setContratando] = useState(false);
+  const cuota = t.alMes(f.precio(planesSeguro[plan].cuota));
 
   return (
     <>
-      <NavigationBar variant="inline" title="Seguro" backLabel={backLabel} onBack={onBack} />
+      <NavigationBar variant="inline" title={t.titulo} backLabel={backLabel ?? t.volver} onBack={onBack} />
       <main className="flex flex-1 flex-col gap-stack-lg overflow-auto px-screen-gutter pt-stack-md pb-safe-bottom">
         <Card>
           <CardHeader>
             <div className="flex flex-col gap-stack-xs">
-              <CardTitle>Protección total para {para}</CardTitle>
-              <CardDescription>Allianz · Daños, líquidos y robo</CardDescription>
+              <CardTitle>{t.proteccionPara(para ?? t.para)}</CardTitle>
+              <CardDescription>{t.aseguradora}</CardDescription>
             </div>
             <BrandLogo name="Allianz" src="./logos/allianz.png" size="lg" />
           </CardHeader>
           <CardContent>
             <div className="flex flex-wrap gap-inline-sm">
               <Badge tone="info" icon={<Star />}>
-                4,6 · 12.400 opiniones
+                {t.opiniones(f.numero(4.6), f.numero(12400))}
               </Badge>
-              <Badge tone="success">Sin permanencia</Badge>
+              <Badge tone="success">{t.sinPermanencia}</Badge>
             </div>
           </CardContent>
         </Card>
 
         <SegmentedControl
-          label="Duración del seguro"
+          label={t.duracion}
           fullWidth
           value={plan}
-          onValueChange={(v) => setPlan(v as Plan)}
+          onValueChange={(v) => setPlan(v as PlanSeguro)}
           items={[
-            { value: "1", label: "1 año" },
-            { value: "2", label: "2 años" },
+            { value: "1", label: t.anos["1"] },
+            { value: "2", label: t.anos["2"] },
           ]}
         />
 
         <div className="flex flex-col gap-stack-xs">
-          <p className="text-large-title text-content-default">{planes[plan].precio}</p>
-          <p className="text-body-sm text-content-muted">{planes[plan].total}</p>
+          <p className="text-large-title text-content-default">{cuota}</p>
+          <p className="text-body-sm text-content-muted">{t.total[plan](f.precio(planesSeguro[plan].total))}</p>
         </div>
 
-        <List header="Qué cubre">
-          <ListItem leading={<Hammer className="size-icon-md text-content-brand" aria-hidden="true" />} title="Golpes y caídas" subtitle="Reparación o sustitución" />
-          <ListItem leading={<Droplets className="size-icon-md text-content-brand" aria-hidden="true" />} title="Líquidos" subtitle="Derrames accidentales" />
-          <ListItem leading={<ShieldCheck className="size-icon-md text-content-brand" aria-hidden="true" />} title="Robo" subtitle="Con denuncia en 48 horas" />
+        <List header={t.queCubre}>
+          {t.coberturas.map((c, i) => {
+            const Icono = iconos[i];
+            return <ListItem key={c.titulo} leading={<Icono className="size-icon-md text-content-brand" aria-hidden="true" />} title={c.titulo} subtitle={c.detalle} />;
+          })}
         </List>
 
         <div className="flex flex-col gap-stack-sm pb-stack-lg">
@@ -95,9 +101,9 @@ export function OfertaSeguro({ para = "tu PlayStation 5", backLabel = "PS5", onB
               else setContratando(true);
             }}
           >
-            Contratar por {planes[plan].precio}
+            {t.contratar(cuota)}
           </Button>
-          <p className="text-center text-footnote text-content-muted">Contratas con Allianz. Puedes cancelarlo cuando quieras.</p>
+          <p className="text-center text-footnote text-content-muted">{t.nota}</p>
         </div>
       </main>
     </>

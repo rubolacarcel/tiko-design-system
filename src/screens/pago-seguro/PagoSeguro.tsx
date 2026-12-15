@@ -1,11 +1,13 @@
 // Pantalla 9: hoja para confirmar y pagar el seguro elegido en la oferta.
 import { useState } from "react";
 import { CreditCard } from "lucide-react";
-import { BottomSheet, Button, Checkbox, List, ListItem } from "../../index";
+import { BottomSheet, Button, Checkbox, List, ListItem, useFormato, useTextos } from "../../index";
+import { textos } from "./textos";
 
+/** Cuota al mes y total de cada duración, en euros (los mismos que la oferta). */
 const planes = {
-  "1": { duracion: "1 año", precio: "4,99 €/mes", total: "59,88 € el primer año" },
-  "2": { duracion: "2 años", precio: "4,49 €/mes", total: "107,76 € en dos años" },
+  "1": { cuota: 4.99, total: 59.88 },
+  "2": { cuota: 4.49, total: 107.76 },
 } as const;
 
 export interface PagoSeguroProps {
@@ -13,7 +15,7 @@ export interface PagoSeguroProps {
   onOpenChange?: (open: boolean) => void;
   /** Duración elegida en la oferta: "1" o "2" años. */
   plan?: keyof typeof planes;
-  /** Para qué es el seguro, con su artículo: «tu PlayStation 5 Slim». */
+  /** Para qué es el seguro, con su artículo: «tu PlayStation 5 Slim». Por defecto, la PlayStation 5 de la demo. */
   para?: string;
   /** Se llama cuando el pago termina. */
   onPaid?: () => void;
@@ -21,26 +23,28 @@ export interface PagoSeguroProps {
   container?: HTMLElement | null;
 }
 
-export function PagoSeguro({ open, onOpenChange, plan = "1", para = "tu PlayStation 5 Slim", onPaid, container }: PagoSeguroProps) {
+export function PagoSeguro({ open, onOpenChange, plan = "1", para, onPaid, container }: PagoSeguroProps) {
+  const t = useTextos(textos);
+  const f = useFormato();
   const [acepto, setAcepto] = useState(false);
   const [pagando, setPagando] = useState(false);
-  const elegido = planes[plan];
+  const cuota = t.alMes(f.precio(planes[plan].cuota));
 
   return (
-    <BottomSheet open={open} onOpenChange={onOpenChange} container={container} title="Confirmar y pagar" description={`Protección total de Allianz para ${para}`}>
+    <BottomSheet open={open} onOpenChange={onOpenChange} container={container} title={t.titulo} description={t.descripcion(para ?? t.para)}>
       <div className="flex flex-col gap-stack-lg">
-        <List header="Resumen" footer={`Total: ${elegido.total}. Sin permanencia.`}>
-          <ListItem title="Seguro" value="Daños, líquidos y robo" />
-          <ListItem title="Duración" value={elegido.duracion} />
-          <ListItem title="Cuota" value={elegido.precio} />
-          <ListItem title="Empieza" value="Hoy" />
+        <List header={t.resumen} footer={t.pie(f.precio(planes[plan].total))}>
+          <ListItem title={t.seguro} value={t.coberturas} />
+          <ListItem title={t.duracion} value={t.anos[plan]} />
+          <ListItem title={t.cuota} value={cuota} />
+          <ListItem title={t.empieza} value={t.hoy} />
         </List>
 
-        <List header="Pago">
-          <ListItem leading={<CreditCard className="size-icon-md text-content-brand" aria-hidden="true" />} title="Visa terminada en 4242" subtitle="Tarjeta guardada en Tiko" value="Cambiar" onClick={() => {}} />
+        <List header={t.pago}>
+          <ListItem leading={<CreditCard className="size-icon-md text-content-brand" aria-hidden="true" />} title={t.tarjeta.titulo} subtitle={t.tarjeta.subtitulo} value={t.tarjeta.cambiar} onClick={() => {}} />
         </List>
 
-        <Checkbox label="Acepto las condiciones del seguro" description="Contratas con Allianz Seguros. Puedes cancelarlo cuando quieras." checked={acepto} onCheckedChange={(v) => setAcepto(v === true)} required />
+        <Checkbox label={t.acepto.label} description={t.acepto.descripcion} checked={acepto} onCheckedChange={(v) => setAcepto(v === true)} required />
 
         <div className="pb-stack-sm">
           <Button
@@ -53,7 +57,7 @@ export function PagoSeguro({ open, onOpenChange, plan = "1", para = "tu PlayStat
               setTimeout(() => onPaid?.(), 1200);
             }}
           >
-            Pagar {elegido.precio}
+            {t.pagar(cuota)}
           </Button>
         </div>
       </div>

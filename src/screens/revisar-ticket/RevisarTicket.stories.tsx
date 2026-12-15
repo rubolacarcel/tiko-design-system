@@ -33,7 +33,7 @@ export const PedidoOnlineUnArticulo: StoryObj = {
   name: "Pedido online con un artículo",
   render: () => (
     <IPhoneFrame>
-      {(screen) => <RevisarTicket origen="online" articulos={[{ producto: "Xiaomi Smart Band 9", precio: "59,99 €" }]} container={screen} />}
+      {(screen) => <RevisarTicket origen="online" articulos={[{ producto: "Xiaomi Smart Band 9", precio: 59.99 }]} container={screen} />}
     </IPhoneFrame>
   ),
 };

@@ -1,0 +1,43 @@
+// Textos de la pantalla 9 (confirmar y pagar el seguro), en español y en inglés.
+import { defineTextos } from "../../index";
+
+export const textos = defineTextos({
+  es: {
+    titulo: "Confirmar y pagar",
+    para: "tu PlayStation 5 Slim",
+    descripcion: (para: string) => `Protección total de Allianz para ${para}`,
+    resumen: "Resumen",
+    pie: (total: string) => `Total: ${total}. Sin permanencia.`,
+    seguro: "Seguro",
+    coberturas: "Daños, líquidos y robo",
+    duracion: "Duración",
+    anos: { "1": "1 año", "2": "2 años" },
+    cuota: "Cuota",
+    alMes: (precio: string) => `${precio}/mes`,
+    empieza: "Empieza",
+    hoy: "Hoy",
+    pago: "Pago",
+    tarjeta: { titulo: "Visa terminada en 4242", subtitulo: "Tarjeta guardada en Tiko", cambiar: "Cambiar" },
+    acepto: { label: "Acepto las condiciones del seguro", descripcion: "Contratas con Allianz Seguros. Puedes cancelarlo cuando quieras." },
+    pagar: (precio: string) => `Pagar ${precio}`,
+  },
+  en: {
+    titulo: "Confirm and pay",
+    para: "your PlayStation 5 Slim",
+    descripcion: (para: string) => `Full protection from Allianz for ${para}`,
+    resumen: "Summary",
+    pie: (total: string) => `Total: ${total}. No commitment.`,
+    seguro: "Insurance",
+    coberturas: "Damage, liquids and theft",
+    duracion: "Length",
+    anos: { "1": "1 year", "2": "2 years" },
+    cuota: "Price",
+    alMes: (precio: string) => `${precio}/mo`,
+    empieza: "Starts",
+    hoy: "Today",
+    pago: "Payment",
+    tarjeta: { titulo: "Visa ending in 4242", subtitulo: "Card saved in Tiko", cambiar: "Change" },
+    acepto: { label: "I accept the insurance terms", descripcion: "Provided by Allianz Seguros. Cancel anytime." },
+    pagar: (precio: string) => `Pay ${precio}`,
+  },
+});

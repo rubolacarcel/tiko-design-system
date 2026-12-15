@@ -1,6 +1,6 @@
 // Validación de pantallas: comprueba que una pantalla usa solo el sistema y no inventa nada.
 // La usan el servidor MCP (herramienta validar_pantalla) y scripts/check.mjs (carpeta src/screens/).
-import { CODE_RULES, exportIndex, loadContracts, semanticNames } from "./system.mjs";
+import { CODE_RULES, exportIndex, i18nExports, loadContracts, semanticNames } from "./system.mjs";
 
 /** Importaciones permitidas en una pantalla. El sistema se importa solo desde su punto de entrada. */
 const SYSTEM_IMPORT = /^(?:\.\.\/)+index$|^(?:\.\.\/)+$|^@\/index$/;
@@ -38,6 +38,49 @@ const RAW_CONTROLS = [
   [/var\(--|\b[\w-]+-\((?:[\w]+:)?--/, "variable CSS a mano: una pantalla no usa tokens de componente ni variables; usa utilidades semánticas"],
 ];
 
+// Props que llevan texto para la persona. Su valor sale del diccionario de textos, nunca escrito tal cual (ADR 0008).
+const TEXT_PROPS = "title|label|message|description|placeholder|subtitle|header|footer|backLabel|hint|error|sheetTitle|cancelLabel|alt|aria-label";
+const LOOSE_TEXT = [
+  [new RegExp(`(?:^|[\\s{(,])(?:${TEXT_PROPS}|value)="([^"]*\\p{L}[^"]*)"`, "u"), "prop"],
+  [new RegExp(`(?:^|[\\s{(,])(?:${TEXT_PROPS}):\\s*["'\`]([^"'\`]*\\p{L}[^"'\`]*)["'\`]`, "u"), "prop"],
+  [/(?<![=-])>([^<>{}=]*\p{L}[^<>{}=]*)[<{]/u, "jsx"],
+  [new RegExp(`(?:${TEXT_PROPS})=\\{\`([^\`]*)\`\\}`, "u"), "plantilla"],
+  [/[?:]\s*"([^"]*)"/u, "ternario"],
+  [/^\s*([\p{L}¿¡][^<>{}()=;:"'`]*)$/u, "linea"],
+];
+
+/**
+ * Textos escritos tal cual en el código (en JSX o en props de texto). En una pantalla o un flujo, todo texto
+ * para la persona va en su diccionario (textos.ts) para que exista en español y en inglés.
+ * Devuelve [{ line, message, code }].
+ */
+export function findLooseText(source) {
+  const problems = [];
+  // Las importaciones (también las de varias líneas) no son texto: se vacían conservando la numeración.
+  const lines = source.replace(/^import\b[\s\S]*?from\s*["'][^"']+["'];?/gm, (m) => m.replace(/[^\n]/g, "")).split("\n");
+  lines.forEach((line, i) => {
+    if (/^\s*(\/\/|\*|\/\*|export\s+(type|interface)\b)/.test(line)) return;
+    for (const [re, kind] of LOOSE_TEXT) {
+      const m = line.match(re);
+      if (!m) continue;
+      const texto = m[1].trim();
+      // En una plantilla solo cuenta el texto fuera de ${…}; en un ternario, solo lo que parece una frase (no un id: "todos").
+      if (kind === "plantilla" && !/\p{L}{2,}/u.test(texto.replace(/\$\{[^}]*\}/g, ""))) continue;
+      if (kind === "ternario" && !/^[\p{Lu}¿¡]|\s/u.test(texto)) continue;
+      // Una palabra sola en su línea es texto de JSX solo si va justo detrás de una etiqueta (si no, es una prop booleana).
+      if (kind === "linea" && !/\s/.test(texto)) {
+        const prev = lines.slice(0, i).reverse().find((l) => l.trim());
+        if (!prev?.trim().endsWith(">")) continue;
+      }
+      // Nombres propios de marca sueltos (BrandLogo name="Allianz") no son prop de texto; los signos y números solos tampoco.
+      if (!/\p{L}{2,}/u.test(texto)) continue;
+      problems.push({ line: i + 1, message: `texto suelto «${texto}»: los textos van en el diccionario textos.ts de la pantalla ({ es, en }) y se leen con useTextos`, code: line.trim() });
+      break;
+    }
+  });
+  return problems;
+}
+
 const classesIn = (line) => [...line.matchAll(/className=(?:"([^"]*)"|\{`([^`]*)`\}|\{"([^"]*)"\})/g)].flatMap((m) => (m[1] ?? m[2] ?? m[3]).split(/\s+/).filter(Boolean));
 
 const bare = (cls) => cls.split(":").pop().replace(/^!/, "").replace(/^-/, "");
@@ -74,6 +117,7 @@ export function validateScreen(source) {
   const byExport = exportIndex(contracts);
   const names = semanticNames();
   const systemNames = new Set();
+  const i18n = i18nExports();
 
   // 1. Importaciones: solo el sistema (por su punto de entrada), React e iconos de lucide-react.
   for (const m of source.matchAll(/import\s+(type\s+)?([\s\S]*?)\s+from\s+["']([^"']+)["']/g)) {
@@ -85,7 +129,7 @@ export function validateScreen(source) {
         if (isType || raw.startsWith("type ")) continue;
         const name = raw.split(/\s+as\s+/)[0].trim();
         const local = raw.split(/\s+as\s+/).pop().trim();
-        if (name === "cn") continue;
+        if (name === "cn" || i18n.has(name)) continue;
         const c = byExport.get(name);
         if (!c) add(i, `"${name}" no existe en el sistema. No lo inventes: pide el componente con pedir_componente`);
         else if (c.status !== "stable") add(i, `"${name}" pertenece a ${c.name}, que está en "${c.status}". Las pantallas solo usan componentes stable`);
@@ -117,6 +161,9 @@ export function validateScreen(source) {
     const bad = (m[3] ?? m[4]).split(/\s+/).filter((c) => VISUAL_ON_COMPONENT.test(bare(c)));
     if (bad.length) add(i, `<${m[1]}> recibe clases de aspecto (${bad.join(" ")}): cambia su aspecto con las props del contrato`);
   }
+
+  // 4. Sin textos sueltos: todo texto para la persona sale del diccionario de la pantalla (español e inglés).
+  problems.push(...findLooseText(source));
 
   return problems.sort((a, b) => a.line - b.line);
 }

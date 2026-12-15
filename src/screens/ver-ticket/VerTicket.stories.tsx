@@ -1,13 +1,9 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { VerTicket } from "./VerTicket";
-import { DetalleCompra, ps5, smartBand } from "../detalle-compra/DetalleCompra";
+import { DetalleCompra, useComprasDeEjemplo } from "../detalle-compra/DetalleCompra";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
 
-const articulosPedido = [
-  { producto: "Xiaomi Smart Band 9", precio: "59,99 €" },
-  { producto: "Xiaomi Redmi Buds 6", precio: "39,99 €" },
-];
 
 const meta = {
   title: "Pantallas/11. Ticket original",
@@ -19,7 +15,9 @@ export default meta;
 
 function Ejemplo({ online = false }: { online?: boolean }) {
   const [open, setOpen] = useState(true);
+  const { ps5, smartBand, redmiBuds } = useComprasDeEjemplo();
   const compra = online ? smartBand : ps5;
+  const articulosPedido = [smartBand, redmiBuds].map((c) => ({ producto: c.producto, precio: c.precio }));
   return (
     <IPhoneFrame>
       {(screen) => (

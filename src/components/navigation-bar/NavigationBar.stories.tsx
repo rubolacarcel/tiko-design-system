@@ -6,12 +6,14 @@ import { TabBar } from "../tab-bar";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../card";
 import { Badge } from "../badge";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
+import { t } from "../../foundations/idioma-historias";
 
 const meta = {
   title: "Componentes/NavigationBar",
   component: NavigationBar,
   args: { title: "Mis tickets" },
   parameters: {
+    en: { title: "My receipts" },
     docs: {
       description: {
         component:
@@ -26,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Large: Story = {
   name: "Large (título grande)",
-  args: { actions: <NavigationBarButton label="Añadir ticket" icon={<Plus />} /> },
+  render: (args) => <NavigationBar {...args} actions={<NavigationBarButton label={t("Añadir ticket", "Add receipt")} icon={<Plus />} />} />,
 };
 
 export const Inline: Story = {
@@ -35,21 +37,24 @@ export const Inline: Story = {
     variant: "inline",
     title: "PlayStation 5",
     backLabel: "Tickets",
-    actions: <NavigationBarButton label="Compartir" icon={<Share />} />,
   },
+  parameters: { en: { title: "PlayStation 5", backLabel: "Receipts" } },
+  render: (args) => <NavigationBar {...args} actions={<NavigationBarButton label={t("Compartir", "Share")} icon={<Share />} />} />,
 };
 
 export const ConTexto: Story = {
   name: "Con acción de texto",
-  args: { variant: "inline", title: "Ajustes", backLabel: "Perfil", actions: <NavigationBarButton label="Editar" /> },
+  args: { variant: "inline", title: "Ajustes", backLabel: "Perfil" },
+  parameters: { en: { title: "Settings", backLabel: "Profile" } },
+  render: (args) => <NavigationBar {...args} actions={<NavigationBarButton label={t("Editar", "Edit")} />} />,
 };
 
-const tickets = [
-  { product: "PlayStation 5", store: "MediaMarkt · 12 mar 2025", status: "Garantía hasta mar 2027", tone: "success" as const },
-  { product: "AirPods Pro", store: "Apple Store · 3 ene 2024", status: "Caduca en 19 días", tone: "warning" as const },
-  { product: "Freidora de aire", store: "El Corte Inglés · 8 jun 2022", status: "Sin garantía", tone: "neutral" as const },
-  { product: "iPhone 16", store: "Amazon · 20 sep 2025", status: "Garantía hasta sep 2028", tone: "success" as const },
-  { product: "Aspiradora Dyson V15", store: "Fnac · 2 feb 2024", status: "Garantía hasta feb 2027", tone: "success" as const },
+const tickets = () => [
+  { product: "PlayStation 5", store: t("MediaMarkt · 12 mar 2025", "MediaMarkt · Mar 12, 2025"), status: t("Garantía hasta mar 2027", "Warranty until Mar 2027"), tone: "success" as const },
+  { product: "AirPods Pro", store: t("Apple Store · 3 ene 2024", "Apple Store · Jan 3, 2024"), status: t("Caduca en 19 días", "Expires in 19 days"), tone: "warning" as const },
+  { product: t("Freidora de aire", "Air fryer"), store: t("El Corte Inglés · 8 jun 2022", "El Corte Inglés · Jun 8, 2022"), status: t("Sin garantía", "No warranty"), tone: "neutral" as const },
+  { product: "iPhone 16", store: t("Amazon · 20 sep 2025", "Amazon · Sep 20, 2025"), status: t("Garantía hasta sep 2028", "Warranty until Sep 2028"), tone: "success" as const },
+  { product: t("Aspiradora Dyson V15", "Dyson V15 vacuum"), store: t("Fnac · 2 feb 2024", "Fnac · Feb 2, 2024"), status: t("Garantía hasta feb 2027", "Warranty until Feb 2027"), tone: "success" as const },
 ];
 
 function PantallaTickets() {
@@ -57,27 +62,27 @@ function PantallaTickets() {
   return (
     <IPhoneFrame>
       <NavigationBar
-        title="Mis tickets"
+        title={t("Mis tickets", "My receipts")}
         actions={
           <>
-            <NavigationBarButton label="Buscar" icon={<Search />} />
-            <NavigationBarButton label="Añadir ticket" icon={<Plus />} />
+            <NavigationBarButton label={t("Buscar", "Search")} icon={<Search />} />
+            <NavigationBarButton label={t("Añadir ticket", "Add receipt")} icon={<Plus />} />
           </>
         }
       />
       <main className="flex flex-1 flex-col overflow-auto pb-safe-bottom">
         <div className="flex flex-col gap-stack-md px-screen-gutter pt-stack-md pb-screen-tab-bar-clearance">
-        {tickets.map((t) => (
-          <Card key={t.product}>
+        {tickets().map((k) => (
+          <Card key={k.product}>
             <CardHeader>
               <div className="flex flex-col gap-stack-xs">
-                <CardTitle>{t.product}</CardTitle>
-                <CardDescription>{t.store}</CardDescription>
+                <CardTitle>{k.product}</CardTitle>
+                <CardDescription>{k.store}</CardDescription>
               </div>
             </CardHeader>
             <CardContent>
               <div>
-                <Badge tone={t.tone}>{t.status}</Badge>
+                <Badge tone={k.tone}>{k.status}</Badge>
               </div>
             </CardContent>
           </Card>
@@ -88,10 +93,10 @@ function PantallaTickets() {
         value={tab}
         onValueChange={setTab}
         items={[
-          { value: "tickets", label: "Tickets", icon: <Receipt /> },
-          { value: "garantias", label: "Garantías", icon: <ShieldCheck /> },
-          { value: "avisos", label: "Avisos", icon: <Bell />, badge: 2 },
-          { value: "perfil", label: "Perfil", icon: <User /> },
+          { value: "tickets", label: t("Tickets", "Receipts"), icon: <Receipt /> },
+          { value: "garantias", label: t("Garantías", "Warranties"), icon: <ShieldCheck /> },
+          { value: "avisos", label: t("Avisos", "Alerts"), icon: <Bell />, badge: 2 },
+          { value: "perfil", label: t("Perfil", "Profile"), icon: <User /> },
         ]}
       />
     </IPhoneFrame>

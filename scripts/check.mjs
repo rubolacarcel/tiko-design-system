@@ -4,7 +4,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { ROOT, loadTokens, validateTokens, resolve, contrast, componentVar } from "./lib/tokens.mjs";
 import { CODE_RULES } from "./lib/system.mjs";
-import { validateScreen } from "./lib/screen-check.mjs";
+import { findLooseText, validateScreen } from "./lib/screen-check.mjs";
 
 const errors = [];
 const fail = (area, msg) => errors.push(`[${area}] ${msg}`);
@@ -115,8 +115,15 @@ for (const file of screenFiles) {
   for (const p of validateScreen(readFileSync(file, "utf8"))) fail("pantallas", `${relative(ROOT, file)}:${p.line} ${p.message}\n      ${p.code}`);
 }
 
+// 7. Flujos: sin textos sueltos. Todo texto va en su textos.ts, en español y en inglés (ADR 0008).
+const flowsDir = join(ROOT, "src/flows");
+const flowFiles = existsSync(flowsDir) ? walk(flowsDir).filter((f) => f.endsWith(".tsx") && !f.endsWith(".stories.tsx")) : [];
+for (const file of flowFiles) {
+  for (const p of findLooseText(readFileSync(file, "utf8"))) fail("flujos", `${relative(ROOT, file)}:${p.line} ${p.message}\n      ${p.code}`);
+}
+
 if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n\n${errors.join("\n")}\n`);
   process.exit(1);
 }
-console.log(`✓ Todo en orden: tokens, contraste (${pairs.length} pares × 2 modos), ${contractIds.length} contratos, código y ${screenFiles.length} pantallas.`);
+console.log(`✓ Todo en orden: tokens, contraste (${pairs.length} pares × 2 modos), ${contractIds.length} contratos, código, ${screenFiles.length} pantallas y ${flowFiles.length} flujo(s) sin textos sueltos.`);

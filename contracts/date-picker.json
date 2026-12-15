@@ -3,7 +3,7 @@
   "id": "date-picker",
   "name": "DatePicker",
   "status": "stable",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "source": "src/components/date-picker/DatePicker.tsx",
   "story": "src/components/date-picker/DatePicker.stories.tsx",
   "purpose": "Campo de fecha con el selector de ruedas de iOS: al tocarlo sube una hoja con día, mes y año, Cancelar y OK. Sustituye al calendario del navegador (fecha de compra, fin de garantía).",
@@ -54,7 +54,7 @@
     "placeholder": {
       "type": "string",
       "default": "Elegir fecha",
-      "description": "Texto del campo sin fecha."
+      "description": "Texto del campo sin fecha. El valor por defecto sigue el idioma (ADR 0008): «Elegir fecha» en español, «Choose a date» en inglés."
     },
     "sheetTitle": {
       "type": "string",
@@ -179,7 +179,8 @@
     "El campo es un botón asociado a su etiqueta; abre un diálogo (Radix Dialog) con título, foco atrapado y Escape para cerrar.",
     "Cada rueda es un listbox con nombre (Día, Mes, Año) y opción marcada; se maneja con flechas arriba y abajo, Re Pág/Av Pág, Inicio y Fin.",
     "Cancelar y OK tienen 44 pt de área de toque. La fecha solo cambia al pulsar OK.",
-    "El día se ajusta solo si no existe en el mes elegido (31 de abril pasa a 30)."
+    "El día se ajusta solo si no existe en el mes elegido (31 de abril pasa a 30).",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

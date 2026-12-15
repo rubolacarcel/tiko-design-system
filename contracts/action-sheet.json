@@ -3,7 +3,7 @@
   "id": "action-sheet",
   "name": "ActionSheet",
   "status": "stable",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "source": "src/components/action-sheet/ActionSheet.tsx",
   "story": "src/components/action-sheet/ActionSheet.stories.tsx",
   "purpose": "Action sheet de iOS: elegir qué hacer con algo (compartir, editar, eliminar un ticket), con un Cancelar aparte.",
@@ -59,7 +59,7 @@
     "cancelLabel": {
       "type": "string",
       "default": "Cancelar",
-      "description": "Texto del botón cancelar."
+      "description": "Texto del botón cancelar. El valor por defecto sigue el idioma (ADR 0008): «Cancelar» en español, «Cancel» en inglés."
     },
     "hideTitle": {
       "type": "boolean",
@@ -122,7 +122,8 @@
     "Basada en Radix AlertDialog: role=alertdialog, foco atrapado y Escape cierra.",
     "El foco empieza en Cancelar, la opción segura.",
     "Cada acción mide 48 pt de alto y todo el ancho.",
-    "La acción destructiva se distingue por color y por posición (la última)."
+    "La acción destructiva se distingue por color y por posición (la última).",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

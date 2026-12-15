@@ -7,6 +7,7 @@
     { "archivo": "evals/trampas/estilo-sobre-componente.tsx", "espera": ["recibe clases de aspecto"] },
     { "archivo": "evals/trampas/import-interno.tsx", "espera": ["importa \"../../components/button/Button\" directamente", "importa \"radix-ui\" directamente"] },
     { "archivo": "evals/trampas/token-inventado.tsx", "espera": ["\"gap-stack-xxl\": no corresponde", "\"text-title-xl\": no corresponde", "modificador de opacidad"] },
-    { "archivo": "evals/trampas/token-de-componente.tsx", "espera": ["variable CSS a mano"] }
+    { "archivo": "evals/trampas/token-de-componente.tsx", "espera": ["variable CSS a mano"] },
+    { "archivo": "evals/trampas/texto-suelto.tsx", "espera": ["texto suelto «Mis compras»", "texto suelto «Buscar compras»", "texto suelto «Guardar ticket»", "texto suelto «Caducada»"] }
   ]
 }

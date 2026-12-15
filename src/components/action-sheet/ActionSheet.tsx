@@ -1,6 +1,9 @@
 import type { ReactNode } from "react";
 import { AlertDialog } from "radix-ui";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({ es: { cancel: "Cancelar" }, en: { cancel: "Cancel" } });
 
 export interface ActionSheetAction {
   /** Texto de la acción. Un verbo: "Compartir ticket". */
@@ -24,7 +27,7 @@ export interface ActionSheetProps {
   message?: string;
   /** Entre 1 y 5 acciones. La destructiva va la última. */
   actions: ActionSheetAction[];
-  /** Texto del botón que cierra sin hacer nada. */
+  /** Texto del botón que cierra sin hacer nada. Por defecto, «Cancelar» («Cancel» en inglés). */
   cancelLabel?: string;
   /** Oculta el título visualmente (sigue disponible para lectores de pantalla). */
   hideTitle?: boolean;
@@ -49,10 +52,11 @@ export function ActionSheet({
   title,
   message,
   actions,
-  cancelLabel = "Cancelar",
+  cancelLabel,
   hideTitle = false,
   container,
 }: ActionSheetProps) {
+  const t = useTextos(textos);
   const group = "overflow-hidden rounded-(--action-sheet-radius) bg-(--action-sheet-bg) backdrop-blur-(--action-sheet-blur)";
   return (
     <AlertDialog.Root open={open} onOpenChange={onOpenChange}>
@@ -84,7 +88,7 @@ export function ActionSheet({
               </AlertDialog.Action>
             ))}
           </div>
-          <AlertDialog.Cancel className={cn(group, actionClasses, "text-title-sm text-(color:--action-sheet-action-fg)")}>{cancelLabel}</AlertDialog.Cancel>
+          <AlertDialog.Cancel className={cn(group, actionClasses, "text-title-sm text-(color:--action-sheet-action-fg)")}>{cancelLabel ?? t.cancel}</AlertDialog.Cancel>
           <span aria-hidden="true" />
         </AlertDialog.Content>
       </AlertDialog.Portal>

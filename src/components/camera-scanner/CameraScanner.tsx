@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Image as ImageIcon, X, Zap, ZapOff } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
 
 export type CameraScannerStatus = "searching" | "detected" | "capturing";
 
@@ -24,11 +25,24 @@ export interface CameraScannerProps {
   className?: string;
 }
 
-const defaultHint: Record<CameraScannerStatus, string> = {
-  searching: "Encuadra el ticket dentro del marco",
-  detected: "Ticket detectado. Mantén el móvil quieto",
-  capturing: "Guardando el ticket…",
-};
+const textos = defineTextos({
+  es: {
+    hint: { searching: "Encuadra el ticket dentro del marco", detected: "Ticket detectado. Mantén el móvil quieto", capturing: "Guardando el ticket…" } as Record<CameraScannerStatus, string>,
+    region: "Escanear ticket",
+    close: "Cerrar cámara",
+    flash: "Flash",
+    gallery: "Elegir foto de la galería",
+    capture: "Hacer foto del ticket",
+  },
+  en: {
+    hint: { searching: "Fit the receipt inside the frame", detected: "Receipt detected. Hold your phone still", capturing: "Saving the receipt…" },
+    region: "Scan receipt",
+    close: "Close camera",
+    flash: "Flash",
+    gallery: "Choose a photo from your library",
+    capture: "Take a photo of the receipt",
+  },
+});
 
 const roundButton = cn(
   "inline-flex size-(--camera-scanner-button-size) shrink-0 items-center justify-center rounded-pill cursor-pointer",
@@ -52,10 +66,11 @@ export function CameraScanner({
   onClose,
   className,
 }: CameraScannerProps) {
+  const t = useTextos(textos);
   const capturing = status === "capturing";
   return (
     <section
-      aria-label="Escanear ticket"
+      aria-label={t.region}
       className={cn("relative flex size-full flex-col overflow-hidden bg-(--camera-scanner-bg) text-(color:--camera-scanner-fg)", className)}
     >
       {/* Imagen de la cámara, a sangre. */}
@@ -65,13 +80,13 @@ export function CameraScanner({
 
       {/* Barra superior. */}
       <div className="relative z-10 flex items-center justify-between px-(--camera-scanner-padding) pt-safe-top">
-        <button type="button" aria-label="Cerrar cámara" onClick={onClose} className={roundButton}>
+        <button type="button" aria-label={t.close} onClick={onClose} className={roundButton}>
           <X aria-hidden="true" />
         </button>
         {onFlashChange && (
           <button
             type="button"
-            aria-label="Flash"
+            aria-label={t.flash}
             aria-pressed={flash}
             onClick={() => onFlashChange(!flash)}
             className={roundButton}
@@ -95,7 +110,7 @@ export function CameraScanner({
           role="status"
           className="rounded-pill bg-(--camera-scanner-control-bg) backdrop-blur-(--camera-scanner-blur) px-(--camera-scanner-hint-padding-x) py-(--camera-scanner-hint-padding-y) text-body-sm"
         >
-          {hint ?? defaultHint[status]}
+          {hint ?? t.hint[status]}
         </p>
       </div>
 
@@ -103,7 +118,7 @@ export function CameraScanner({
       <div className="relative z-10 grid grid-cols-3 items-center px-(--camera-scanner-padding) pt-(--camera-scanner-padding) pb-safe-bottom">
         <div className="flex justify-start">
           {onPickFromGallery && (
-            <button type="button" aria-label="Elegir foto de la galería" onClick={onPickFromGallery} className={roundButton}>
+            <button type="button" aria-label={t.gallery} onClick={onPickFromGallery} className={roundButton}>
               <ImageIcon aria-hidden="true" />
             </button>
           )}
@@ -111,7 +126,7 @@ export function CameraScanner({
         <div className="flex justify-center pb-(--camera-scanner-padding)">
           <button
             type="button"
-            aria-label="Hacer foto del ticket"
+            aria-label={t.capture}
             onClick={onCapture}
             disabled={capturing}
             aria-busy={capturing || undefined}

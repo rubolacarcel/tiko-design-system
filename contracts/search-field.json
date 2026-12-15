@@ -3,7 +3,7 @@
   "id": "search-field",
   "name": "SearchField",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/search-field/SearchField.tsx",
   "story": "src/components/search-field/SearchField.stories.tsx",
   "purpose": "Buscador de iOS: campo gris con lupa y botón para borrar. Para buscar tickets, tiendas o productos.",
@@ -33,7 +33,7 @@
     "placeholder": {
       "type": "string",
       "default": "Buscar",
-      "description": "Texto de ejemplo."
+      "description": "Texto de ejemplo. El valor por defecto sigue el idioma (ADR 0008): «Buscar» en español, «Search» en inglés."
     },
     "value": {
       "type": "string",
@@ -90,7 +90,8 @@
     "role=search en el contenedor y aria-label en el campo.",
     "Botón borrar con aria-label y 44 pt de área de toque.",
     "Placeholder con contraste AA sobre el fondo gris.",
-    "44 pt de alto."
+    "44 pt de alto.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

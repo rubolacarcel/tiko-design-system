@@ -16,17 +16,25 @@ import {
   ListItem,
   NavigationBar,
   NavigationBarButton,
+  useFormato,
+  useTextos,
   type BadgeTone,
 } from "../../index";
+import { textos } from "./textos";
 
-/** Datos de una compra para su detalle. */
+/** Datos de una compra para su detalle. Los textos llegan ya en el idioma de la pantalla; fechas y precio, sin formatear. */
 export interface Compra {
+  /** Identificador estable (no cambia con el idioma). */
+  id: string;
   producto: string;
   /** Nombre corto para la barra de navegación de las pantallas siguientes («PS5»). */
   corto: string;
   tienda: string;
-  precio: string;
+  /** Precio en euros. */
+  precio: number;
+  /** Fecha de compra, en ISO (AAAA-MM-DD). */
   fechaCompra: string;
+  /** Fin de la garantía, en ISO (AAAA-MM-DD). */
   finGarantia: string;
   /** Estado de la garantía, en la insignia de la tarjeta. */
   estado: string;
@@ -45,63 +53,14 @@ export interface Compra {
     email: string;
     telefono: string;
     /** Otros artículos del mismo pedido. Cada uno tiene su propia ficha y su propia garantía. */
-    otrosArticulos?: string[];
+    otrosArticulos?: { id: string; producto: string }[];
   };
 }
 
-export const ps5: Compra = {
-  producto: "PlayStation 5 Slim",
-  corto: "PS5",
-  tienda: "MediaMarkt",
-  precio: "449,99 €",
-  fechaCompra: "12 mar 2025",
-  finGarantia: "12 mar 2028",
-  estado: "En garantía · quedan 2 años y 3 meses",
-  tono: "success",
-  avisoActivado: true,
-  oferta: { titulo: "Protege tu PlayStation", descripcion: "Seguro de daños y líquidos de Allianz desde 4,49 €/mes." },
-  accesorios: "Accesorios para tu PS5",
-};
-
-/** Datos del pedido online de ejemplo: dos artículos en el mismo pedido. Inventados. */
-const pedidoXiaomi = {
-  numeroPedido: "ES-2512-0417731",
-  numeroFactura: "FES2C000000048213",
-  vendedor: "Xiaomi Store España",
-  email: "soporte@xiaomistore.example",
-  telefono: "900 000 000",
-};
-
-/** Compra de ejemplo que viene de un pedido online (captura o PDF) con dos artículos. */
-export const smartBand: Compra = {
-  producto: "Xiaomi Smart Band 9",
-  corto: "Band 9",
-  tienda: "Xiaomi Store",
-  precio: "59,99 €",
-  fechaCompra: "5 dic 2025",
-  finGarantia: "5 dic 2028",
-  estado: "En garantía · quedan 3 años",
-  tono: "success",
-  avisoActivado: true,
-  oferta: { titulo: "Protege tu pulsera", descripcion: "Pantalla rota, líquidos y robo con Allianz desde 4,49 €/mes." },
-  accesorios: "Correas para tu Smart Band",
-  pedido: { ...pedidoXiaomi, otrosArticulos: ["Xiaomi Redmi Buds 6"] },
-};
-
-/** El otro artículo del mismo pedido: su propia ficha, con su propia garantía. */
-export const redmiBuds: Compra = {
-  producto: "Xiaomi Redmi Buds 6",
-  corto: "Buds 6",
-  tienda: "Xiaomi Store",
-  precio: "39,99 €",
-  fechaCompra: "5 dic 2025",
-  finGarantia: "5 dic 2028",
-  estado: "En garantía · quedan 3 años",
-  tono: "success",
-  avisoActivado: true,
-  oferta: { titulo: "Protege tus auriculares", descripcion: "Pérdida, robo y daños con Allianz desde 4,49 €/mes." },
-  pedido: { ...pedidoXiaomi, otrosArticulos: ["Xiaomi Smart Band 9"] },
-};
+/** Compras de ejemplo (PS5 con ticket en papel; Smart Band y Redmi Buds del mismo pedido online) en el idioma actual. */
+export function useComprasDeEjemplo() {
+  return useTextos(textos).ejemplos;
+}
 
 export interface DetalleCompraProps {
   /** La compra que se enseña. Por defecto, la PlayStation 5 de la demo. */
@@ -111,7 +70,7 @@ export interface DetalleCompraProps {
   /** Se llama al pulsar «Ver ticket original». */
   onTicket?: () => void;
   /** Abre otra compra (por ejemplo, otro artículo del mismo pedido). */
-  onOpenCompra?: (producto: string) => void;
+  onOpenCompra?: (id: string) => void;
   onOffer?: () => void;
   onAccessories?: () => void;
   /** Aviso arriba al llegar (por ejemplo, «Ticket guardado»). */
@@ -122,7 +81,10 @@ export interface DetalleCompraProps {
   container?: HTMLElement | null;
 }
 
-export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTicket = () => {}, onOpenCompra = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
+export function DetalleCompra({ compra: dada, onBack, onShare = () => {}, onTicket = () => {}, onOpenCompra = () => {}, onOffer, onAccessories, aviso, asegurado = false, container }: DetalleCompraProps) {
+  const t = useTextos(textos);
+  const f = useFormato();
+  const compra = dada ?? t.ejemplos.ps5;
   const [confirmar, setConfirmar] = useState(false);
   const [avisoVisible, setAvisoVisible] = useState(true);
 
@@ -131,9 +93,9 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
       <NavigationBar
         variant="inline"
         title={compra.producto}
-        backLabel="Compras"
+        backLabel={t.volver}
         onBack={onBack}
-        actions={<NavigationBarButton label="Compartir ticket" icon={<Share />} onClick={onShare} />}
+        actions={<NavigationBarButton label={t.compartir} icon={<Share />} onClick={onShare} />}
       />
       <main className="flex flex-1 flex-col gap-stack-lg overflow-auto px-screen-gutter pt-stack-md pb-safe-bottom">
         {aviso && avisoVisible && (
@@ -151,7 +113,7 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
               <div className="flex flex-col gap-stack-xs">
                 <CardTitle>{compra.producto}</CardTitle>
                 <CardDescription>
-                  {compra.tienda} · {compra.precio}
+                  {compra.tienda} · {f.precio(compra.precio)}
                 </CardDescription>
               </div>
             </div>
@@ -163,49 +125,49 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
               </Badge>
               {compra.pedido && (
                 <Badge tone="neutral" icon={<FileText />}>
-                  Pedido online
+                  {t.pedidoOnline}
                 </Badge>
               )}
               {asegurado && (
                 <Badge tone="info" icon={<ShieldCheck />}>
-                  Asegurado con Allianz
+                  {t.aseguradoCon}
                 </Badge>
               )}
             </div>
           </CardContent>
         </Card>
 
-        <List header="Garantía" footer={compra.avisoActivado ? "Te avisaremos 30 días antes de que termine." : undefined}>
-          <ListItem title="Fecha de compra" value={compra.fechaCompra} />
-          <ListItem title="Fin de la garantía" value={compra.finGarantia} />
-          <ListItem title="Aviso de caducidad" value={compra.avisoActivado ? "Activado" : "Desactivado"} />
+        <List header={t.garantia} footer={compra.avisoActivado ? t.teAvisaremos : undefined}>
+          <ListItem title={t.fechaCompra} value={f.fecha(compra.fechaCompra)} />
+          <ListItem title={t.finGarantia} value={f.fecha(compra.finGarantia)} />
+          <ListItem title={t.avisoCaducidad} value={compra.avisoActivado ? t.activado : t.desactivado} />
         </List>
 
         {compra.pedido && (
           <>
-            <List header="Pedido online">
-              <ListItem title="Número de pedido" value={compra.pedido.numeroPedido} />
-              <ListItem title="Número de factura" value={compra.pedido.numeroFactura} />
-              <ListItem title="Vendido por" value={compra.pedido.vendedor} />
-              <ListItem title="Pago" value="Pagado" />
+            <List header={t.pedidoOnline}>
+              <ListItem title={t.numeroPedido} value={compra.pedido.numeroPedido} />
+              <ListItem title={t.numeroFactura} value={compra.pedido.numeroFactura} />
+              <ListItem title={t.vendidoPor} value={compra.pedido.vendedor} />
+              <ListItem title={t.pago} value={t.pagado} />
             </List>
             {compra.pedido.otrosArticulos && compra.pedido.otrosArticulos.length > 0 && (
-              <List header="En el mismo pedido" footer="Cada artículo tiene su propia ficha y su propia garantía.">
+              <List header={t.mismoPedido} footer={t.mismoPedidoNota}>
                 {compra.pedido.otrosArticulos.map((otro) => (
-                  <ListItem key={otro} leading={<Package className="size-icon-md text-content-brand" aria-hidden="true" />} title={otro} onClick={() => onOpenCompra(otro)} />
+                  <ListItem key={otro.id} leading={<Package className="size-icon-md text-content-brand" aria-hidden="true" />} title={otro.producto} onClick={() => onOpenCompra(otro.id)} />
                 ))}
               </List>
             )}
-            <List header="Reclamar a la tienda" footer="El correo ya lleva el número de pedido y el de factura.">
+            <List header={t.reclamar} footer={t.reclamarNota}>
               <ListItem
                 leading={<Mail className="size-icon-md text-content-brand" aria-hidden="true" />}
-                title="Escribir a la tienda"
+                title={t.escribir}
                 subtitle={compra.pedido.email}
-                href={`mailto:${compra.pedido.email}?subject=${encodeURIComponent(`Reclamación del pedido ${compra.pedido.numeroPedido}`)}&body=${encodeURIComponent(`Hola:\n\nTengo un problema con ${compra.producto} (pedido ${compra.pedido.numeroPedido}, factura ${compra.pedido.numeroFactura}), comprado el ${compra.fechaCompra} y en garantía hasta el ${compra.finGarantia}.\n\n`)}`}
+                href={`mailto:${compra.pedido.email}?subject=${encodeURIComponent(t.asunto(compra.pedido.numeroPedido))}&body=${encodeURIComponent(t.cuerpo(compra.producto, compra.pedido.numeroPedido, compra.pedido.numeroFactura, f.fecha(compra.fechaCompra), f.fecha(compra.finGarantia)))}`}
               />
               <ListItem
                 leading={<Phone className="size-icon-md text-content-brand" aria-hidden="true" />}
-                title="Llamar"
+                title={t.llamar}
                 subtitle={compra.pedido.telefono}
                 href={`tel:${compra.pedido.telefono.replaceAll(" ", "")}`}
               />
@@ -213,15 +175,15 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
           </>
         )}
 
-        <List header="Ticket">
-          <ListItem leading={<Receipt className="size-icon-md text-content-brand" aria-hidden="true" />} title={compra.pedido ? "Ver factura del pedido" : "Ver ticket original"} onClick={onTicket} />
-          <ListItem leading={<Share className="size-icon-md text-content-brand" aria-hidden="true" />} title="Compartir ticket" onClick={onShare} />
+        <List header={t.ticket}>
+          <ListItem leading={<Receipt className="size-icon-md text-content-brand" aria-hidden="true" />} title={compra.pedido ? t.verFactura : t.verTicket} onClick={onTicket} />
+          <ListItem leading={<Share className="size-icon-md text-content-brand" aria-hidden="true" />} title={t.compartir} onClick={onShare} />
         </List>
 
         {asegurado ? (
-          <List header="Seguro" footer="Puedes cancelarlo cuando quieras desde la app de Allianz.">
-            <ListItem leading={<BrandLogo name="Allianz" src="./logos/allianz.png" size="sm" decorative />} title="Protección total" subtitle="Daños, líquidos y robo" value="Activo" />
-            <ListItem title="Número de póliza" value="ALZ-48213" />
+          <List header={t.seguro} footer={t.seguroNota}>
+            <ListItem leading={<BrandLogo name="Allianz" src="./logos/allianz.png" size="sm" decorative />} title={t.proteccionTotal} subtitle={t.coberturas} value={t.activo} />
+            <ListItem title={t.numeroPoliza} value={t.poliza} />
           </List>
         ) : compra.oferta ? (
           <Card variant="outlined">
@@ -234,7 +196,7 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
             </CardHeader>
             <CardContent>
               <Button variant="secondary" fullWidth iconStart={<ShieldPlus />} onClick={onOffer}>
-                Ver seguro
+                {t.verSeguro}
               </Button>
               {compra.accesorios && (
                 <Button variant="ghost" fullWidth onClick={onAccessories}>
@@ -247,7 +209,7 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
 
         <div className="pb-stack-lg">
           <List>
-            <ListItem title="Eliminar compra" destructive onClick={() => setConfirmar(true)} />
+            <ListItem title={t.eliminar} destructive onClick={() => setConfirmar(true)} />
           </List>
         </div>
       </main>
@@ -255,11 +217,11 @@ export function DetalleCompra({ compra = ps5, onBack, onShare = () => {}, onTick
         open={confirmar}
         onOpenChange={setConfirmar}
         container={container}
-        title="¿Eliminar esta compra?"
-        message="Perderás el ticket y los avisos de garantía."
+        title={t.eliminarTitulo}
+        message={t.eliminarMensaje}
         actions={[
-          { label: "Cancelar", style: "cancel" },
-          { label: "Eliminar", style: "destructive" },
+          { label: t.cancelar, style: "cancel" },
+          { label: t.eliminarBoton, style: "destructive" },
         ]}
       />
     </>

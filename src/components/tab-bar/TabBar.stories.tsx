@@ -9,12 +9,19 @@ const items: TabBarItem[] = [
   { value: "avisos", label: "Avisos", icon: <Bell /> },
   { value: "perfil", label: "Perfil", icon: <User /> },
 ];
+const itemsEn: TabBarItem[] = [
+  { value: "tickets", label: "Receipts", icon: <Receipt /> },
+  { value: "garantias", label: "Warranties", icon: <ShieldCheck /> },
+  { value: "avisos", label: "Alerts", icon: <Bell /> },
+  { value: "perfil", label: "Profile", icon: <User /> },
+];
 
 const meta = {
   title: "Componentes/TabBar",
   component: TabBar,
   args: { items, value: "tickets", className: "relative" },
   parameters: {
+    en: { items: itemsEn },
     docs: {
       description: {
         component:
@@ -35,11 +42,13 @@ export const ConAvisos: Story = {
     value: "tickets",
     items: items.map((i) => (i.value === "avisos" ? { ...i, badge: 3 } : i.value === "garantias" ? { ...i, badge: 120 } : i)),
   },
+  parameters: { en: { items: itemsEn.map((i) => (i.value === "avisos" ? { ...i, badge: 3 } : i.value === "garantias" ? { ...i, badge: 120 } : i)) } },
 };
 
 export const SinEtiquetas: Story = {
   name: "Solo iconos (estilo Instagram)",
   args: { showLabels: false, items: items.map((i) => (i.value === "avisos" ? { ...i, badge: 2 } : i)) },
+  parameters: { en: { items: itemsEn.map((i) => (i.value === "avisos" ? { ...i, badge: 2 } : i)) } },
 };
 
 export const Interactiva: Story = {

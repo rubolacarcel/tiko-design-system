@@ -3,7 +3,7 @@
   "id": "spinner",
   "name": "Spinner",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/spinner/Spinner.tsx",
   "story": "src/components/spinner/Spinner.stories.tsx",
   "purpose": "Indica que algo está cargando y no se sabe cuánto tardará.",
@@ -38,7 +38,7 @@
     },
     "label": {
       "type": "string",
-      "description": "Texto para lectores de pantalla.",
+      "description": "Texto para lectores de pantalla. El valor por defecto sigue el idioma (ADR 0008): «Cargando» en español, «Loading» en inglés.",
       "default": "Cargando"
     },
     "inheritColor": {
@@ -62,7 +62,8 @@
   ],
   "accessibility": [
     "role=status con texto oculto.",
-    "Gira de forma continua; no parpadea."
+    "Gira de forma continua; no parpadea.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

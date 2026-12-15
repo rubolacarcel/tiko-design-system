@@ -20,7 +20,8 @@ Flujo obligatorio:
 1. reglas_de_pantalla: lee las reglas una vez al empezar.
 2. listar_componentes: mira qué componentes stable hay y para qué sirve cada uno.
 3. ver_componente: lee el contrato completo de cada componente que vayas a usar (props, valores, accesibilidad, ejemplos).
-4. buscar_tokens: para la maquetación entre componentes (márgenes, separaciones, textos sueltos) usa solo utilidades semánticas.
+4. buscar_tokens: para la maquetación entre componentes (márgenes, separaciones, estilos de texto) usa solo utilidades semánticas.
+   Los textos van en textos.ts, en español y en inglés (reglas_de_pantalla, regla 9).
 5. validar_pantalla: pasa el código completo de la pantalla. Corrige hasta que no haya problemas.
 6. Si necesitas algo que el sistema no tiene, NO lo improvises: llama a pedir_componente y para.
 
@@ -51,7 +52,8 @@ server.registerTool(
 6. Accesibilidad WCAG 2.2 AA: cada control con etiqueta accesible (aria-label si solo lleva icono), títulos en orden, textos alternativos.
 7. Zonas seguras de iOS: NavigationBar y TabBar ya las aplican. Si una pantalla no lleva barra, usa pt-safe-top, pb-safe-bottom y px-safe.
 8. Si falta algo, no se improvisa: pedir_componente y parar. Una pantalla incompleta es mejor que una inventada.
-9. Antes de entregar, validar_pantalla tiene que devolver cero problemas, y \`npm run verify\` tiene que pasar.`)
+9. Textos en dos idiomas (ADR 0008): ningún texto se escribe tal cual. Van en \`src/screens/<id>/textos.ts\` con \`defineTextos({ es: {…}, en: {…} })\` y se leen con \`const t = useTextos(textos)\` (importa \`defineTextos\`, \`useTextos\` y \`useFormato\` desde el sistema). Fechas en ISO y precios en euros: se formatean con \`useFormato()\` (\`f.fecha("2025-03-12")\`, \`f.precio(449.99)\`).
+10. Antes de entregar, validar_pantalla tiene que devolver cero problemas, y \`npm run verify\` tiene que pasar.`)
 );
 
 server.registerTool(

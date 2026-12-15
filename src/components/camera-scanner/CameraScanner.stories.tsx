@@ -2,13 +2,15 @@ import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { CameraScanner, type CameraScannerStatus } from "./CameraScanner";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
+import { t } from "../../foundations/idioma-historias";
 
-const ticket = <img src="./demo/ticket-camara.svg" alt="" />;
+// La imagen del ticket de ejemplo, con sus textos en el idioma elegido.
+const Ticket = () => <img src={t("./demo/ticket-camara.svg", "./demo/ticket-camara-en.svg")} alt="" />;
 
 const meta = {
   title: "Componentes/CameraScanner",
   component: CameraScanner,
-  args: { preview: ticket, status: "searching", onFlashChange: () => {}, onPickFromGallery: () => {} },
+  args: { status: "searching", onFlashChange: () => {}, onPickFromGallery: () => {} },
   parameters: {
     docs: {
       description: {
@@ -19,7 +21,7 @@ const meta = {
   },
   render: (args) => (
     <IPhoneFrame statusBar="light">
-      <CameraScanner {...args} />
+      <CameraScanner preview={<Ticket />} {...args} />
     </IPhoneFrame>
   ),
 } satisfies Meta<typeof CameraScanner>;
@@ -36,7 +38,7 @@ function Escaner() {
   return (
     <IPhoneFrame statusBar="light">
       <CameraScanner
-        preview={ticket}
+        preview={<Ticket />}
         status={status}
         flash={flash}
         onFlashChange={setFlash}

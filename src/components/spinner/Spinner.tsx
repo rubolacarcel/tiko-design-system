@@ -1,11 +1,14 @@
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({ es: { label: "Cargando" }, en: { label: "Loading" } });
 
 export type SpinnerSize = "sm" | "md" | "lg";
 
 export interface SpinnerProps {
   /** Tamaño del icono. */
   size?: SpinnerSize;
-  /** Texto para lectores de pantalla. */
+  /** Texto para lectores de pantalla. Por defecto, «Cargando» («Loading» en inglés). */
   label?: string;
   /** Usa el color del texto del padre (dentro de un botón, por ejemplo). */
   inheritColor?: boolean;
@@ -19,7 +22,8 @@ const sizes: Record<SpinnerSize, string> = {
 };
 
 /** Indicador de carga indeterminado. */
-export function Spinner({ size = "md", label = "Cargando", inheritColor = false, className }: SpinnerProps) {
+export function Spinner({ size = "md", label, inheritColor = false, className }: SpinnerProps) {
+  const t = useTextos(textos);
   return (
     <span role="status" className={cn("inline-flex", sizes[size], className)}>
       <svg
@@ -31,7 +35,7 @@ export function Spinner({ size = "md", label = "Cargando", inheritColor = false,
         <circle cx="12" cy="12" r="9" strokeWidth="3" className={inheritColor ? "stroke-current opacity-(--opacity-scrim)" : "stroke-(--spinner-track)"} />
         <path d="M21 12a9 9 0 0 0-9-9" strokeWidth="3" strokeLinecap="round" className="stroke-current" />
       </svg>
-      <span className="sr-only">{label}</span>
+      <span className="sr-only">{label ?? t.label}</span>
     </span>
   );
 }
