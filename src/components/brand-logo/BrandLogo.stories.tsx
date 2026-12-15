@@ -10,7 +10,7 @@ const meta = {
     docs: {
       description: {
         component:
-          "Logo de una marca sobre una placa clara. Si no hay imagen o no carga, muestra las iniciales. Los logos reales se pasan por `src`; el repositorio no incluye logos de terceros. Contrato: `contracts/brand-logo.json`.",
+          "Logo de una marca sobre una placa clara. Si no hay imagen o no carga, muestra las iniciales. Los logos se pasan por `src`; los de la demo están en `.storybook/public/logos/`. Contrato: `contracts/brand-logo.json`.",
       },
     },
   },
@@ -19,7 +19,7 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const SinImagen: Story = { name: "Sin imagen (iniciales)" };
-export const ConImagen: Story = { name: "Con imagen", args: { name: "Seguros Ejemplo", src: "./logo-ejemplo.svg" } };
+export const ConImagen: Story = { name: "Con imagen", args: { name: "Allianz", src: "./logos/allianz.png" } };
 
 export const Tamaños: Story = {
   render: (args) => (
@@ -35,7 +35,7 @@ export const Marcas: Story = {
   name: "Marcas de Tiko",
   render: () => (
     <div className="flex items-center gap-inline-md">
-      <BrandLogo name="Allianz" />
+      <BrandLogo name="Allianz" src="./logos/allianz.png" />
       <BrandLogo name="El Corte Inglés" />
       <BrandLogo name="MediaMarkt" />
       <BrandLogo name="Amazon" />
