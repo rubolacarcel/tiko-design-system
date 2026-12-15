@@ -1,6 +1,7 @@
 // Pantalla 1: escanear el ticket con la cámara.
 import { useState } from "react";
-import { CameraScanner, type CameraScannerStatus } from "../../index";
+import { CameraScanner, useTextos, type CameraScannerStatus } from "../../index";
+import { textos } from "./textos";
 
 export interface EscanearTicketProps {
   /** Estado inicial del escaneo. */
@@ -11,12 +12,13 @@ export interface EscanearTicketProps {
 }
 
 export function EscanearTicket({ initialStatus = "searching", onScanned, onClose }: EscanearTicketProps) {
+  const t = useTextos(textos);
   const [status, setStatus] = useState<CameraScannerStatus>(initialStatus);
   const [flash, setFlash] = useState(false);
 
   return (
     <CameraScanner
-      preview={<img src="./demo/ticket-camara.svg" alt="" />}
+      preview={<img src={t.imagen} alt="" />}
       status={status}
       flash={flash}
       onFlashChange={setFlash}

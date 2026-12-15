@@ -1,5 +1,11 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({
+  es: { label: "Secciones", avisos: (n: string) => `${n} avisos` },
+  en: { label: "Sections", avisos: (n: string) => `${n} notifications` },
+});
 
 export interface TabBarItem {
   /** Identificador de la pestaña. */
@@ -19,7 +25,7 @@ export interface TabBarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange
   value: string;
   /** Se llama al pulsar una pestaña. */
   onValueChange?: (value: string) => void;
-  /** Nombre de la navegación para lectores de pantalla. */
+  /** Nombre de la navegación para lectores de pantalla. Por defecto, «Secciones» («Sections» en inglés). */
   label?: string;
   /** Muestra el texto bajo cada icono. Sin texto, cada pestaña lleva su nombre como aria-label. */
   showLabels?: boolean;
@@ -30,10 +36,11 @@ export interface TabBarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange
  * pestaña activa resaltada en una píldora. Va pegada abajo, dentro de la zona segura inferior.
  * Flota sobre la pantalla: el contenido debe reservar espacio al final (pb-screen-tab-bar-clearance).
  */
-export function TabBar({ items, value, onValueChange, label = "Secciones", showLabels = true, className, ...props }: TabBarProps) {
+export function TabBar({ items, value, onValueChange, label, showLabels = true, className, ...props }: TabBarProps) {
+  const t = useTextos(textos);
   return (
     <nav
-      aria-label={label}
+      aria-label={label ?? t.label}
       className={cn("pointer-events-none absolute inset-x-none bottom-none z-30 px-(--tab-bar-margin-x) pb-safe-bottom", className)}
       {...props}
     >
@@ -51,7 +58,7 @@ export function TabBar({ items, value, onValueChange, label = "Secciones", showL
               <button
                 type="button"
                 aria-current={selected ? "page" : undefined}
-                aria-label={showLabels ? undefined : count ? `${item.label}, ${count} avisos` : item.label}
+                aria-label={showLabels ? undefined : count ? `${item.label}, ${t.avisos(count)}` : item.label}
                 onClick={() => onValueChange?.(item.value)}
                 className={cn(
                   "flex min-w-(--tab-bar-item-min-width) flex-1 flex-col items-center justify-center gap-(--tab-bar-gap) cursor-pointer select-none",
@@ -77,7 +84,7 @@ export function TabBar({ items, value, onValueChange, label = "Secciones", showL
                   )}
                 </span>
                 {showLabels && <span>{item.label}</span>}
-                {showLabels && count && <span className="sr-only">, {count} avisos</span>}
+                {showLabels && count && <span className="sr-only">, {t.avisos(count)}</span>}
               </button>
             </li>
           );

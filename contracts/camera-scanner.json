@@ -3,7 +3,7 @@
   "id": "camera-scanner",
   "name": "CameraScanner",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/camera-scanner/CameraScanner.tsx",
   "story": "src/components/camera-scanner/CameraScanner.stories.tsx",
   "purpose": "Vista de cámara a pantalla completa para escanear un ticket: marco del ticket, ayuda, flash, galería y disparador. Siempre oscura.",
@@ -137,7 +137,8 @@
     "Todos los botones tienen aria-label; el flash usa aria-pressed.",
     "Botones de 44 pt y disparador de 64 pt.",
     "El estado detectado se dice con texto, no solo con el marco verde.",
-    "Ofrece la galería como alternativa a la cámara."
+    "Ofrece la galería como alternativa a la cámara.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

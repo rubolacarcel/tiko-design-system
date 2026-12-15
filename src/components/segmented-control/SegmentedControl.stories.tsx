@@ -13,6 +13,14 @@ const meta = {
     ],
   },
   parameters: {
+    en: {
+      label: "Filter receipts",
+      items: [
+        { value: "todos", label: "All" },
+        { value: "garantia", label: "Under warranty" },
+        { value: "caducados", label: "Expired" },
+      ],
+    },
     docs: { description: { component: "Control segmentado de iOS para cambiar entre vistas o filtros de una pantalla. Basado en Radix ToggleGroup. Contrato: `contracts/segmented-control.json`." } },
   },
   decorators: [(Story) => <div className="max-w-mobile p-inset-md"><Story /></div>],
@@ -24,5 +32,6 @@ export const Default: Story = {};
 export const DosOpciones: Story = {
   name: "Dos opciones",
   args: { label: "Vista", items: [{ value: "lista", label: "Lista" }, { value: "calendario", label: "Calendario" }], defaultValue: "calendario" },
+  parameters: { en: { label: "View", items: [{ value: "lista", label: "List" }, { value: "calendario", label: "Calendar" }] } },
 };
 export const AnchoAjustado: Story = { name: "Ancho ajustado", args: { fullWidth: false } };

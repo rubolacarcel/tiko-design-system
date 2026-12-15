@@ -29,7 +29,8 @@ Storybook como catálogo. Los tokens siguen el formato W3C Design Tokens (DTCG 2
 | `scripts/` | Generador de tokens y comprobaciones | Con cuidado |
 | `evals/` | Briefs de prueba para medir a los agentes (fase 3) | Sí |
 | `mcp/server.mjs` | Servidor MCP: lo que ven los agentes que montan pantallas | Con cuidado |
-| `src/screens/<id>/` | Pantallas de Tiko montadas solo con el sistema | Sí |
+| `src/screens/<id>/` | Pantallas de Tiko montadas solo con el sistema (con su `textos.ts` en español e inglés) | Sí |
+| `src/i18n/` | Idioma: diccionarios `{ es, en }`, `useTextos`, `useFormato` (fechas y precios) | Con cuidado |
 | `src/flows/<id>/` | Prototipos navegables que encadenan pantallas | Sí |
 | `dist/` | Librería compilada por `npm run build` (para Claude Design) | **No** |
 | `.design-sync/` | Configuración y reglas para `/design-sync` (Claude Design) | Sí |
@@ -48,7 +49,8 @@ Estas reglas no se negocian. `npm run check` comprueba la mayoría y la CI bloqu
 8. **Si falta un componente, no se improvisa.** El agente que monta una pantalla se para y pide el componente (bucle de construcción).
 9. **No reabras decisiones.** Lo que está en `docs/adr/` está decidido. Si crees que hay que cambiarlo, propón un ADR nuevo y espera aprobación.
 10. **No edites archivos generados.** Cambia `tokens/*.json` y ejecuta `npm run tokens`.
-11. **Nada se fusiona sin una persona.** Todo cambio entra por pull request, con su entrada en `CHANGELOG.md`.
+11. **Sin textos sueltos.** Pantallas y flujos escriben sus textos en `textos.ts`, en español y en inglés, y los leen con `useTextos`; fechas (ISO) y precios (euros) se formatean con `useFormato` (ADR 0008).
+12. **Nada se fusiona sin una persona.** Todo cambio entra por pull request, con su entrada en `CHANGELOG.md`.
 
 Excepción conocida: anchos de borde y contorno de 1 o 2 px (`border`, `border-2`, `outline-2`, `outline-offset-2`) se escriben tal cual.
 
@@ -102,6 +104,10 @@ Si falta algo, `pedir_componente` y para. `npm run check` aplica la misma valida
 Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos, compartir ticket, confirmar y pagar seguro, seguro contratado, ticket original y añadir ticket (papel u online).
 
 Flujos (Storybook → Flujos, código en `src/flows/<id>/`): prototipos navegables que encadenan pantallas dentro de `IPhoneFrame`. Un flujo no crea interfaz: solo decide qué pantalla se ve y con qué datos, y a su lado explica el paso. Si un paso necesita una pantalla nueva, se monta antes en `src/screens/` con el MCP. Actual: añadir ticket y contratar seguro (happy path).
+
+## Idiomas
+
+Tiko existe en español (origen) e inglés (ADR 0008). En Storybook, el selector «Idioma» de la barra cambia pantallas, flujos y ejemplos (en la URL: `&globals=idioma:en`). Las historias de componentes escriben sus ejemplos con `t("español", "English")` (`src/foundations/idioma-historias.ts`) y traducen los args de texto con `parameters.en`. Al montar o cambiar una pantalla, revísala en los dos idiomas: que nada se corte.
 
 ## Claude Design
 

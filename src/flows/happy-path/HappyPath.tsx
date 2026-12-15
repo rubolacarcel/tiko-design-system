@@ -3,7 +3,7 @@
 // y al lado enseña en qué paso estás y qué tocar. Desde la lista también se puede abrir cualquier compra guardada. Es material de demostración, como IPhoneFrame.
 import { useEffect, useRef, useState } from "react";
 import { RotateCcw } from "lucide-react";
-import { Button } from "../../index";
+import { Button, useTextos } from "../../index";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
 import { MisCompras } from "../../screens/mis-compras/MisCompras";
 import { EscanearTicket } from "../../screens/escanear-ticket/EscanearTicket";
@@ -14,32 +14,20 @@ import { PagoSeguro } from "../../screens/pago-seguro/PagoSeguro";
 import { VerTicket } from "../../screens/ver-ticket/VerTicket";
 import { AnadirTicket } from "../../screens/anadir-ticket/AnadirTicket";
 import { SeguroContratado } from "../../screens/seguro-contratado/SeguroContratado";
-import { compras } from "./compras";
+import { compras as comprasPorIdioma } from "./compras";
+import { textos, type PasoHappyPath } from "./textos";
 
-export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver";
+export type { PasoHappyPath };
 
-// Compras que se pueden añadir en el recorrido: la PS5 (ticket en papel) y la Smart Band (pedido online).
-const PAPEL = "PlayStation 5 Slim";
-const ONLINE = "Xiaomi Smart Band 9";
-const NUEVAS = [PAPEL, ONLINE, "Xiaomi Redmi Buds 6"];
-
-const pasos: { id: PasoHappyPath; nombre: string; toca: string }[] = [
-  { id: "inicio", nombre: "Abres Tiko", toca: "Pulsa + (arriba a la derecha) y elige ticket en papel o pedido online. También puedes tocar una compra para ver qué hay dentro." },
-  { id: "escanear", nombre: "Escaneas el ticket (si es de papel)", toca: "Pulsa el disparador blanco de abajo." },
-  { id: "revisar", nombre: "Revisas los datos detectados", toca: "Pulsa «Guardar», abajo del todo. Si el pedido trae varios artículos, elige cuáles guardar: cada uno tendrá su ficha." },
-  { id: "guardado", nombre: "Ves la compra con su garantía", toca: "Baja hasta la tarjeta de Allianz y pulsa «Ver seguro». Si es un pedido online, verás también sus datos y «Reclamar a la tienda»." },
-  { id: "oferta", nombre: "Eliges el seguro", toca: "Elige 1 o 2 años y pulsa «Contratar»." },
-  { id: "pago", nombre: "Confirmas y pagas", toca: "Marca «Acepto las condiciones» y pulsa «Pagar»." },
-  { id: "contratado", nombre: "Seguro contratado", toca: "Pulsa «Volver a mi compra»." },
-  { id: "asegurado", nombre: "Tu compra, ya asegurada", toca: "Fin del recorrido. Pulsa «Compras»: la compra ya está en tu lista y puedes abrirla cuando quieras. Pulsa + otra vez para probar el otro tipo de ticket." },
-];
-
-const verCompra = {
-  nombre: "Ves una compra que ya tenías",
-  toca: "Mira su garantía, pulsa «Ver ticket original» o «Ver seguro». Pulsa «Compras» para volver a la lista.",
-};
+// Compras que se pueden añadir en el recorrido (por id): la PS5 (ticket en papel) y la Smart Band (pedido online).
+const PAPEL = "ps5";
+const ONLINE = "smart-band-9";
+const NUEVAS = [PAPEL, ONLINE, "redmi-buds-6"];
 
 export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyPath }) {
+  const t = useTextos(textos);
+  const compras = useTextos(comprasPorIdioma);
+  const pasos = t.pasos;
   const [paso, setPaso] = useState<PasoHappyPath>(pasoInicial);
   // Compra que se está viendo, si la nueva ya se ha guardado y qué compras tienen seguro.
   const [compraId, setCompraId] = useState(PAPEL);
@@ -72,13 +60,13 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
   const compra = compras[compraId];
   const online = compraId === ONLINE;
   const actual = pasos.findIndex((p) => p.id === paso);
-  const info = actual >= 0 ? pasos[actual] : verCompra;
+  const info = actual >= 0 ? pasos[actual] : t.verCompra;
   const enDetalle = paso === "guardado" || paso === "asegurado" || paso === "ver";
   const aviso =
     paso === "guardado"
-      ? { title: "Ticket guardado", message: "Te avisaremos antes de que caduque la garantía." }
+      ? t.guardado
       : paso === "asegurado"
-        ? { title: "Seguro activado", message: `Protección total de Allianz para ${compra.para}.` }
+        ? { title: t.asegurado.title, message: t.asegurado.message(compra.para) }
         : undefined;
 
   return (
@@ -91,9 +79,9 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                 <MisCompras
                   ocultar={NUEVAS.filter((n) => !guardadas.includes(n))}
                   onAdd={() => setAnadir(true)}
-                  onOpen={(producto) => {
-                    if (!compras[producto]) return;
-                    setCompraId(producto);
+                  onOpen={(id) => {
+                    if (!compras[id]) return;
+                    setCompraId(id);
                     ir("ver");
                   }}
                 />
@@ -119,8 +107,10 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                 container={screen}
                 onBack={() => ir(online ? "inicio" : "escanear")}
                 onSave={(productos) => {
-                  setGuardadas((g) => [...g, ...productos]);
-                  if (productos[0]) setCompraId(productos[0]);
+                  // La pantalla devuelve los nombres de los artículos elegidos; el flujo guarda sus ids.
+                  const ids = productos.map((p) => Object.values(compras).find((c) => c.producto === p)?.id).filter((id): id is string => Boolean(id));
+                  setGuardadas((g) => [...g, ...ids]);
+                  if (ids[0]) setCompraId(ids[0]);
                   ir("guardado", 800);
                 }}
               />
@@ -135,9 +125,9 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                   aviso={aviso}
                   onBack={() => ir("inicio")}
                   onTicket={() => setTicket(true)}
-                  onOpenCompra={(producto) => {
-                    if (!compras[producto]) return;
-                    setCompraId(producto);
+                  onOpenCompra={(id) => {
+                    if (!compras[id]) return;
+                    setCompraId(id);
                     ir("ver");
                   }}
                   onOffer={() => {
@@ -200,9 +190,9 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
         )}
       </IPhoneFrame>
 
-      <aside aria-label="Pasos del recorrido" className="flex max-w-mobile flex-col gap-stack-md pt-stack-xl">
+      <aside aria-label={t.pasosDelRecorrido} className="flex max-w-mobile flex-col gap-stack-md pt-stack-xl">
         <div className="flex flex-col gap-stack-xs">
-          <p className="text-footnote text-content-muted">{actual >= 0 ? `Paso ${actual + 1} de ${pasos.length}` : "Fuera del recorrido principal"}</p>
+          <p className="text-footnote text-content-muted">{actual >= 0 ? t.pasoNdeM(actual + 1, pasos.length) : t.fueraDelRecorrido}</p>
           <h2 className="text-title-lg text-content-default">{info.nombre}</h2>
           <p className="text-body text-content-brand">{info.toca}</p>
         </div>
@@ -215,7 +205,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
         </ol>
         <div>
           <Button variant="secondary" iconStart={<RotateCcw />} onClick={reiniciar}>
-            Empezar de nuevo
+            {t.empezarDeNuevo}
           </Button>
         </div>
       </aside>

@@ -1,6 +1,12 @@
 import { forwardRef, useState, type ChangeEvent, type InputHTMLAttributes } from "react";
 import { Search, XCircle } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({
+  es: { placeholder: "Buscar", clear: "Borrar búsqueda" },
+  en: { placeholder: "Search", clear: "Clear search" },
+});
 
 export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size"> {
   /** Qué se busca, para lectores de pantalla. El buscador de iOS no tiene etiqueta visible. */
@@ -11,9 +17,10 @@ export interface SearchFieldProps extends Omit<InputHTMLAttributes<HTMLInputElem
 
 /** Buscador de iOS: campo gris con lupa y botón para borrar. */
 export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(function SearchField(
-  { label, onClear, placeholder = "Buscar", value, defaultValue, onChange, className, ...props },
+  { label, onClear, placeholder, value, defaultValue, onChange, className, ...props },
   ref,
 ) {
+  const t = useTextos(textos);
   const controlled = value !== undefined;
   const [inner, setInner] = useState(String(defaultValue ?? ""));
   const current = controlled ? String(value) : inner;
@@ -38,7 +45,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
         ref={ref}
         type="search"
         aria-label={label}
-        placeholder={placeholder}
+        placeholder={placeholder ?? t.placeholder}
         value={current}
         onChange={handleChange}
         className={cn(
@@ -50,7 +57,7 @@ export const SearchField = forwardRef<HTMLInputElement, SearchFieldProps>(functi
       {current && (
         <button
           type="button"
-          aria-label="Borrar búsqueda"
+          aria-label={t.clear}
           onClick={() => {
             if (!controlled) setInner("");
             onClear?.();

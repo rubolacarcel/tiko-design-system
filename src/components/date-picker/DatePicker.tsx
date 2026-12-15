@@ -2,9 +2,30 @@ import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type Keyb
 import { Dialog, Label } from "radix-ui";
 import { CalendarDays } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, formatos, useIdioma, useTextos, type Idioma } from "../../i18n";
 
-const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
-const MESES_CORTOS = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sept", "oct", "nov", "dic"];
+const textos = defineTextos({
+  es: {
+    meses: ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"],
+    placeholder: "Elegir fecha",
+    obligatorio: " (obligatorio)",
+    cancelar: "Cancelar",
+    ok: "OK",
+    dia: "Día",
+    mes: "Mes",
+    ano: "Año",
+  },
+  en: {
+    meses: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    placeholder: "Choose a date",
+    obligatorio: " (required)",
+    cancelar: "Cancel",
+    ok: "Done",
+    dia: "Day",
+    mes: "Month",
+    ano: "Year",
+  },
+});
 
 /** Fecha en formato ISO (AAAA-MM-DD), el mismo que usa un input type="date". */
 type Iso = string;
@@ -25,10 +46,9 @@ function today(): Parts {
   const d = new Date();
   return { day: d.getDate(), month: d.getMonth() + 1, year: d.getFullYear() };
 }
-/** "12 mar 2025", como lo enseña iOS en un campo de fecha compacto. */
-export function formatDate(iso: Iso | undefined): string {
-  const p = parse(iso);
-  return p ? `${p.day} ${MESES_CORTOS[p.month - 1]} ${p.year}` : "";
+/** «12 mar 2025» («Mar 12, 2025» en inglés), como lo enseña iOS en un campo de fecha compacto. */
+export function formatDate(iso: Iso | undefined, idioma: Idioma = "es"): string {
+  return parse(iso) ? formatos(idioma).fecha(iso as Iso) : "";
 }
 
 export interface DatePickerProps {
@@ -40,7 +60,7 @@ export interface DatePickerProps {
   defaultValue?: Iso;
   /** Se llama al pulsar OK con la fecha nueva, en ISO. */
   onValueChange?: (value: Iso) => void;
-  /** Texto del campo cuando no hay fecha. */
+  /** Texto del campo cuando no hay fecha. Por defecto, «Elegir fecha» («Choose a date» en inglés). */
   placeholder?: string;
   /** Título de la hoja con las ruedas. Por defecto, la etiqueta. */
   sheetTitle?: string;
@@ -69,7 +89,7 @@ export function DatePicker({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "Elegir fecha",
+  placeholder,
   sheetTitle,
   minYear,
   maxYear,
@@ -81,6 +101,8 @@ export function DatePicker({
   container,
   className,
 }: DatePickerProps) {
+  const t = useTextos(textos);
+  const idioma = useIdioma();
   const autoId = useId();
   const fieldId = id ?? autoId;
   const messageId = `${fieldId}-message`;
@@ -111,7 +133,7 @@ export function DatePicker({
     });
 
   const days = useMemo(() => Array.from({ length: daysIn(draft.month, draft.year) }, (_, i) => ({ value: i + 1, label: String(i + 1) })), [draft.month, draft.year]);
-  const months = useMemo(() => MESES.map((m, i) => ({ value: i + 1, label: m })), []);
+  const months = useMemo(() => t.meses.map((m, i) => ({ value: i + 1, label: m })), [t]);
   const years = useMemo(() => Array.from({ length: last - first + 1 }, (_, i) => ({ value: first + i, label: String(first + i) })), [first, last]);
 
   const textButton = cn(
@@ -125,7 +147,7 @@ export function DatePicker({
         {label}
         {required && <span aria-hidden="true"> *</span>}
         {/* Un botón no admite aria-required: el lector de pantalla lo oye en la etiqueta. */}
-        {required && <span className="sr-only"> (obligatorio)</span>}
+        {required && <span className="sr-only">{t.obligatorio}</span>}
       </Label.Root>
       <Dialog.Root open={open} onOpenChange={abrir}>
         <Dialog.Trigger
@@ -141,7 +163,7 @@ export function DatePicker({
             "disabled:bg-(--date-picker-field-bg-disabled) disabled:cursor-not-allowed",
           )}
         >
-          <span className={current ? "text-(color:--date-picker-field-fg)" : "text-(color:--date-picker-placeholder)"}>{current ? formatDate(current) : placeholder}</span>
+          <span className={current ? "text-(color:--date-picker-field-fg)" : "text-(color:--date-picker-placeholder)"}>{current ? formatDate(current, idioma) : (placeholder ?? t.placeholder)}</span>
           <CalendarDays aria-hidden="true" className="size-(--date-picker-icon-size) shrink-0 text-(color:--date-picker-icon)" />
         </Dialog.Trigger>
         <Dialog.Portal container={container ?? undefined}>
@@ -155,10 +177,10 @@ export function DatePicker({
             )}
           >
             <div className="flex items-center justify-between pt-(--date-picker-gap)">
-              <Dialog.Close className={cn(textButton, "text-body text-(color:--date-picker-cancel-fg)")}>Cancelar</Dialog.Close>
+              <Dialog.Close className={cn(textButton, "text-body text-(color:--date-picker-cancel-fg)")}>{t.cancelar}</Dialog.Close>
               <Dialog.Title className="text-title-sm text-(color:--date-picker-title-fg)">{sheetTitle ?? label}</Dialog.Title>
               <button type="button" onClick={confirmar} className={cn(textButton, "text-title-sm text-(color:--date-picker-confirm-fg)")}>
-                OK
+                {t.ok}
               </button>
             </div>
             <div className="relative flex py-(--date-picker-sheet-padding)">
@@ -166,9 +188,19 @@ export function DatePicker({
               <div aria-hidden="true" className="pointer-events-none absolute inset-x-none inset-y-none flex flex-col justify-center">
                 <div className="h-(--date-picker-row-height) rounded-(--date-picker-band-radius) bg-(--date-picker-band-bg)" />
               </div>
-              <Wheel label="Día" items={days} value={draft.day} onChange={(day) => cambiar({ day })} align="end" />
-              <Wheel label="Mes" items={months} value={draft.month} onChange={(month) => cambiar({ month })} wide />
-              <Wheel label="Año" items={years} value={draft.year} onChange={(year) => cambiar({ year })} align="start" />
+              {/* Orden de las ruedas como en iOS: día, mes, año en español; mes, día, año en inglés (EE. UU.). */}
+              {idioma === "en" ? (
+                <>
+                  <Wheel label={t.mes} items={months} value={draft.month} onChange={(month) => cambiar({ month })} wide align="end" />
+                  <Wheel label={t.dia} items={days} value={draft.day} onChange={(day) => cambiar({ day })} />
+                </>
+              ) : (
+                <>
+                  <Wheel label={t.dia} items={days} value={draft.day} onChange={(day) => cambiar({ day })} align="end" />
+                  <Wheel label={t.mes} items={months} value={draft.month} onChange={(month) => cambiar({ month })} wide />
+                </>
+              )}
+              <Wheel label={t.ano} items={years} value={draft.year} onChange={(year) => cambiar({ year })} align="start" />
             </div>
           </Dialog.Content>
         </Dialog.Portal>

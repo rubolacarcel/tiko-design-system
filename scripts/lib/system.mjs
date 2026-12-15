@@ -37,6 +37,20 @@ export function exportsOf(id) {
   return names;
 }
 
+/** Lo que exporta el sistema de idioma (src/i18n): diccionarios de textos y formatos de fecha y precio. Las pantallas lo pueden usar. */
+export function i18nExports() {
+  const file = join(ROOT, "src/i18n/index.ts");
+  if (!existsSync(file)) return new Set();
+  const names = new Set();
+  for (const m of readFileSync(file, "utf8").matchAll(/export\s*\{([^}]*)\}/g)) {
+    for (const part of m[1].split(",")) {
+      const name = part.trim();
+      if (name && !name.startsWith("type ")) names.add(name.split(/\s+as\s+/).pop().trim());
+    }
+  }
+  return names;
+}
+
 /** Mapa nombre exportado → contrato, para saber a qué componente pertenece cada import. */
 export function exportIndex(contracts = loadContracts()) {
   const map = new Map();

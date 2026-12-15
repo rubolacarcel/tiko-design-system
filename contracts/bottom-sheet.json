@@ -3,7 +3,7 @@
   "id": "bottom-sheet",
   "name": "BottomSheet",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/bottom-sheet/BottomSheet.tsx",
   "story": "src/components/bottom-sheet/BottomSheet.stories.tsx",
   "purpose": "Hoja inferior de iOS para una tarea corta sin salir de la pantalla: elegir una opción, filtrar, ver un detalle o una oferta.",
@@ -112,7 +112,8 @@
     "Basada en Radix Dialog: role=dialog, foco atrapado, Escape y velo cierran, el foco vuelve al disparador.",
     "Título obligatorio, enlazado con aria-labelledby.",
     "Botón cerrar con aria-label y 44 pt de área de toque.",
-    "Sin animación si el sistema pide reducir movimiento."
+    "Sin animación si el sistema pide reducir movimiento.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

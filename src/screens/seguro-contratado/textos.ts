@@ -1,0 +1,41 @@
+// Textos de la pantalla 10 (seguro contratado), en español y en inglés.
+import { defineTextos } from "../../index";
+
+export const textos = defineTextos({
+  es: {
+    titulo: "Seguro contratado",
+    activado: "Seguro activado",
+    para: "tu PlayStation 5",
+    explicacion: (para: string) => `Ya tienes protección total de Allianz para ${para}. Te hemos enviado la póliza por correo y también la tienes en el detalle de la compra.`,
+    tuPoliza: "Tu póliza",
+    proteccion: { titulo: "Protección total", subtitulo: "Daños, líquidos y robo" },
+    numeroPoliza: "Número de póliza",
+    poliza: "ALZ-48213",
+    duracion: "Duración",
+    anos: { "1": "1 año", "2": "2 años" },
+    cuota: "Cuota",
+    alMes: (precio: string) => `${precio}/mes`,
+    cubiertaDesde: "Cubierta desde",
+    hoy: "Hoy",
+    volver: "Volver a mi compra",
+    verPoliza: "Ver la póliza",
+  },
+  en: {
+    titulo: "Insurance confirmed",
+    activado: "You’re covered",
+    para: "your PlayStation 5",
+    explicacion: (para: string) => `You now have full protection from Allianz for ${para}. We’ve emailed you the policy, and you can also find it in the purchase details.`,
+    tuPoliza: "Your policy",
+    proteccion: { titulo: "Full protection", subtitulo: "Damage, liquids and theft" },
+    numeroPoliza: "Policy number",
+    poliza: "ALZ-48213",
+    duracion: "Length",
+    anos: { "1": "1 year", "2": "2 years" },
+    cuota: "Price",
+    alMes: (precio: string) => `${precio}/mo`,
+    cubiertaDesde: "Covered from",
+    hoy: "Today",
+    volver: "Back to my purchase",
+    verPoliza: "View policy",
+  },
+});

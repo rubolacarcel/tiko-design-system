@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { Spinner } from "./Spinner";
+import { t } from "../../foundations/idioma-historias";
 
 const meta = {
   title: "Componentes/Spinner",
@@ -24,8 +25,8 @@ export const LeyendoTicket: Story = {
   name: "Leyendo ticket (Tiko)",
   render: () => (
     <div className="flex items-center gap-inline-sm text-body-sm text-content-muted">
-      <Spinner size="sm" label="Leyendo el ticket" />
-      Leyendo el ticket…
+      <Spinner size="sm" label={t("Leyendo el ticket", "Reading the receipt")} />
+      {t("Leyendo el ticket…", "Reading the receipt…")}
     </div>
   ),
 };

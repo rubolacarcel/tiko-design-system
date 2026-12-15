@@ -1,10 +1,11 @@
 # Tiko Design System
 
-Sistema de diseño de **Tiko**, una app de **iOS** para guardar tickets de compra, avisar del fin de la garantía y ofrecer seguros y accesorios de marcas reales. Los textos de la interfaz van en **español de España**, en tono cercano y breve (tuteo).
+Sistema de diseño de **Tiko**, una app de **iOS** para guardar tickets de compra, avisar del fin de la garantía y ofrecer seguros y accesorios de marcas reales. Los textos de la interfaz van en **español de España**, en tono cercano y breve (tuteo). También existe en **inglés de EE. UU.** (ADR 0008): si te piden el diseño en inglés, escribe los textos en inglés, con fechas «Mar 12, 2025» y precios en euros «€449.99».
 
 ## Cómo se carga
 
 - Estilos: `tiko.css` trae los tokens, el modo oscuro y todas las utilidades semánticas de Tailwind. Las utilidades por defecto de Tailwind (`p-4`, `bg-blue-500`, `text-sm`...) **no existen**.
+- Idioma de los textos internos de los componentes (etiquetas accesibles, «Cancelar», meses del DatePicker): envuelve la pantalla en `<IdiomaProvider idioma="en">` para inglés. Sin él, español.
 - Modo de color: pon `data-theme="light"` o `data-theme="dark"` en un contenedor (o en `<html>`). Sin atributo, claro.
 - Iconos: `lucide-react`, tamaño con `size-icon-sm|md|lg`.
 - Diseña a tamaño de iPhone (390 × 844). Las zonas seguras se aplican con `pt-safe-top`, `pb-safe-bottom` y `px-safe`; NavigationBar y TabBar ya las llevan.

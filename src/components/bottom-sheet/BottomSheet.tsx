@@ -2,6 +2,9 @@ import type { ReactNode } from "react";
 import { Dialog } from "radix-ui";
 import { X } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({ es: { close: "Cerrar" }, en: { close: "Close" } });
 
 export interface BottomSheetProps {
   /** Abierta o cerrada (controlado). */
@@ -27,6 +30,7 @@ export interface BottomSheetProps {
  * Para una tarea corta sin salir de la pantalla (filtrar, elegir una opción, ver un detalle).
  */
 export function BottomSheet({ open, defaultOpen, onOpenChange, trigger, title, description, children, container }: BottomSheetProps) {
+  const t = useTextos(textos);
   return (
     <Dialog.Root open={open} defaultOpen={defaultOpen} onOpenChange={onOpenChange}>
       {trigger && <Dialog.Trigger asChild>{trigger}</Dialog.Trigger>}
@@ -50,7 +54,7 @@ export function BottomSheet({ open, defaultOpen, onOpenChange, trigger, title, d
               ) : null}
             </div>
             <Dialog.Close
-              aria-label="Cerrar"
+              aria-label={t.close}
               className={cn(
                 "inline-flex size-(--bottom-sheet-close-size) shrink-0 items-center justify-center rounded-pill cursor-pointer",
                 "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--bottom-sheet-focus-ring)",

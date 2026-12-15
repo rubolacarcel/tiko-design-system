@@ -1,6 +1,12 @@
 import type { ButtonHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { ChevronLeft } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({
+  es: { back: (to: string) => `Volver a ${to}` },
+  en: { back: (to: string) => `Back to ${to}` },
+});
 
 export type NavigationBarVariant = "large" | "inline";
 
@@ -29,8 +35,9 @@ const buttonClasses = cn(
  * Va arriba del todo y respeta la zona segura superior (notch o Dynamic Island).
  */
 export function NavigationBar({ title, variant = "large", backLabel, onBack, actions, className, ...props }: NavigationBarProps) {
+  const t = useTextos(textos);
   const back = backLabel !== undefined && (
-    <button type="button" onClick={onBack} className={cn(buttonClasses, "justify-start")} aria-label={`Volver a ${backLabel}`}>
+    <button type="button" onClick={onBack} className={cn(buttonClasses, "justify-start")} aria-label={t.back(backLabel)}>
       <ChevronLeft aria-hidden="true" />
       <span className="max-w-full truncate">{backLabel}</span>
     </button>

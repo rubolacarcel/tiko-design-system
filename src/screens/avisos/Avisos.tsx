@@ -1,71 +1,75 @@
 // Pantalla 7: avisos de garantía y ajustes de notificaciones.
 import { useState } from "react";
 import { Bell, Receipt, ShieldCheck, User } from "lucide-react";
-import { Badge, Banner, BrandLogo, List, ListItem, NavigationBar, Switch, TabBar } from "../../index";
+import { Badge, Banner, BrandLogo, List, ListItem, NavigationBar, Switch, TabBar, useFormato, useTextos } from "../../index";
+import { textos } from "./textos";
 
-export function Avisos({ onOpen }: { onOpen?: (producto: string) => void }) {
+/** onOpen recibe el id de la compra: "airpods", "dyson" o "freidora". */
+export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
+  const t = useTextos(textos);
+  const f = useFormato();
   const [tab, setTab] = useState("avisos");
   const [banner, setBanner] = useState(true);
 
   return (
     <>
-      <NavigationBar title="Avisos" />
+      <NavigationBar title={t.titulo} />
       <main className="flex flex-1 flex-col overflow-auto">
         <div className="flex flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
           {banner && (
             <Banner
-              title="Tu garantía caduca en 19 días"
-              message="AirPods Pro · Apple Store"
+              title={t.banner.titulo}
+              message={t.banner.mensaje}
               leading={<BrandLogo name="Apple Store" size="sm" decorative />}
-              action={{ label: "Ver", onClick: () => onOpen?.("AirPods Pro") }}
+              action={{ label: t.banner.accion, onClick: () => onOpen?.("airpods") }}
               onDismiss={() => setBanner(false)}
             />
           )}
 
-          <List header="Próximos a caducar">
+          <List header={t.proximos}>
             <ListItem
               leading={<BrandLogo name="Apple Store" size="sm" decorative />}
-              title="AirPods Pro"
-              subtitle="Garantía hasta el 3 ene 2027"
-              trailing={<Badge tone="warning">19 días</Badge>}
-              onClick={() => onOpen?.("AirPods Pro")}
+              title={t.productos.airpods}
+              subtitle={t.hasta(f.fecha("2026-01-03"))}
+              trailing={<Badge tone="warning">{t.dias(19)}</Badge>}
+              onClick={() => onOpen?.("airpods")}
             />
             <ListItem
               leading={<BrandLogo name="Fnac" size="sm" decorative />}
-              title="Aspiradora Dyson V15"
-              subtitle="Garantía hasta el 2 feb 2027"
-              trailing={<Badge tone="warning">49 días</Badge>}
-              onClick={() => onOpen?.("Aspiradora Dyson V15")}
+              title={t.productos.dyson}
+              subtitle={t.hasta(f.fecha("2027-02-02"))}
+              trailing={<Badge tone="warning">{t.dias(49)}</Badge>}
+              onClick={() => onOpen?.("dyson")}
             />
           </List>
 
-          <List header="Caducados">
+          <List header={t.caducados}>
             <ListItem
               leading={<BrandLogo name="El Corte Inglés" size="sm" decorative />}
-              title="Freidora de aire"
-              subtitle="Garantía terminada el 8 jun 2024"
-              trailing={<Badge tone="neutral">Caducada</Badge>}
-              onClick={() => onOpen?.("Freidora de aire")}
+              title={t.productos.freidora}
+              subtitle={t.terminada(f.fecha("2023-06-08"))}
+              trailing={<Badge tone="neutral">{t.caducada}</Badge>}
+              onClick={() => onOpen?.("freidora")}
             />
           </List>
 
           <div className="flex flex-col gap-stack-md">
-            <h2 className="text-title-sm text-content-default">Qué quieres que te avisemos</h2>
-            <Switch label="Fin de garantía" description="30 días y 7 días antes." defaultChecked />
-            <Switch label="Ofertas de seguros" description="Solo para compras en garantía." defaultChecked />
-            <Switch label="Accesorios recomendados" description="Como mucho, uno al mes." />
+            <h2 className="text-title-sm text-content-default">{t.queAvisar}</h2>
+            <Switch label={t.finGarantia.label} description={t.finGarantia.descripcion} defaultChecked />
+            <Switch label={t.seguros.label} description={t.seguros.descripcion} defaultChecked />
+            <Switch label={t.accesorios.label} description={t.accesorios.descripcion} />
           </div>
         </div>
       </main>
       <TabBar
-        label="Secciones de Tiko"
+        label={t.secciones}
         value={tab}
         onValueChange={setTab}
         items={[
-          { value: "tickets", label: "Compras", icon: <Receipt /> },
-          { value: "garantias", label: "Garantías", icon: <ShieldCheck /> },
-          { value: "avisos", label: "Avisos", icon: <Bell />, badge: 2 },
-          { value: "perfil", label: "Perfil", icon: <User /> },
+          { value: "tickets", label: t.tabs.compras, icon: <Receipt /> },
+          { value: "garantias", label: t.tabs.garantias, icon: <ShieldCheck /> },
+          { value: "avisos", label: t.tabs.avisos, icon: <Bell />, badge: 2 },
+          { value: "perfil", label: t.tabs.perfil, icon: <User /> },
         ]}
       />
     </>

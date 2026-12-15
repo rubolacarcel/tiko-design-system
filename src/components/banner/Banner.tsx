@@ -1,6 +1,9 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { X } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({ es: { dismiss: "Cerrar aviso" }, en: { dismiss: "Dismiss" } });
 
 export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** Título corto: qué ha pasado. */
@@ -22,6 +25,7 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
  * (garantía a punto de caducar, ticket guardado). La pantalla decide dónde va, normalmente arriba.
  */
 export function Banner({ title, message, leading, action, onDismiss, urgent = false, className, ...props }: BannerProps) {
+  const t = useTextos(textos);
   const button = cn(
     "inline-flex h-(--banner-button-size) min-w-(--banner-button-size) shrink-0 items-center justify-center cursor-pointer select-none rounded-(--banner-radius)",
     "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(color:--banner-focus-ring)",
@@ -47,7 +51,7 @@ export function Banner({ title, message, leading, action, onDismiss, urgent = fa
         </button>
       )}
       {onDismiss && (
-        <button type="button" aria-label="Cerrar aviso" onClick={onDismiss} className={cn(button, "text-(color:--banner-close-fg)")}>
+        <button type="button" aria-label={t.dismiss} onClick={onDismiss} className={cn(button, "text-(color:--banner-close-fg)")}>
           <X aria-hidden="true" className="size-(--banner-icon-size)" />
         </button>
       )}

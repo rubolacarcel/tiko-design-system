@@ -3,7 +3,7 @@
   "id": "navigation-bar",
   "name": "NavigationBar",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/navigation-bar/NavigationBar.tsx",
   "story": "src/components/navigation-bar/NavigationBar.stories.tsx",
   "purpose": "Barra superior de iOS con el título de la pantalla, el botón atrás y hasta dos acciones. Respeta la zona segura superior.",
@@ -104,7 +104,8 @@
     "Botón atrás con etiqueta 'Volver a <pantalla>'.",
     "Botones de icono con aria-label (prop label de NavigationBarButton).",
     "Cada botón mide al menos 44 × 44 pt.",
-    "Contraste del título y del tint comprobado sobre el material de la barra."
+    "Contraste del título y del tint comprobado sobre el material de la barra.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

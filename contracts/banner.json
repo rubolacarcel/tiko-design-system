@@ -3,7 +3,7 @@
   "id": "banner",
   "name": "Banner",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/banner/Banner.tsx",
   "story": "src/components/banner/Banner.stories.tsx",
   "purpose": "Aviso tipo banner de iOS: tarjeta flotante que informa sin interrumpir (garantía a punto de caducar, ticket guardado).",
@@ -111,7 +111,8 @@
   "accessibility": [
     "role=status (o alert si urgent) para que lo anuncien los lectores de pantalla.",
     "No desaparece solo: si la pantalla lo oculta con un tiempo, debe dejar al menos 5 segundos y permitir cerrarlo.",
-    "Acción y cerrar con 44 pt de área de toque; cerrar con aria-label."
+    "Acción y cerrar con 44 pt de área de toque; cerrar con aria-label.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

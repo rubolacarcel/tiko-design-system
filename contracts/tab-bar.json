@@ -3,7 +3,7 @@
   "id": "tab-bar",
   "name": "TabBar",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/tab-bar/TabBar.tsx",
   "story": "src/components/tab-bar/TabBar.stories.tsx",
   "purpose": "Barra de pestañas flotante (estilo iOS 26, como Instagram, Slack o N26): cápsula de cristal sobre el contenido para moverse entre las secciones principales.",
@@ -52,7 +52,7 @@
     "label": {
       "type": "string",
       "default": "Secciones",
-      "description": "Nombre de la navegación para lectores de pantalla."
+      "description": "Nombre de la navegación para lectores de pantalla. El valor por defecto sigue el idioma (ADR 0008): «Secciones» en español, «Sections» en inglés."
     },
     "showLabels": {
       "type": "boolean",
@@ -125,7 +125,8 @@
     "Gris de las pestañas no seleccionadas con contraste AA (más oscuro que el gris de iOS por defecto).",
     "Cada pestaña mide al menos 44 pt de ancho y 56 pt de alto.",
     "Sin etiquetas visibles, cada pestaña lleva su nombre (y los avisos) en aria-label.",
-    "Flota sobre el contenido: la pantalla reserva espacio al final con pb-screen-tab-bar-clearance para que no tape nada."
+    "Flota sobre el contenido: la pantalla reserva espacio al final con pb-screen-tab-bar-clearance para que no tape nada.",
+    "Sus textos internos (etiquetas accesibles y ayudas) salen en el idioma de IdiomaProvider: español por defecto, inglés con idioma=\"en\" (ADR 0008)."
   ],
   "examples": {
     "do": [

@@ -12,11 +12,12 @@ Una pantalla no crea nada: combina componentes `stable` y maqueta con utilidades
 1. **Reglas**: llama a `reglas_de_pantalla` del servidor MCP `tiko`.
 2. **Piezas**: `listar_componentes` y, para cada componente que vayas a usar, `ver_componente`. Respeta sus props, valores y notas de accesibilidad.
 3. **Maquetación**: `buscar_tokens` para separaciones (`gap-stack-*`), márgenes de pantalla (`px-screen-gutter`), textos (`text-title-sm`, `text-content-muted`) y fondos.
-4. **Código**: `src/screens/<id>/<Nombre>.tsx`. Importa solo desde `"../../index"`, `react` y `lucide-react`. Si hay hojas o alertas, acepta una prop `container` para que se abran dentro del marco del iPhone.
-5. **Historia**: `src/screens/<id>/<Nombre>.stories.tsx` con título `Pantallas/<n>. <Nombre>` y la pantalla dentro de `IPhoneFrame`.
-6. **Validar**: `validar_pantalla` con el código completo hasta cero problemas.
-7. **Brief**: añade la pantalla a `evals/pantallas.json` con los componentes que usa.
-8. **Comprobar**: `npm run verify` (incluye `npm run evals`). Revisa la historia en claro y en oscuro.
+4. **Textos**: `src/screens/<id>/textos.ts` con `defineTextos({ es: {…}, en: {…} })` (ADR 0008). Todo texto de la pantalla va ahí, en español y en inglés; fechas en ISO y precios en euros, sin formato.
+5. **Código**: `src/screens/<id>/<Nombre>.tsx`. Importa solo desde `"../../index"`, `react`, `lucide-react` y `./textos`. Lee los textos con `useTextos(textos)` y formatea fechas y precios con `useFormato()`. Si hay hojas o alertas, acepta una prop `container` para que se abran dentro del marco del iPhone.
+6. **Historia**: `src/screens/<id>/<Nombre>.stories.tsx` con título `Pantallas/<n>. <Nombre>` y la pantalla dentro de `IPhoneFrame`.
+7. **Validar**: `validar_pantalla` con el código completo hasta cero problemas.
+8. **Brief**: añade la pantalla a `evals/pantallas.json` con los componentes que usa.
+9. **Comprobar**: `npm run verify` (incluye `npm run evals`). Revisa la historia en claro y en oscuro, y en español y en inglés (selector de idioma de Storybook): que nada se corte.
 
 ## Si falta algo
 

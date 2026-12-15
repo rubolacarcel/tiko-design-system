@@ -2,6 +2,22 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.17.0] - 2026-12-15
+
+### Añadido
+- Tiko en inglés (ADR 0008). Selector «Idioma» (ES/EN) en la barra de Storybook que cambia las pantallas, el prototipo navegable y los textos de ejemplo de los componentes.
+- `src/i18n`: `IdiomaProvider`, `useIdioma`, `defineTextos`, `useTextos` y `useFormato` (fechas `es-ES` / `en-US`, precios en euros). Se exporta desde `src/index.ts`.
+- Cada pantalla y el flujo tienen su `textos.ts` con los dos idiomas. Ticket de cámara de ejemplo en inglés (`.storybook/public/demo/ticket-camara-en.svg`).
+- Validación de pantallas: rechaza textos sueltos (JSX y props de texto); `npm run check` lo aplica también a los flujos. Trampa nueva `evals/trampas/texto-suelto.tsx`.
+
+### Cambiado
+- Spinner, SearchField, ActionSheet, TabBar, BottomSheet, Banner, NavigationBar, CameraScanner y DatePicker 1.1.0: sus textos internos siguen el idioma. DatePicker en inglés ordena las ruedas mes, día, año y `formatDate` acepta el idioma.
+- Pantallas: fechas en ISO y precios en euros, formateados según el idioma. Las compras se identifican por un id estable (`onOpen`, `onOpenCompra`, `ocultar`) en lugar de por su nombre. `useComprasDeEjemplo()` sustituye a las constantes `ps5`, `smartBand` y `redmiBuds`.
+- Reglas del MCP, skill `montar-pantalla`, AGENTS.md y `.design-sync/conventions.md` explican los textos en dos idiomas.
+
+### Corregido
+- Avisos: las fechas de AirPods Pro y de la freidora coinciden ahora con las de Mis compras.
+
 ## [0.16.0] - 2026-12-15
 
 ### Añadido
