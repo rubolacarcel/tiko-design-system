@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Camera, ChevronRight, Share2, Trash2 } from "lucide-react";
+import { Camera, ChevronRight, Flashlight, Share2, Trash2 } from "lucide-react";
 import { Button } from "./Button";
 import { t } from "../../foundations/idioma-historias";
 
@@ -8,7 +8,7 @@ const meta = {
   component: Button,
   args: { children: "Escanear ticket" },
   argTypes: {
-    variant: { control: "inline-radio", options: ["primary", "secondary", "ghost", "danger"] },
+    variant: { control: "inline-radio", options: ["primary", "secondary", "gray", "ghost", "glass", "danger"] },
     size: { control: "inline-radio", options: ["sm", "md", "lg"] },
     iconStart: { control: false },
     iconEnd: { control: false },
@@ -25,6 +25,50 @@ export const Primary: Story = {};
 export const Secondary: Story = { args: { variant: "secondary", children: "Añadir manualmente" }, parameters: { en: { children: "Add manually" } } };
 export const Ghost: Story = { args: { variant: "ghost", children: "Ver ticket original" }, parameters: { en: { children: "View original receipt" } } };
 export const Danger: Story = { args: { variant: "danger", children: "Eliminar compra", iconStart: <Trash2 /> }, parameters: { en: { children: "Delete purchase" } } };
+
+export const Gray: Story = { args: { variant: "gray", children: "Compartir ticket", iconStart: <Share2 /> }, parameters: { en: { children: "Share receipt" } } };
+export const Glass: Story = {
+  args: { variant: "glass", children: "Linterna", iconStart: <Flashlight /> },
+  parameters: { en: { children: "Flashlight" } },
+  render: (args) => (
+    <div className="relative isolate flex items-center justify-center overflow-hidden rounded-container bg-media-backdrop p-inset-xl">
+      <img src="./demo/ticket-camara.svg" alt="" className="absolute inset-none -z-10 size-full object-cover" />
+      <Button {...args} />
+    </div>
+  ),
+};
+
+/** Los seis estilos, como en la HIG de iOS 26. Glass se ve encima de una imagen. */
+export const EstilosDeIOS: Story = {
+  name: "Estilos de iOS",
+  render: () => {
+    const estilos = [
+      ["primary", "Filled"],
+      ["secondary", "Tinted"],
+      ["gray", "Gray"],
+      ["ghost", "Plain"],
+      ["danger", t("Destructivo", "Destructive")],
+    ] as const;
+    return (
+      <div className="flex flex-col gap-stack-lg">
+        <div className="grid grid-cols-3 items-center gap-stack-md">
+          {estilos.map(([variant, nombre]) => (
+            <div key={variant} className="contents">
+              <span className="text-footnote text-content-muted">{nombre}</span>
+              <Button variant={variant} size="lg">{t("Guardar", "Save")}</Button>
+              <Button variant={variant} size="sm">{t("Guardar", "Save")}</Button>
+            </div>
+          ))}
+        </div>
+        <div className="relative isolate flex items-center justify-center gap-inline-md overflow-hidden rounded-container bg-media-backdrop p-inset-xl">
+          <img src="./demo/ticket-camara.svg" alt="" className="absolute inset-none -z-10 size-full object-cover" />
+          <Button variant="glass" size="lg" iconStart={<Flashlight />}>Glass</Button>
+          <Button variant="glass" size="sm">{t("Cancelar", "Cancel")}</Button>
+        </div>
+      </div>
+    );
+  },
+};
 
 export const Tamaños: Story = {
   render: (args) => (

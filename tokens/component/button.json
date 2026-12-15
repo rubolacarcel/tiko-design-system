@@ -12,7 +12,7 @@
         "$description": "Alto del botón md."
       },
       "lg": {
-        "$value": "{size.control.lg}",
+        "$value": "{size.control.xl}",
         "$description": "Alto del botón lg."
       }
     },
@@ -58,7 +58,8 @@
       "fg": {
         "$value": "{color.content.on-action}",
         "$description": "Texto primario."
-      }
+      },
+      "$description": "Filled de iOS: la acción principal."
     },
     "secondary": {
       "$type": "color",
@@ -73,6 +74,58 @@
       "fg": {
         "$value": "{color.content.brand}",
         "$description": "Texto secundario."
+      },
+      "$description": "Tinted de iOS: acción secundaria teñida del azul de Tiko."
+    },
+    "gray": {
+      "$description": "Gray de iOS: fondo gris de sistema y texto azul. Acciones secundarias neutras.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.action.secondary}",
+        "$description": "Fondo del estilo Gray."
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.action.secondary-hover}",
+        "$description": "Fondo de Gray al pasar el puntero o pulsar."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.brand}",
+        "$description": "Texto e icono de Gray."
+      }
+    },
+    "glass": {
+      "$description": "Glass de iOS 26: material Liquid Glass. Sobre fotos, mapas o la cámara.",
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.glass}",
+        "$description": "Relleno translúcido del cristal."
+      },
+      "bg-hover": {
+        "$type": "color",
+        "$value": "{color.action.glass-selected}",
+        "$description": "Velo del cristal al pasar el puntero o pulsar."
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{color.line.glass}",
+        "$description": "Borde luminoso del cristal."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.default}",
+        "$description": "Texto e icono de Glass."
+      },
+      "shadow": {
+        "$type": "shadow",
+        "$value": "{elevation.glass}",
+        "$description": "Brillo interior y sombra del cristal."
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.glass}",
+        "$description": "Desenfoque del fondo bajo el cristal."
       }
     },
     "ghost": {
@@ -84,7 +137,8 @@
       "fg": {
         "$value": "{color.content.brand}",
         "$description": "Texto terciario."
-      }
+      },
+      "$description": "Plain de iOS: solo texto, sin fondo."
     },
     "danger": {
       "$type": "color",

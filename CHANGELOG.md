@@ -2,6 +2,16 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.19.0] - 2026-12-15
+
+### Añadido
+- Button 1.2.0 con los estilos de botón de iOS 26 (HIG): `primary` = Filled, `secondary` = Tinted, `ghost` = Plain y dos variantes nuevas, `gray` (Gray: fondo gris de sistema y texto azul) y `glass` (Glass: material Liquid Glass, para usar sobre imágenes o la cámara).
+- Token semántico `size.control.xl` (52 px) para el botón grande de iOS.
+- Historia «Estilos de iOS» con los seis estilos en tamaño grande y pequeño.
+
+### Cambiado
+- Button `lg` pasa de 48 a 52 px (large de iOS, 50 pt) y `sm` usa la etiqueta de 15 px, como el small de iOS.
+
 ## [0.18.1] - 2026-12-15
 
 ### Cambiado

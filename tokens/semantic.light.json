@@ -334,6 +334,10 @@
       "lg": {
         "$value": "{space.12}",
         "$description": "Alto de control grande (48 px) para la acción principal en móvil."
+      },
+      "xl": {
+        "$value": "{space.13}",
+        "$description": "Controles grandes de iOS (botón large, 50 pt en la HIG; 52 en la escala de 4)."
       }
     },
     "icon": {
