@@ -50,7 +50,7 @@ export function Checkbox({ label, description, id, className, ...props }: Checkb
         </RadixCheckbox.Root>
       </div>
       <div className="flex flex-col gap-stack-xs">
-        <Label.Root htmlFor={boxId} className="text-label text-content-default cursor-pointer peer-disabled:text-content-disabled">
+        <Label.Root htmlFor={boxId} className="text-body text-content-default cursor-pointer peer-disabled:text-content-disabled">
           {label}
         </Label.Root>
         {description && (

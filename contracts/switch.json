@@ -3,7 +3,7 @@
   "id": "switch",
   "name": "Switch",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/switch/Switch.tsx",
   "story": "src/components/switch/Switch.stories.tsx",
   "purpose": "Enciende o apaga un ajuste que se aplica al instante.",
@@ -86,7 +86,8 @@
     "switch.duration",
     "switch.track-width",
     "switch.track-height",
-    "switch.thumb-size"
+    "switch.thumb-size",
+    "switch.thumb-travel"
   ],
   "accessibility": [
     "Basado en Radix Switch: role=switch y teclado incluidos.",

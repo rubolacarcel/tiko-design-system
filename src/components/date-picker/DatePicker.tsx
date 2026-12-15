@@ -143,7 +143,7 @@ export function DatePicker({
 
   return (
     <div className={cn("flex flex-col gap-(--date-picker-gap)", className)}>
-      <Label.Root htmlFor={fieldId} className="text-label text-(color:--date-picker-label)">
+      <Label.Root htmlFor={fieldId} className="text-label-sm text-(color:--date-picker-label)">
         {label}
         {required && <span aria-hidden="true"> *</span>}
         {/* Un botón no admite aria-required: el lector de pantalla lo oye en la etiqueta. */}

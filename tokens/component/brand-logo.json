@@ -38,12 +38,12 @@
     },
     "fallback-bg": {
       "$type": "color",
-      "$value": "{color.surface.subtle}",
+      "$value": "{color.surface.brand-subtle}",
       "$description": "Fondo cuando no hay imagen (iniciales)."
     },
     "fallback-fg": {
       "$type": "color",
-      "$value": "{color.content.default}",
+      "$value": "{color.content.brand}",
       "$description": "Iniciales cuando no hay imagen."
     }
   }

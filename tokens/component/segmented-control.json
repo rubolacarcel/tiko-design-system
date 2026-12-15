@@ -43,7 +43,7 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.control}",
+      "$value": "{radius.pill}",
       "$description": "Radio de la pista y del segmento."
     },
     "duration": {

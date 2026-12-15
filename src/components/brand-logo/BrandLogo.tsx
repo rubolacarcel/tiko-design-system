@@ -56,7 +56,7 @@ export function BrandLogo({ name, src, size, decorative = false, className }: Br
       )}
       <Avatar.Fallback
         delayMs={src ? 400 : 0}
-        className="flex size-full items-center justify-center bg-(--brand-logo-fallback-bg) text-label text-(color:--brand-logo-fallback-fg)"
+        className="flex size-full items-center justify-center bg-(--brand-logo-fallback-bg) text-label-sm text-(color:--brand-logo-fallback-fg)"
       >
         {initials(name)}
       </Avatar.Fallback>

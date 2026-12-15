@@ -93,6 +93,12 @@
       "secondary-hover": {
         "$value": "{color.gray.850}"
       },
+      "tinted": {
+        "$value": "{color.cobalt.950}"
+      },
+      "tinted-hover": {
+        "$value": "{color.cobalt.900}"
+      },
       "ghost-hover": {
         "$value": "{color.gray.900}"
       },

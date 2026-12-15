@@ -25,7 +25,7 @@ export function Switch({ label, description, id, className, ...props }: SwitchPr
   return (
     <div className={cn("flex items-center justify-between gap-(--switch-gap) min-h-touch-min py-inset-sm", className)}>
       <div className="flex flex-col gap-stack-xs">
-        <Label.Root htmlFor={switchId} className="text-label text-content-default cursor-pointer">
+        <Label.Root htmlFor={switchId} className="text-body text-content-default cursor-pointer">
           {label}
         </Label.Root>
         {description && (
@@ -51,7 +51,7 @@ export function Switch({ label, description, id, className, ...props }: SwitchPr
           className={cn(
             "block size-(--switch-thumb-size) rounded-(--switch-radius) bg-(--switch-thumb-bg) shadow-raised",
             "transition-transform duration-(--switch-duration) ease-standard",
-            "data-[state=checked]:translate-x-(--switch-thumb-size)",
+            "data-[state=checked]:translate-x-(--switch-thumb-travel)",
           )}
         />
       </RadixSwitch.Root>

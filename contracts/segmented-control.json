@@ -3,7 +3,7 @@
   "id": "segmented-control",
   "name": "SegmentedControl",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "source": "src/components/segmented-control/SegmentedControl.tsx",
   "story": "src/components/segmented-control/SegmentedControl.stories.tsx",
   "purpose": "Control segmentado de iOS: cambia entre vistas o filtros de la misma pantalla (Todos, En garantía, Caducados).",

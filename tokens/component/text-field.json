@@ -3,7 +3,7 @@
   "text-field": {
     "height": {
       "$type": "dimension",
-      "$value": "{size.control.md}",
+      "$value": "{size.control.lg}",
       "$description": "Alto del campo."
     },
     "padding-x": {
