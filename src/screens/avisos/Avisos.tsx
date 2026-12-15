@@ -61,7 +61,7 @@ export function Avisos({ onOpen, onOffer, onTab, container }: AvisosProps) {
   return (
     <>
       <NavigationBar title={t.titulo} actions={<NavigationBarButton label={t.ajustes} icon={<Settings2 />} onClick={() => setAjustes(true)} />} />
-      <main className="flex flex-1 flex-col overflow-auto">
+      <main className="flex flex-1 flex-col overflow-auto pb-safe-bottom">
         <div className="flex flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
           <SegmentedControl
             label={t.filtro.label}

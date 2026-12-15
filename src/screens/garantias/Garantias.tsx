@@ -48,7 +48,7 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
   return (
     <>
       <NavigationBar title={t.titulo} />
-      <main className="flex flex-1 flex-col overflow-auto">
+      <main className="flex flex-1 flex-col overflow-auto pb-safe-bottom">
         <div className="flex flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
           <Card>
             <div className="flex flex-col gap-stack-md">

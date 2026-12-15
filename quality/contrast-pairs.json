@@ -280,6 +280,41 @@
       "fg": "color.action.toggle-on",
       "bg": "color.surface.raised",
       "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.blue",
+      "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.sky",
+      "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.green",
+      "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.orange",
+      "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.red",
+      "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.violet",
+      "min": 3
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.tile.gray",
+      "min": 3
     }
   ]
 }

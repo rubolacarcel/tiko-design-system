@@ -1,7 +1,7 @@
 // Textos del flujo «Añadir ticket y contratar seguro» (panel lateral y avisos), en español y en inglés.
 import { defineTextos } from "../../i18n";
 
-export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver" | "garantias" | "avisos";
+export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "oferta" | "pago" | "contratado" | "asegurado" | "ver" | "garantias" | "avisos" | "perfil";
 
 export const textos = defineTextos({
   es: {
@@ -26,6 +26,10 @@ export const textos = defineTextos({
     verAvisos: {
       nombre: "Miras tus avisos",
       toca: "Toca un aviso para abrir la compra. Pulsa «Compras» o «Garantías» en la barra de abajo para cambiar de sección.",
+    },
+    verPerfil: {
+      nombre: "Miras tu perfil",
+      toca: "Toca «Apariencia» para elegir el modo o «Cerrar sesión» para ver la confirmación. Pulsa otra pestaña de la barra de abajo para cambiar de sección.",
     },
     volverGarantias: "Atrás",
     volverAvisos: "Avisos",
@@ -58,6 +62,10 @@ export const textos = defineTextos({
     verAvisos: {
       nombre: "You check your alerts",
       toca: "Tap an alert to open the purchase. Tap “Purchases” or “Warranties” in the bottom bar to switch sections.",
+    },
+    verPerfil: {
+      nombre: "You check your profile",
+      toca: "Tap “Appearance” to pick a mode, or “Sign out” to see the confirmation. Tap another tab in the bottom bar to switch sections.",
     },
     volverGarantias: "Back",
     volverAvisos: "Alerts",

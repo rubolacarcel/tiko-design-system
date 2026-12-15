@@ -8,7 +8,7 @@
   "story": "src/components/brand-logo/BrandLogo.stories.tsx",
   "purpose": "Muestra el logo de una marca (aseguradora, tienda, fabricante) para que el usuario sepa con quién es una oferta o dónde compró.",
   "whenNotToUse": [
-    "Para fotos o iniciales de personas, usa un avatar (pendiente).",
+    "Para fotos o iniciales de personas, usa Avatar.",
     "Para el logo de la propia app Tiko en la cabecera."
   ],
   "anatomy": [

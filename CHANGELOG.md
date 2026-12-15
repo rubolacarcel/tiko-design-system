@@ -2,6 +2,17 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.23.0] - 2026-12-15
+
+### Añadido
+- Pantalla 14, «Perfil» (la cuarta pestaña de la barra de abajo): avatar con iniciales, nombre, correo y «En Tiko desde», botón «Editar perfil» y resumen en tres bloques (tickets, en garantía, seguros) con el mismo ritmo que el resumen de Garantías. Debajo, ajustes agrupados como en Ajustes de iOS, con iconos de color: «Tus tickets» (importar del correo, copia en iCloud, exportar), «Seguros y pagos», «Preferencias» (avisos, idioma, apariencia, Face ID) y «Ayuda». «Apariencia» abre una hoja de acciones (Automática, Clara, Oscura) y «Cerrar sesión» pide confirmación con una alerta. Montada solo con componentes stable; brief en `evals/pantallas.json`.
+- Prototipo: la pestaña «Perfil» ya funciona en el flujo, con el resumen calculado a partir de lo que llevas guardado y asegurado. La fila «Avisos» del perfil lleva a la pestaña de avisos.
+- Avatar 1.0.0 (componente nuevo, pasado a stable con la aprobación de Ruben): foto o iniciales de una persona en círculo, tamaños sm (32), md (44), lg (64) y xl (80). Tokens semánticos `size.avatar.*` y de componente `avatar.*`.
+- List 1.5.0: `ListItem` acepta `icon` e `iconTone` (blue, sky, green, orange, red, violet, gray) para el cuadrado de color de 28 px con símbolo blanco de Ajustes de iOS. Tokens semánticos `color.tile.*`, `size.tile` y `radius.tile`; tokens de componente `list.tile.*`; siete pares de contraste nuevos (símbolo blanco sobre cada tono, 3:1). Historia «Iconos de color» en Storybook.
+
+### Corregido
+- Compras, Garantías, Avisos y Perfil: el final de la lista quedaba tapado por la barra de pestañas, porque el hueco reservado no contaba la zona segura de abajo. El contenedor que hace scroll añade ahora `pb-safe-bottom`.
+
 ## [0.22.0] - 2026-12-15
 
 ### Cambiado

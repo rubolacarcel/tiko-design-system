@@ -25,6 +25,19 @@ export function List({ header, footer, children, className, ...props }: ListProp
   );
 }
 
+/** Tonos del icono de color de una fila (como en Ajustes de iOS). */
+export type ListItemIconTone = "blue" | "sky" | "green" | "orange" | "red" | "violet" | "gray";
+
+const tileTone: Record<ListItemIconTone, string> = {
+  blue: "bg-(--list-tile-blue)",
+  sky: "bg-(--list-tile-sky)",
+  green: "bg-(--list-tile-green)",
+  orange: "bg-(--list-tile-orange)",
+  red: "bg-(--list-tile-red)",
+  violet: "bg-(--list-tile-violet)",
+  gray: "bg-(--list-tile-gray)",
+};
+
 export interface ListItemProps {
   /** Texto principal de la fila. */
   title: string;
@@ -38,6 +51,10 @@ export interface ListItemProps {
   unread?: boolean;
   /** Elemento a la izquierda: un icono o un BrandLogo pequeño. */
   leading?: ReactNode;
+  /** Icono de lucide dentro de un cuadrado de color, como en Ajustes de iOS. Se ignora si hay `leading`. */
+  icon?: ReactNode;
+  /** Color del cuadrado del icono. */
+  iconTone?: ListItemIconTone;
   /** Dato corto a la derecha (por ejemplo, "30 días"). */
   value?: string;
   /** Control a la derecha (por ejemplo, un Badge). Para interruptores usa Switch fuera de la lista. */
@@ -63,6 +80,8 @@ export function ListItem({
   meta,
   unread = false,
   leading,
+  icon,
+  iconTone = "blue",
   value,
   trailing,
   chevron,
@@ -78,8 +97,21 @@ export function ListItem({
 
   const content = (
     <>
-      {leading && (
+      {leading ? (
         <span className="inline-flex shrink-0 items-center">{leading}</span>
+      ) : (
+        icon && (
+          <span
+            aria-hidden="true"
+            className={cn(
+              "inline-flex size-(--list-tile-size) shrink-0 items-center justify-center rounded-(--list-tile-radius) text-(color:--list-tile-fg)",
+              "*:[svg]:size-(--list-tile-icon-size)",
+              tileTone[iconTone],
+            )}
+          >
+            {icon}
+          </span>
+        )
       )}
       <span
         className={cn(

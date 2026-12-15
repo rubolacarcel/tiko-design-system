@@ -90,6 +90,63 @@
       "$type": "dimension",
       "$value": "{size.indicator}",
       "$description": "Diámetro del punto de no leído."
+    },
+    "tile": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.tile}",
+        "$description": "Lado del icono de color de la fila."
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.tile}",
+        "$description": "Radio del icono de color."
+      },
+      "icon-size": {
+        "$type": "dimension",
+        "$value": "{size.icon.sm}",
+        "$description": "Tamaño del símbolo dentro del icono de color."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.on-action}",
+        "$description": "Símbolo blanco sobre el icono de color."
+      },
+      "blue": {
+        "$type": "color",
+        "$value": "{color.tile.blue}",
+        "$description": "Fondo del icono de color, tono blue."
+      },
+      "sky": {
+        "$type": "color",
+        "$value": "{color.tile.sky}",
+        "$description": "Fondo del icono de color, tono sky."
+      },
+      "green": {
+        "$type": "color",
+        "$value": "{color.tile.green}",
+        "$description": "Fondo del icono de color, tono green."
+      },
+      "orange": {
+        "$type": "color",
+        "$value": "{color.tile.orange}",
+        "$description": "Fondo del icono de color, tono orange."
+      },
+      "red": {
+        "$type": "color",
+        "$value": "{color.tile.red}",
+        "$description": "Fondo del icono de color, tono red."
+      },
+      "violet": {
+        "$type": "color",
+        "$value": "{color.tile.violet}",
+        "$description": "Fondo del icono de color, tono violet."
+      },
+      "gray": {
+        "$type": "color",
+        "$value": "{color.tile.gray}",
+        "$description": "Fondo del icono de color, tono gray."
+      }
     }
   }
 }

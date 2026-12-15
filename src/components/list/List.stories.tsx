@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { Bell, CalendarClock, FileText, Store } from "lucide-react";
+import { Bell, CalendarClock, Cloud, FileText, Globe, Mail, Moon, ShieldCheck, Store } from "lucide-react";
 import { List, ListItem } from "./List";
 import { Badge } from "../badge";
 import { BrandLogo } from "../brand-logo";
@@ -42,6 +42,24 @@ export const ConIconos: Story = {
       <ListItem leading={<CalendarClock className="size-icon-lg text-content-brand" />} title={t("Avisarme", "Remind me")} value={t("30 días antes", "30 days before")} onClick={() => {}} />
       <ListItem leading={<Bell className="size-icon-lg text-content-brand" />} title={t("Avisos de ofertas", "Offer alerts")} value={t("Activados", "On")} onClick={() => {}} />
     </List>
+  ),
+};
+
+export const IconosDeColor: Story = {
+  name: "Iconos de color (como Ajustes de iOS)",
+  render: () => (
+    <div className="flex flex-col gap-stack-lg">
+      <List header={t("Tus tickets", "Your receipts")}>
+        <ListItem icon={<Mail />} iconTone="sky" title={t("Importar del correo", "Import from email")} value="Gmail" onClick={() => {}} />
+        <ListItem icon={<Cloud />} iconTone="blue" title={t("Copia en iCloud", "iCloud backup")} value={t("Activada", "On")} onClick={() => {}} />
+        <ListItem icon={<ShieldCheck />} iconTone="green" title={t("Mis seguros", "My insurance")} value="1" onClick={() => {}} />
+      </List>
+      <List header={t("Preferencias", "Preferences")}>
+        <ListItem icon={<Bell />} iconTone="red" title={t("Avisos", "Alerts")} onClick={() => {}} />
+        <ListItem icon={<Globe />} iconTone="gray" title={t("Idioma", "Language")} value={t("Español", "English")} onClick={() => {}} />
+        <ListItem icon={<Moon />} iconTone="violet" title={t("Apariencia", "Appearance")} value={t("Automática", "Automatic")} onClick={() => {}} />
+      </List>
+    </div>
   ),
 };
 

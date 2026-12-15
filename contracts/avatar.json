@@ -1,0 +1,95 @@
+{
+  "$schema": "./_schema.json",
+  "id": "avatar",
+  "name": "Avatar",
+  "status": "stable",
+  "version": "1.0.0",
+  "source": "src/components/avatar/Avatar.tsx",
+  "story": "src/components/avatar/Avatar.stories.tsx",
+  "purpose": "Muestra la foto o las iniciales de una persona (la cuenta del usuario), en círculo como en Contactos de iOS.",
+  "whenNotToUse": [
+    "Para logos de tiendas, marcas o aseguradoras: usa BrandLogo.",
+    "Como icono decorativo de una fila: usa ListItem con icon."
+  ],
+  "anatomy": [
+    {
+      "part": "circle",
+      "description": "Círculo con contorno fino."
+    },
+    {
+      "part": "image",
+      "description": "Foto recortada para llenar el círculo (object-cover)."
+    },
+    {
+      "part": "fallback",
+      "description": "Iniciales (hasta dos) sobre fondo de marca suave si no hay foto o no carga."
+    }
+  ],
+  "props": {
+    "name": {
+      "type": "string",
+      "description": "Nombre de la persona. Texto alternativo y base de las iniciales.",
+      "required": true
+    },
+    "src": {
+      "type": "string",
+      "description": "URL de la foto."
+    },
+    "size": {
+      "type": "enum",
+      "values": [
+        "sm",
+        "md",
+        "lg",
+        "xl"
+      ],
+      "default": "md",
+      "description": "sm 32 px en filas densas, md 44 px en filas de cuenta, lg 64 px en tarjetas, xl 80 px en la cabecera del perfil."
+    },
+    "decorative": {
+      "type": "boolean",
+      "default": false,
+      "description": "true si el nombre ya aparece como texto al lado."
+    }
+  },
+  "states": [
+    {
+      "name": "image",
+      "tokens": [
+        "avatar.border"
+      ]
+    },
+    {
+      "name": "fallback",
+      "tokens": [
+        "avatar.bg",
+        "avatar.fg",
+        "avatar.border"
+      ]
+    }
+  ],
+  "tokens": [
+    "avatar.size.sm",
+    "avatar.size.md",
+    "avatar.size.lg",
+    "avatar.size.xl",
+    "avatar.radius",
+    "avatar.bg",
+    "avatar.fg",
+    "avatar.border"
+  ],
+  "accessibility": [
+    "Por defecto se anuncia como imagen con el nombre (role=img y aria-label).",
+    "Con decorative=true se oculta a lectores de pantalla para no repetir el nombre.",
+    "Las iniciales cumplen contraste AA sobre su fondo (content.brand sobre surface.brand-subtle)."
+  ],
+  "examples": {
+    "do": [
+      "<Avatar name=\"Lucía Martín\" size=\"xl\" decorative />"
+    ],
+    "dont": [
+      "<img className=\"rounded-full\" src={foto} /> suelto sin texto alternativo",
+      "<Avatar name=\"Allianz\" /> para una marca"
+    ]
+  }
+}

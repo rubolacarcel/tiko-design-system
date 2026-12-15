@@ -1,0 +1,44 @@
+{
+  "$description": "Capa 3: tokens del componente avatar. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "avatar": {
+    "size": {
+      "$type": "dimension",
+      "sm": {
+        "$value": "{size.avatar.sm}",
+        "$description": "Lado sm (32 px)."
+      },
+      "md": {
+        "$value": "{size.avatar.md}",
+        "$description": "Lado md (44 px)."
+      },
+      "lg": {
+        "$value": "{size.avatar.lg}",
+        "$description": "Lado lg (64 px)."
+      },
+      "xl": {
+        "$value": "{size.avatar.xl}",
+        "$description": "Lado xl (80 px): cabecera de perfil."
+      }
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Avatar redondo, como en iOS."
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.brand-subtle}",
+      "$description": "Fondo de las iniciales."
+    },
+    "fg": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Iniciales."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Contorno fino que separa la foto del fondo."
+    }
+  }
+}
