@@ -977,6 +977,13 @@
         "unit": "px"
       }
     },
+    "half": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      },
+      "$description": "Medio paso (2 px). Única excepción a la escala de 4 px, para etiquetas casi rectas."
+    },
     "1": {
       "$value": {
         "value": 4,

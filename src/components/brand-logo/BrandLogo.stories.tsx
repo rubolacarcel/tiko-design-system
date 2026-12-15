@@ -4,7 +4,7 @@ import { BrandLogo } from "./BrandLogo";
 const meta = {
   title: "Componentes/BrandLogo",
   component: BrandLogo,
-  args: { name: "Allianz" },
+  args: { name: "Allianz", src: "./logos/allianz.png" },
   argTypes: { size: { control: "inline-radio", options: ["sm", "md", "lg"] } },
   parameters: {
     docs: {
@@ -18,8 +18,7 @@ const meta = {
 export default meta;
 type Story = StoryObj<typeof meta>;
 
-export const SinImagen: Story = { name: "Sin imagen (iniciales)" };
-export const ConImagen: Story = { name: "Con imagen", args: { name: "Allianz", src: "./logos/allianz.png" } };
+export const ConImagen: Story = { name: "Con logo" };
 
 export const Tamaños: Story = {
   render: (args) => (
@@ -29,6 +28,12 @@ export const Tamaños: Story = {
       <BrandLogo {...args} size="lg" />
     </div>
   ),
+};
+
+export const SinImagen: Story = {
+  name: "Sin imagen (iniciales)",
+  args: { src: undefined },
+  parameters: { docs: { description: { story: "Respaldo cuando la marca no tiene logo o la imagen no carga." } } },
 };
 
 export const Marcas: Story = {
