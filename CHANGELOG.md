@@ -2,6 +2,18 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.13.0] - 2026-12-15
+
+### Añadido
+- Tickets online: al pulsar + en Mis compras, una hoja pregunta si es un ticket en papel (cámara) o la captura o el PDF de un pedido online (pantalla 12, `src/screens/anadir-ticket/`).
+- Revisar datos detectados (`origen="online"`): número de pedido, número de factura y contacto de la tienda.
+- Detalle con garantía: si la compra viene de un pedido online (`compra.pedido`), enseña sus datos y «Reclamar a la tienda» con correo (asunto y cuerpo con pedido y factura ya puestos) y teléfono.
+- Ticket original: con pedido online pasa a «Factura del pedido», con número de pedido y de factura.
+- Flujo del happy path: la rama online de principio a fin con una compra de ejemplo (Xiaomi Smart Band 9, datos inventados).
+
+### Cambiado
+- Mis compras: `ocultar` (lista de compras que aún no se enseñan) sustituye a `conNuevaCompra`.
+
 ## [0.12.0] - 2026-12-15
 
 ### Añadido
