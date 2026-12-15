@@ -22,6 +22,7 @@ const compras: { producto: string; tienda: string; fecha: string; estado: string
   { producto: "PlayStation 5 Slim", tienda: "MediaMarkt", fecha: "12 mar 2025", estado: "Garantía hasta mar 2028", tone: "success", enGarantia: true },
   { producto: "AirPods Pro", tienda: "Apple Store", fecha: "3 ene 2024", estado: "Caduca en 19 días", tone: "warning", enGarantia: true },
   { producto: "Xiaomi Smart Band 9", tienda: "Xiaomi Store", fecha: "5 dic 2025", estado: "Garantía hasta dic 2028", tone: "success", enGarantia: true },
+  { producto: "Xiaomi Redmi Buds 6", tienda: "Xiaomi Store", fecha: "5 dic 2025", estado: "Garantía hasta dic 2028", tone: "success", enGarantia: true },
   { producto: "iPhone 16", tienda: "Amazon", fecha: "20 sep 2025", estado: "Garantía hasta sep 2028", tone: "success", enGarantia: true },
   { producto: "Aspiradora Dyson V15", tienda: "Fnac", fecha: "2 feb 2024", estado: "Garantía hasta feb 2027", tone: "success", enGarantia: true },
   { producto: "Freidora de aire", tienda: "El Corte Inglés", fecha: "8 jun 2021", estado: "Sin garantía", tone: "neutral", enGarantia: false },

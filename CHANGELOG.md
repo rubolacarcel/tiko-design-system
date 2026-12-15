@@ -2,6 +2,18 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.15.0] - 2026-12-15
+
+### Añadido
+- Pedidos con varios artículos: en «Revisar datos detectados» se eligen los artículos del pedido que se quieren guardar (`articulos`), y cada uno se convierte en una compra aparte con su propia garantía. El botón dice cuántas se guardan. `onSave` recibe los artículos elegidos.
+- Detalle con garantía: «En el mismo pedido» enlaza con las fichas de los otros artículos (`compra.pedido.otrosArticulos`, `onOpenCompra`).
+- Ticket original: con `articulos`, la factura enseña todos los artículos del pedido.
+- Compra de ejemplo `redmiBuds`, del mismo pedido que `smartBand`. Historias nuevas en Pantallas («Pedido online con varios artículos» y «con un artículo») y rama online del prototipo con los dos artículos.
+
+### Corregido
+- ActionSheet 1.0.1: el título y el mensaje pasan de texto secundario a principal (`action-sheet.title-fg` → `color.content.default`). Sobre el material translúcido con el velo detrás, el gris se quedaba en 4,2:1, por debajo de AA. «Añadir ticket» vuelve a enseñar su título y la pregunta «¿Cómo tienes el ticket?».
+- DatePicker 1.0.1: quita `aria-required` del botón del campo (no está permitido en un botón; axe lo marcaba). Si es obligatorio, la etiqueta lo dice al lector de pantalla («obligatorio»).
+
 ## [0.14.0] - 2026-12-15
 
 ### Cambiado

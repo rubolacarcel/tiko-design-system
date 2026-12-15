@@ -28,8 +28,8 @@
     },
     "title-fg": {
       "$type": "color",
-      "$value": "{color.content.muted}",
-      "$description": "Título y mensaje."
+      "$value": "{color.content.default}",
+      "$description": "Título y mensaje. Texto principal: sobre el material translúcido con el velo detrás, el gris secundario se quedaba en 4,2:1 (por debajo de AA)."
     },
     "action-fg": {
       "$type": "color",

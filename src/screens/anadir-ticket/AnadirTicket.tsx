@@ -19,7 +19,7 @@ export function AnadirTicket({ open, onOpenChange, onScan = () => {}, onImport =
       onOpenChange={onOpenChange}
       container={container}
       title="Añadir ticket"
-      hideTitle
+      message="¿Cómo tienes el ticket?"
       actions={[
         { label: "Escanear un ticket en papel", onSelect: onScan },
         { label: "Subir captura o PDF de un pedido online", onSelect: onImport },

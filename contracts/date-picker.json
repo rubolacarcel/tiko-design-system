@@ -3,7 +3,7 @@
   "id": "date-picker",
   "name": "DatePicker",
   "status": "stable",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "source": "src/components/date-picker/DatePicker.tsx",
   "story": "src/components/date-picker/DatePicker.stories.tsx",
   "purpose": "Campo de fecha con el selector de ruedas de iOS: al tocarlo sube una hoja con día, mes y año, Cancelar y OK. Sustituye al calendario del navegador (fecha de compra, fin de garantía).",
