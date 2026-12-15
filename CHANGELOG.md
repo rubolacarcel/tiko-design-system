@@ -2,6 +2,11 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.7.0] - 2026-12-15
+
+### Cambiado
+- Los 18 componentes pasan de `draft` a `stable` (aprobado por Ruben para la v0). Cada contrato sube a la versión 1.0.0. Desde ahora los agentes que montan pantallas ya pueden usarlos.
+
 ## [0.6.0] - 2026-12-15
 
 ### Añadido
