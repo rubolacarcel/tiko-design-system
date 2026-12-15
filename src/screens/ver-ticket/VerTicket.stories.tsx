@@ -1,29 +1,40 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import { VerTicket } from "./VerTicket";
-import { DetalleCompra } from "../detalle-compra/DetalleCompra";
+import { DetalleCompra, ps5, smartBand } from "../detalle-compra/DetalleCompra";
 import { IPhoneFrame } from "../../foundations/IPhoneFrame";
 
 const meta = {
   title: "Pantallas/11. Ticket original",
   parameters: {
-    docs: { description: { component: "Hoja con el ticket original de una compra, abierta desde «Ver ticket original» en el detalle. Montada solo con componentes stable a través del servidor MCP; `npm run check` lo comprueba." } },
+    docs: { description: { component: "Hoja con el ticket original de una compra, abierta desde el detalle. Si viene de un pedido online, pasa a «Factura del pedido» con el número de pedido y el de factura. Montada solo con componentes stable a través del servidor MCP; `npm run check` lo comprueba." } },
   },
 } satisfies Meta;
 export default meta;
 
-function Ejemplo() {
+function Ejemplo({ online = false }: { online?: boolean }) {
   const [open, setOpen] = useState(true);
+  const compra = online ? smartBand : ps5;
   return (
     <IPhoneFrame>
       {(screen) => (
         <>
-          <DetalleCompra container={screen} onTicket={() => setOpen(true)} />
-          <VerTicket open={open} onOpenChange={setOpen} container={screen} />
+          <DetalleCompra compra={compra} container={screen} onTicket={() => setOpen(true)} />
+          <VerTicket
+            open={open}
+            onOpenChange={setOpen}
+            container={screen}
+            producto={compra.producto}
+            tienda={compra.tienda}
+            fecha={compra.fechaCompra}
+            precio={compra.precio}
+            pedido={compra.pedido}
+          />
         </>
       )}
     </IPhoneFrame>
   );
 }
 
-export const Pantalla: StoryObj = { render: () => <Ejemplo /> };
+export const TicketEnPapel: StoryObj = { name: "Ticket en papel", render: () => <Ejemplo /> };
+export const FacturaDelPedido: StoryObj = { name: "Factura del pedido online", render: () => <Ejemplo online /> };

@@ -1,5 +1,5 @@
 // Las compras de la demo, con todo lo que enseña su detalle. Coinciden con la lista de «Mis compras».
-import { ps5, type Compra } from "../../screens/detalle-compra/DetalleCompra";
+import { ps5, smartBand, type Compra } from "../../screens/detalle-compra/DetalleCompra";
 
 export interface CompraDemo extends Compra {
   /** Para qué es el seguro, con su artículo («tu PlayStation 5»). */
@@ -25,29 +25,7 @@ export const compras: Record<string, CompraDemo> = {
     para: "tus AirPods Pro",
     numeroTicket: "R1520-0093",
   },
-  "Xiaomi Smart Band 9": {
-    producto: "Xiaomi Smart Band 9",
-    corto: "Band 9",
-    tienda: "Xiaomi Store",
-    precio: "59,99 €",
-    fechaCompra: "5 dic 2025",
-    finGarantia: "5 dic 2028",
-    estado: "En garantía · quedan 3 años",
-    tono: "success",
-    avisoActivado: true,
-    oferta: { titulo: "Protege tu pulsera", descripcion: "Pantalla rota, líquidos y robo con Allianz desde 4,49 €/mes." },
-    accesorios: "Correas para tu Smart Band",
-    para: "tu Xiaomi Smart Band 9",
-    numeroTicket: "ES-2512-0417731",
-    // Datos inventados: la estructura imita una factura online real (pedido, factura, vendedor y contacto).
-    pedido: {
-      numeroPedido: "ES-2512-0417731",
-      numeroFactura: "FES2C000000048213",
-      vendedor: "Xiaomi Store España",
-      email: "soporte@xiaomistore.example",
-      telefono: "900 000 000",
-    },
-  },
+  "Xiaomi Smart Band 9": { ...smartBand, para: "tu Xiaomi Smart Band 9", numeroTicket: "ES-2512-0417731" },
   "iPhone 16": {
     producto: "iPhone 16",
     corto: "iPhone",
