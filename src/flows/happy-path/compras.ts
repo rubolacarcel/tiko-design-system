@@ -14,6 +14,7 @@ export interface CompraDemo extends Compra {
 const airpods = { id: "airpods", producto: "AirPods Pro", corto: "AirPods", tienda: "Apple Store", precio: 279, fechaCompra: "2024-01-03", finGarantia: "2026-01-03", tono: "warning", avisoActivado: true, numeroTicket: "R1520-0093" } as const;
 const iphone = { id: "iphone-16", producto: "iPhone 16", corto: "iPhone", tienda: "Amazon", precio: 959, fechaCompra: "2025-09-20", finGarantia: "2028-09-20", tono: "success", avisoActivado: true, numeroTicket: "402-7718235" } as const;
 const dyson = { id: "dyson", corto: "Dyson", tienda: "Fnac", precio: 699, fechaCompra: "2024-02-02", finGarantia: "2027-02-02", tono: "success", avisoActivado: false, numeroTicket: "FN-22981" } as const;
+const garmin = { id: "garmin", producto: "Garmin Forerunner 265", corto: "Forerunner", tienda: "Decathlon", precio: 349.99, fechaCompra: "2025-06-14", finGarantia: "2028-06-14", tono: "success", avisoActivado: true, numeroTicket: "DKT-760342" } as const;
 const freidora = { id: "freidora", tienda: "El Corte Inglés", precio: 89.9, fechaCompra: "2021-06-08", finGarantia: "2023-06-08", tono: "neutral", avisoActivado: false, numeroTicket: "ECI-551204" } as const;
 
 /** Indexa las compras por id. */
@@ -46,6 +47,13 @@ export const compras = defineTextos({
       accesorios: "Recambios para tu Dyson",
       para: "tu aspiradora Dyson V15",
     },
+    {
+      ...garmin,
+      estado: "En garantía · quedan 1 año y 6 meses",
+      oferta: { titulo: "Protege tu reloj", descripcion: "Golpes, líquidos y robo con Allianz desde 4,49 €/mes." },
+      accesorios: "Correas y cargadores para tu Garmin",
+      para: "tu Garmin Forerunner 265",
+    },
     { ...freidora, producto: "Freidora de aire", corto: "Freidora", estado: "Sin garantía · terminó el 8 jun 2023", para: "tu freidora" },
   ]),
   en: porId([
@@ -73,6 +81,13 @@ export const compras = defineTextos({
       oferta: { titulo: "Protect your vacuum", descripcion: "Breakdowns and accidental damage with Allianz, from €4.49/month." },
       accesorios: "Spare parts for your Dyson",
       para: "your Dyson V15 vacuum",
+    },
+    {
+      ...garmin,
+      estado: "Under warranty · 1 year 6 months left",
+      oferta: { titulo: "Protect your watch", descripcion: "Drops, liquids and theft with Allianz, from €4.49/month." },
+      accesorios: "Straps and chargers for your Garmin",
+      para: "your Garmin Forerunner 265",
     },
     { ...freidora, producto: "Air fryer", corto: "Air fryer", estado: "No warranty · ended Jun 8, 2023", para: "your air fryer" },
   ]),

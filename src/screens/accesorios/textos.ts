@@ -17,7 +17,7 @@ export const textos = defineTextos({
       { categoria: "mandos", nombre: "Estación de carga DualSense", marca: "Sony", tienda: "MediaMarkt", precio: 29.99 },
       { categoria: "audio", nombre: "Auriculares Pulse 3D", marca: "Sony", tienda: "Fnac", precio: 99.99 },
       { categoria: "audio", nombre: "Arctis Nova 7P", marca: "SteelSeries", tienda: "Amazon", precio: 179.99 },
-      { categoria: "almacenamiento", nombre: "SSD 990 PRO 2 TB", marca: "Samsung", tienda: "PcComponentes", precio: 169.99, destacado: "Compatible con PS5" },
+      { categoria: "almacenamiento", nombre: "SSD 990 PRO 2 TB", marca: "Samsung", tienda: "Amazon", precio: 169.99, destacado: "Compatible con PS5" },
     ] as Accesorio[],
   },
   en: {
@@ -32,7 +32,7 @@ export const textos = defineTextos({
       { categoria: "mandos", nombre: "DualSense charging station", marca: "Sony", tienda: "MediaMarkt", precio: 29.99 },
       { categoria: "audio", nombre: "Pulse 3D headset", marca: "Sony", tienda: "Fnac", precio: 99.99 },
       { categoria: "audio", nombre: "Arctis Nova 7P", marca: "SteelSeries", tienda: "Amazon", precio: 179.99 },
-      { categoria: "almacenamiento", nombre: "990 PRO 2 TB SSD", marca: "Samsung", tienda: "PcComponentes", precio: 169.99, destacado: "PS5 compatible" },
+      { categoria: "almacenamiento", nombre: "990 PRO 2 TB SSD", marca: "Samsung", tienda: "Amazon", precio: 169.99, destacado: "PS5 compatible" },
     ],
   },
 });

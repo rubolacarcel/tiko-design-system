@@ -2,6 +2,12 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.18.1] - 2026-12-15
+
+### Cambiado
+- Logos que ha pasado Ruben: Amazon, El Corte Inglés, Decathlon (emblema), Xiaomi y Apple (estos dos sustituyen a los SVG de Simple Icons). Ya todas las tiendas de la demo tienen logo.
+- Mis compras y el prototipo: compra nueva en Decathlon (Garmin Forerunner 265). PcComponentes desaparece de la demo: el SSD de Accesorios se compra en Amazon.
+
 ## [0.18.0] - 2026-12-15
 
 Pase de refinado visual: los componentes se ven más finos y modernos, en la línea de iOS 26. Casi todo sale de los tokens, así que las 12 pantallas cambian sin tocarlas.

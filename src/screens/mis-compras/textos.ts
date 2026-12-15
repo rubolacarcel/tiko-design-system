@@ -18,6 +18,7 @@ const band = compra("smart-band-9", "Xiaomi Store", "2025-12-05", "2028-12-05");
 const buds = compra("redmi-buds-6", "Xiaomi Store", "2025-12-05", "2028-12-05");
 const iphone = compra("iphone-16", "Amazon", "2025-09-20", "2028-09-20");
 const dyson = compra("dyson", "Fnac", "2024-02-02", "2027-02-02");
+const garmin = compra("garmin", "Decathlon", "2025-06-14", "2028-06-14");
 const freidora = compra("freidora", "El Corte Inglés", "2021-06-08", "2023-06-08", { tone: "neutral", enGarantia: false });
 
 export const textos = defineTextos({
@@ -40,6 +41,7 @@ export const textos = defineTextos({
       { ...buds, producto: "Xiaomi Redmi Buds 6" },
       { ...iphone, producto: "iPhone 16" },
       { ...dyson, producto: "Aspiradora Dyson V15" },
+      { ...garmin, producto: "Garmin Forerunner 265" },
       { ...freidora, producto: "Freidora de aire" },
     ] as CompraLista[],
   },
@@ -62,6 +64,7 @@ export const textos = defineTextos({
       { ...buds, producto: "Xiaomi Redmi Buds 6" },
       { ...iphone, producto: "iPhone 16" },
       { ...dyson, producto: "Dyson V15 vacuum" },
+      { ...garmin, producto: "Garmin Forerunner 265" },
       { ...freidora, producto: "Air fryer" },
     ],
   },
