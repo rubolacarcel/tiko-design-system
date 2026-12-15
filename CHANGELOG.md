@@ -2,6 +2,16 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.16.0] - 2026-12-15
+
+### Añadido
+- Preparado para Claude Design (ADR 0007): `npm run build` compila la librería en `dist/` (`index.js`, tipos en `index.d.ts` y `tiko.css` con tokens, modo oscuro, fuente Inter y todas las utilidades semánticas).
+- `.design-sync/`: configuración de `/design-sync`, reglas para el agente de Claude Design (`conventions.md`) y notas para la sincronización.
+- Guía paso a paso en `docs/claude-design.md`.
+
+### Cambiado
+- `npm run verify` (y la CI) compila también la librería.
+
 ## [0.15.0] - 2026-12-15
 
 ### Añadido

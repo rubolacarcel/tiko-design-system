@@ -1,0 +1,30 @@
+{
+  "pkg": "tiko-design-system",
+  "globalName": "Tiko",
+  "shape": "storybook",
+  "storybookConfigDir": ".storybook",
+  "storybookStatic": ".design-sync/sb-reference",
+  "buildCmd": "npm run build",
+  "cssEntry": "dist/tiko.css",
+  "readmeHeader": ".design-sync/conventions.md",
+  "guidelinesGlob": ["rules/*.md"],
+  "titleMap": {
+    "Introducción": null,
+    "Fundamentos/Colores": null,
+    "Fundamentos/Espaciado y formas": null,
+    "Fundamentos/Tipografía": null,
+    "Flujos/Añadir ticket y contratar seguro": null,
+    "Pantallas/1. Escanear ticket": null,
+    "Pantallas/2. Revisar datos detectados": null,
+    "Pantallas/3. Mis compras": null,
+    "Pantallas/4. Detalle con garantía": null,
+    "Pantallas/5. Oferta de seguro": null,
+    "Pantallas/6. Accesorios recomendados": null,
+    "Pantallas/7. Avisos": null,
+    "Pantallas/8. Compartir ticket": null,
+    "Pantallas/9. Confirmar y pagar seguro": null,
+    "Pantallas/10. Seguro contratado": null,
+    "Pantallas/11. Ticket original": null,
+    "Pantallas/12. Añadir ticket": null
+  }
+}
