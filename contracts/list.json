@@ -3,7 +3,7 @@
   "id": "list",
   "name": "List",
   "status": "stable",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "source": "src/components/list/List.tsx",
   "story": "src/components/list/List.stories.tsx",
   "purpose": "Lista agrupada de iOS, como en Ajustes: una sección con cabecera, filas en un bloque redondeado y pie. Para ajustes, detalles de un ticket y menús de navegación.",

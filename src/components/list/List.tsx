@@ -78,7 +78,7 @@ export function ListItem({
           <span className={cn(subtitle ? "text-label-sm" : "text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
           {subtitle && <span className="text-footnote text-(color:--list-secondary-fg)">{subtitle}</span>}
         </span>
-        {value && <span className={cn(subtitle ? "text-body-sm" : "text-body", "text-(color:--list-secondary-fg)")}>{value}</span>}
+        {value && <span className={cn(subtitle ? "text-footnote" : "text-body", "text-(color:--list-secondary-fg)")}>{value}</span>}
         {trailing}
         {showChevron && <ChevronRight aria-hidden="true" className="size-(--list-icon-size) shrink-0 text-(color:--list-secondary-fg)" />}
       </span>

@@ -2,6 +2,13 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.20.1] - 2026-12-15
+
+### Cambiado (revisión de Ruben)
+- Garantías: la tarjeta de resumen deja los divisores y usa tres bloques iguales (número arriba, etiqueta abajo) con el mismo ritmo de espacios: 16 px de relleno y entre bloques de contenido, 8 px entre recuentos, 4 px dentro de cada texto. «Caducan pronto» pasa a «Por caducar» para que quepa.
+- Garantías: el logo de Allianz del aviso pasa a tamaño mediano.
+- List 1.2.1: en filas con subtítulo, el dato de la derecha («14 meses») usa 13 px, como el subtítulo.
+
 ## [0.20.0] - 2026-12-15
 
 ### Añadido
