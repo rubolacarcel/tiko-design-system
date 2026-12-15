@@ -1,6 +1,9 @@
 import type { AnchorHTMLAttributes, HTMLAttributes, ReactNode } from "react";
 import { ChevronRight } from "lucide-react";
 import { cn } from "../../lib/cn";
+import { defineTextos, useTextos } from "../../i18n";
+
+const textos = defineTextos({ es: { sinLeer: "Sin leer" }, en: { sinLeer: "Unread" } });
 
 export interface ListProps extends HTMLAttributes<HTMLElement> {
   /** Cabecera de la sección, encima del grupo (por ejemplo, "Avisos"). */
@@ -27,6 +30,12 @@ export interface ListItemProps {
   title: string;
   /** Segunda línea, más pequeña. */
   subtitle?: string;
+  /** Líneas que puede ocupar el subtítulo antes de cortarse con «…». 2 para mensajes (avisos). */
+  subtitleLines?: 1 | 2;
+  /** Dato pequeño en la línea del título, a la derecha (la hora de un aviso: «9:41», «Ayer»). */
+  meta?: string;
+  /** Marca la fila como no leída: punto de color junto al título y «Sin leer» para lectores de pantalla. */
+  unread?: boolean;
   /** Elemento a la izquierda: un icono o un BrandLogo pequeño. */
   leading?: ReactNode;
   /** Dato corto a la derecha (por ejemplo, "30 días"). */
@@ -50,6 +59,9 @@ export interface ListItemProps {
 export function ListItem({
   title,
   subtitle,
+  subtitleLines = 1,
+  meta,
+  unread = false,
   leading,
   value,
   trailing,
@@ -60,6 +72,7 @@ export function ListItem({
   linkProps,
   className,
 }: ListItemProps) {
+  const t = useTextos(textos);
   const interactive = Boolean(onClick || href);
   const showChevron = chevron ?? (interactive && !destructive);
 
@@ -75,8 +88,13 @@ export function ListItem({
         )}
       >
         <span className={cn("flex min-w-none flex-1 flex-col gap-(--list-text-gap) text-start", destructive && "items-center")}>
-          <span className={cn(subtitle ? "truncate text-label-sm" : "text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
-          {subtitle && <span className="truncate text-footnote text-(color:--list-secondary-fg)">{subtitle}</span>}
+          <span className="flex min-w-none items-center gap-(--list-meta-gap)">
+            {unread && <span className="sr-only">{t.sinLeer}: </span>}
+            <span className={cn("min-w-none flex-1", destructive && "text-center", subtitle ? "truncate text-label-sm" : "text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
+            {meta && <span className="shrink-0 text-footnote text-(color:--list-secondary-fg)">{meta}</span>}
+            {unread && <span aria-hidden="true" className="size-(--list-unread-size) shrink-0 rounded-full bg-(--list-unread)" />}
+          </span>
+          {subtitle && <span className={cn(subtitleLines === 2 ? "line-clamp-2" : "truncate", "text-footnote text-(color:--list-secondary-fg)")}>{subtitle}</span>}
         </span>
         {value && <span className={cn(subtitle ? "text-footnote" : "text-body", "shrink-0 text-(color:--list-secondary-fg)")}>{value}</span>}
         {trailing && <span className="inline-flex shrink-0 items-center">{trailing}</span>}

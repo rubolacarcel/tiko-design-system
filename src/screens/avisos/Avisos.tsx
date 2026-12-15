@@ -1,69 +1,118 @@
-// Pantalla 7: avisos de garantía y ajustes de notificaciones.
+// Pantalla 7: avisos. Bandeja de lo que Tiko te ha contado (garantías que caducan, tickets guardados,
+// seguros y accesorios), agrupada por día, con filtro de no leídos y ajustes de qué avisar en una hoja.
 import { useState } from "react";
-import { Bell, Receipt, ShieldCheck, User } from "lucide-react";
-import { Badge, Banner, BrandLogo, List, ListItem, NavigationBar, Switch, TabBar, useFormato, useTextos } from "../../index";
-import { textos } from "./textos";
+import { Bell, BellRing, Receipt, Settings2, ShieldCheck, User } from "lucide-react";
+import {
+  BottomSheet,
+  BrandLogo,
+  List,
+  ListItem,
+  NavigationBar,
+  NavigationBarButton,
+  SegmentedControl,
+  Switch,
+  TabBar,
+  useFormato,
+  useTextos,
+} from "../../index";
+import { textos, type Aviso, type Cuando } from "./textos";
 import { logos } from "./logos";
 
-/** onOpen recibe el id de la compra: "airpods", "dyson" o "freidora". onTab, la pestaña elegida («tickets», «garantias»…). */
-export function Avisos({ onOpen, onTab }: { onOpen?: (id: string) => void; onTab?: (tab: string) => void }) {
+export interface AvisosProps {
+  /** Se llama al abrir un aviso de una compra, con su id ("airpods", "iphone-16"…). */
+  onOpen?: (id: string) => void;
+  /** Se llama al abrir un aviso de seguro, con el id de la compra que cubre. */
+  onOffer?: (id: string) => void;
+  /** Se llama al cambiar de pestaña («tickets», «garantias», «avisos» o «perfil»). */
+  onTab?: (tab: string) => void;
+  /** Pantalla del iPhone, para que la hoja de ajustes se abra dentro del marco. */
+  container?: HTMLElement | null;
+}
+
+const GRUPOS: Cuando[] = ["hoy", "semana", "antes"];
+
+export function Avisos({ onOpen, onOffer, onTab, container }: AvisosProps) {
   const t = useTextos(textos);
   const f = useFormato();
   const [tab, setTab] = useState("avisos");
-  const [banner, setBanner] = useState(true);
+  const [filtro, setFiltro] = useState("todos");
+  const [ajustes, setAjustes] = useState(false);
+  // Se guardan los ids leídos, no los avisos: así el estado sobrevive al cambio de idioma.
+  const [leidos, setLeidos] = useState<string[]>(() => t.avisos.filter((a) => a.leido).map((a) => a.id));
+
+  const sinLeer = t.avisos.filter((a) => !leidos.includes(a.id));
+  const visibles = filtro === "sinLeer" ? sinLeer : t.avisos;
+
+  const mensaje = (a: Aviso) =>
+    a.mensaje({
+      fecha: a.datos?.fecha ? f.fecha(a.datos.fecha) : "",
+      mes: a.datos?.mes ? f.mesAno(a.datos.mes) : "",
+      precio: a.datos?.precio !== undefined ? f.precio(a.datos.precio) : "",
+    });
+
+  const abrir = (a: Aviso) => {
+    setLeidos((l) => (l.includes(a.id) ? l : [...l, a.id]));
+    if (a.oferta) onOffer?.(a.abre);
+    else onOpen?.(a.abre);
+  };
+
+  const grupos = GRUPOS.map((g) => ({ id: g, avisos: visibles.filter((a) => a.cuando === g) })).filter((g) => g.avisos.length > 0);
 
   return (
     <>
-      <NavigationBar title={t.titulo} />
+      <NavigationBar title={t.titulo} actions={<NavigationBarButton label={t.ajustes} icon={<Settings2 />} onClick={() => setAjustes(true)} />} />
       <main className="flex flex-1 flex-col overflow-auto">
         <div className="flex flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
-          {banner && (
-            <Banner
-              title={t.banner.titulo}
-              message={t.banner.mensaje}
-              leading={<BrandLogo name="Apple Store" src={logos["Apple Store"]} size="sm" decorative />}
-              action={{ label: t.banner.accion, onClick: () => onOpen?.("airpods") }}
-              onDismiss={() => setBanner(false)}
-            />
+          <SegmentedControl
+            label={t.filtro.label}
+            value={filtro}
+            onValueChange={setFiltro}
+            fullWidth
+            items={[
+              { value: "todos", label: t.filtro.todos },
+              { value: "sinLeer", label: sinLeer.length ? t.filtro.sinLeerN(f.numero(sinLeer.length)) : t.filtro.sinLeer },
+            ]}
+          />
+
+          {grupos.map((g, i) => (
+            <List key={g.id} header={t.grupos[g.id]} footer={filtro === "todos" && i === grupos.length - 1 ? t.pie : undefined}>
+              {g.avisos.map((a) => (
+                <ListItem
+                  key={a.id}
+                  leading={<BrandLogo name={a.marca} src={logos[a.marca]} size="md" decorative />}
+                  title={a.titulo}
+                  meta={a.hora ?? (a.dia ? f.fecha(a.dia) : undefined)}
+                  unread={!leidos.includes(a.id)}
+                  subtitle={mensaje(a)}
+                  subtitleLines={2}
+                  chevron={false}
+                  onClick={() => abrir(a)}
+                />
+              ))}
+            </List>
+          ))}
+
+          {grupos.length === 0 && (
+            <div className="flex flex-col items-center gap-stack-sm px-inset-lg py-stack-xl text-center">
+              <BellRing className="size-icon-lg text-content-muted" aria-hidden="true" />
+              <p className="text-title-sm text-content-default">{t.vacio.titulo}</p>
+              <p className="text-body-sm text-content-muted">{t.vacio.mensaje}</p>
+            </div>
           )}
-
-          <List header={t.proximos}>
-            <ListItem
-              leading={<BrandLogo name="Apple Store" src={logos["Apple Store"]} size="sm" decorative />}
-              title={t.productos.airpods}
-              subtitle={t.hasta(f.fecha("2026-01-03"))}
-              trailing={<Badge tone="warning">{t.dias(19)}</Badge>}
-              onClick={() => onOpen?.("airpods")}
-            />
-            <ListItem
-              leading={<BrandLogo name="Fnac" src={logos["Fnac"]} size="sm" decorative />}
-              title={t.productos.dyson}
-              subtitle={t.hasta(f.fecha("2027-02-02"))}
-              trailing={<Badge tone="warning">{t.dias(49)}</Badge>}
-              onClick={() => onOpen?.("dyson")}
-            />
-          </List>
-
-          <List header={t.caducados}>
-            <ListItem
-              leading={<BrandLogo name="El Corte Inglés" src={logos["El Corte Inglés"]} size="sm" decorative />}
-              title={t.productos.freidora}
-              subtitle={t.terminada(f.fecha("2023-06-08"))}
-              trailing={<Badge tone="neutral">{t.caducada}</Badge>}
-              onClick={() => onOpen?.("freidora")}
-            />
-          </List>
-
-          <div className="flex flex-col gap-stack-md">
-            <h2 className="text-title-sm text-content-default">{t.queAvisar}</h2>
-            <Switch label={t.finGarantia.label} description={t.finGarantia.descripcion} defaultChecked />
-            <Switch label={t.seguros.label} description={t.seguros.descripcion} defaultChecked />
-            <Switch label={t.accesorios.label} description={t.accesorios.descripcion} />
-          </div>
         </div>
       </main>
+
+      <BottomSheet open={ajustes} onOpenChange={setAjustes} container={container} title={t.hoja.titulo} description={t.hoja.descripcion}>
+        <div className="flex flex-col gap-stack-md">
+          <Switch label={t.hoja.finGarantia.label} description={t.hoja.finGarantia.descripcion} defaultChecked />
+          <Switch label={t.hoja.tickets.label} description={t.hoja.tickets.descripcion} defaultChecked />
+          <Switch label={t.hoja.seguros.label} description={t.hoja.seguros.descripcion} defaultChecked />
+          <Switch label={t.hoja.accesorios.label} description={t.hoja.accesorios.descripcion} />
+        </div>
+      </BottomSheet>
+
       <TabBar
-        label={t.secciones}
+        label={t.pestanas}
         value={tab}
         onValueChange={(v) => {
           setTab(v);
@@ -72,7 +121,7 @@ export function Avisos({ onOpen, onTab }: { onOpen?: (id: string) => void; onTab
         items={[
           { value: "tickets", label: t.tabs.compras, icon: <Receipt /> },
           { value: "garantias", label: t.tabs.garantias, icon: <ShieldCheck /> },
-          { value: "avisos", label: t.tabs.avisos, icon: <Bell />, badge: 2 },
+          { value: "avisos", label: t.tabs.avisos, icon: <Bell />, badge: sinLeer.length || undefined },
           { value: "perfil", label: t.tabs.perfil, icon: <User /> },
         ]}
       />

@@ -8,7 +8,7 @@
     },
     "track-bg-on": {
       "$type": "color",
-      "$value": "{color.action.selected}",
+      "$value": "{color.action.toggle-on}",
       "$description": "Pista encendida."
     },
     "thumb-bg": {
@@ -49,7 +49,12 @@
     "thumb-size": {
       "$type": "dimension",
       "$value": "{size.toggle.thumb}",
-      "$description": "Diámetro del círculo."
+      "$description": "Alto de la bola."
+    },
+    "thumb-width": {
+      "$type": "dimension",
+      "$value": "{size.toggle.thumb-width}",
+      "$description": "Ancho de la bola (cápsula de iOS 26)."
     },
     "thumb-travel": {
       "$type": "dimension",

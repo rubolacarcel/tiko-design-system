@@ -165,6 +165,10 @@
         "$value": "{color.neutral.500}",
         "$description": "Pista de un switch apagado (3:1 sobre el fondo)."
       },
+      "toggle-on": {
+        "$value": "{color.green.500}",
+        "$description": "Pista de un switch encendido: el verde de los interruptores de iOS (3:1 sobre el fondo)."
+      },
       "glass-selected": {
         "$value": "{color.glass.tint-light}",
         "$description": "Píldora del elemento seleccionado sobre Liquid Glass."
@@ -398,20 +402,24 @@
     },
     "toggle": {
       "track-width": {
-        "$value": "{space.13}",
-        "$description": "Ancho de la pista de un switch (44 px)."
+        "$value": "{space.16}",
+        "$description": "Ancho de la pista de un switch (64 pt, proporciones de iOS 26)."
       },
       "track-height": {
-        "$value": "{space.8}",
-        "$description": "Alto de la pista de un switch (24 px)."
+        "$value": "{space.7}",
+        "$description": "Alto de la pista de un switch (28 pt, iOS 26)."
       },
       "thumb": {
-        "$value": "{space.7}",
-        "$description": "Diámetro del círculo de un switch (20 px)."
+        "$value": "{space.6}",
+        "$description": "Alto de la bola del switch (24 pt): cápsula con 2 pt de pista alrededor."
+      },
+      "thumb-width": {
+        "$value": "{space.10}",
+        "$description": "Ancho de la bola del switch (40 pt): en iOS 26 es una cápsula, más ancha que alta."
       },
       "thumb-travel": {
         "$value": "{space.5}",
-        "$description": "Recorrido del círculo del interruptor al encenderse."
+        "$description": "Recorrido de la bola al encender el switch (20 pt)."
       }
     },
     "logo": {
@@ -431,6 +439,10 @@
     "shutter": {
       "$value": "{space.16}",
       "$description": "Diámetro del botón de disparo de la cámara (64 pt)."
+    },
+    "indicator": {
+      "$value": "{space.2}",
+      "$description": "Punto de estado (8 pt), como el de un aviso sin leer."
     }
   },
   "radius": {

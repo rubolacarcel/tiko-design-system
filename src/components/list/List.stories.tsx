@@ -62,3 +62,30 @@ export const Destructiva: Story = {
     </List>
   ),
 };
+
+export const Avisos: Story = {
+  name: "Avisos (hora, sin leer y mensaje en dos líneas)",
+  render: () => (
+    <List header={t("Hoy", "Today")}>
+      <ListItem
+        leading={<BrandLogo name="Apple Store" src="./logos/apple.png" size="md" decorative />}
+        title={t("Tu garantía caduca en 19 días", "Your warranty expires in 19 days")}
+        meta="9:41"
+        unread
+        subtitle={t("AirPods Pro: la garantía termina el 3 ene 2026. Revisa que funcionan bien antes de esa fecha.", "AirPods Pro: the warranty ends on Jan 3, 2026. Check they work properly before then.")}
+        subtitleLines={2}
+        chevron={false}
+        onClick={() => {}}
+      />
+      <ListItem
+        leading={<BrandLogo name="Amazon" src="./logos/amazon.png" size="md" decorative />}
+        title={t("Ticket guardado: iPhone 16", "Receipt saved: iPhone 16")}
+        meta={t("Ayer", "Yesterday")}
+        subtitle={t("Hemos encontrado 3 años de garantía. Te avisaremos antes de que termine.", "We found a 3-year warranty. We’ll remind you before it ends.")}
+        subtitleLines={2}
+        chevron={false}
+        onClick={() => {}}
+      />
+    </List>
+  ),
+};

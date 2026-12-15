@@ -49,7 +49,7 @@ export function Switch({ label, description, id, className, ...props }: SwitchPr
       >
         <RadixSwitch.Thumb
           className={cn(
-            "block size-(--switch-thumb-size) rounded-(--switch-radius) bg-(--switch-thumb-bg) shadow-raised",
+            "block h-(--switch-thumb-size) w-(--switch-thumb-width) rounded-(--switch-radius) bg-(--switch-thumb-bg) shadow-raised",
             "transition-transform duration-(--switch-duration) ease-standard",
             "data-[state=checked]:translate-x-(--switch-thumb-travel)",
           )}

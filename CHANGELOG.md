@@ -2,6 +2,18 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.22.0] - 2026-12-15
+
+### Cambiado
+- Pantalla 7, «Avisos», rediseñada como bandeja de iOS: los avisos (garantía que caduca, oferta de seguro, ticket guardado, accesorio, pedido online, garantía terminada) se agrupan en «Hoy», «Esta semana» y «Anteriores», con el logo de la marca, la hora a la derecha del título, un mensaje de hasta dos líneas y un punto azul en los no leídos. Un control segmentado filtra «Todos / Sin leer (n)», con estado vacío «Estás al día». Al abrir un aviso se marca como leído y el contador de la pestaña baja.
+- Los ajustes de qué avisar pasan a una hoja inferior (botón de ajustes de la barra de navegación), con un interruptor nuevo para «Tickets guardados». Se quita el Banner, que repetía el primer aviso.
+- Prototipo: desde Avisos se abre la compra o la oferta de seguro, y «Atrás» vuelve a Avisos. Props nuevas `onOffer` y `container` en Avisos.
+
+### Añadido
+- List 1.4.0: `ListItem` acepta `meta` (dato pequeño en la línea del título, como la hora), `unread` (punto de no leído y «Sin leer» para lectores de pantalla) y `subtitleLines={2}` (mensaje en dos líneas con «…»). Historia «Avisos» en Storybook.
+- Switch 1.2.0 (petición de Ruben): interruptor de iOS 26. Pista de 64×28 y bola en cápsula de 40×24 (antes 52×32 con bola redonda), verde al encenderse como en iOS. Token semántico nuevo `color.action.toggle-on` (green.500, el verde más cercano al de iOS que cumple 3:1 sobre el fondo) y `size.toggle.thumb-width`; cambian `size.toggle.*` y el token de componente `switch.track-bg-on`. Token de componente nuevo `switch.thumb-width`.
+- Token semántico `size.indicator` (8 px) y tokens de componente `list.meta-gap`, `list.unread` y `list.unread-size`. Par de contraste `action.primary` sobre `surface.raised` (3:1).
+
 ## [0.21.0] - 2026-12-15
 
 ### Cambiado (revisión de Ruben)
