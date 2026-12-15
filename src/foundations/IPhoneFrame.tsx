@@ -10,7 +10,15 @@ const DEVICE = { width: 393, height: 852, safeTop: 59, safeBottom: 34 };
  * children puede ser una función que recibe la pantalla del iPhone: pásala como `container`
  * a BottomSheet o ActionSheet para que se abran dentro del marco y no en toda la ventana.
  */
-export function IPhoneFrame({ children }: { children: ReactNode | ((screen: HTMLElement | null) => ReactNode) }) {
+export function IPhoneFrame({
+  children,
+  statusBar = "auto",
+}: {
+  children: ReactNode | ((screen: HTMLElement | null) => ReactNode);
+  /** "light" pinta la barra de estado y el indicador de inicio en blanco (pantallas oscuras como la cámara). */
+  statusBar?: "auto" | "light";
+}) {
+  const light = statusBar === "light";
   const [screen, setScreen] = useState<HTMLElement | null>(null);
   const frame: CSSProperties = {
     width: DEVICE.width,
@@ -31,7 +39,7 @@ export function IPhoneFrame({ children }: { children: ReactNode | ((screen: HTML
         <div
           aria-hidden="true"
           className="pointer-events-none absolute z-60 flex items-center justify-between text-title-sm"
-          style={{ top: 0, left: 0, right: 0, height: DEVICE.safeTop, padding: "4px 34px 0 50px" }}
+          style={{ top: 0, left: 0, right: 0, height: DEVICE.safeTop, padding: "4px 34px 0 50px", color: light ? "#fff" : undefined }}
         >
           <span>9:41</span>
           <span className="flex items-center gap-inline-xs">
@@ -49,7 +57,7 @@ export function IPhoneFrame({ children }: { children: ReactNode | ((screen: HTML
         <div
           aria-hidden="true"
           className="pointer-events-none absolute z-60 left-1/2 -translate-x-1/2 bg-content-default"
-          style={{ bottom: 8, width: 140, height: 5, borderRadius: 999 }}
+          style={{ bottom: 8, width: 140, height: 5, borderRadius: 999, background: light ? "#fff" : undefined }}
         />
       </div>
     </div>

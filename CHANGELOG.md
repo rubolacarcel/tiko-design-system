@@ -2,6 +2,14 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.6.0] - 2026-12-15
+
+### Añadido
+- CameraScanner (`draft`): vista de cámara a pantalla completa para escanear el ticket. Marco que pasa a verde al detectar el ticket, aviso de estado (role=status), flash, galería y disparador de 64 pt. Funciona igual en claro y oscuro porque la cámara siempre es oscura.
+- Tokens semánticos `color.media.*` (fondo, texto, controles y detectado sobre la cámara), `size.shutter` y `elevation.spotlight` (oscurece todo menos el marco). Primitivo `shadow.spotlight`.
+- Imagen de prueba `demo/ticket-camara.svg` para las historias.
+- `IPhoneFrame` acepta `statusBar="light"` para pantallas oscuras como la cámara.
+
 ## [0.5.0] - 2026-12-15
 
 ### Añadido
