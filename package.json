@@ -8,6 +8,7 @@
     "tokens": "node scripts/build-tokens.mjs",
     "check": "node scripts/check.mjs",
     "typecheck": "tsc --noEmit",
+    "mcp": "node mcp/server.mjs",
     "storybook": "npm run tokens && storybook dev -p 6006",
     "build-storybook": "npm run tokens && storybook build -o storybook-static",
     "verify": "npm run tokens && npm run check && npm run typecheck && npm run build-storybook"
@@ -23,6 +24,7 @@
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
     "@storybook/addon-a11y": "^11.0.6",
     "@storybook/addon-docs": "^11.0.6",
     "@storybook/react-vite": "^11.0.6",
@@ -34,6 +36,7 @@
     "storybook": "^11.0.6",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.3",
-    "vite": "^8.4.3"
+    "vite": "^8.4.3",
+    "zod": "^4.6.7"
   }
 }

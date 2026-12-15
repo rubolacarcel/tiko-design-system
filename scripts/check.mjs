@@ -3,6 +3,8 @@
 import { readFileSync, readdirSync, existsSync, statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { ROOT, loadTokens, validateTokens, resolve, contrast, componentVar } from "./lib/tokens.mjs";
+import { CODE_RULES } from "./lib/system.mjs";
+import { validateScreen } from "./lib/screen-check.mjs";
 
 const errors = [];
 const fail = (area, msg) => errors.push(`[${area}] ${msg}`);
@@ -78,20 +80,13 @@ for (const id of contractIds) {
 }
 
 // 4. Código: sin valores sueltos ni tokens ajenos.
-const RULES = [
-  [/#[0-9a-fA-F]{3,8}\b(?![^"]*\.(?:svg|png))/, "color hexadecimal suelto: usa un token"],
-  [/\b(?:rgba?|hsla?|oklch)\(/, "color suelto: usa un token"],
-  [/\b[a-z][\w-]*-\[[^\]]+\](?!:)/, "valor arbitrario de Tailwind (clase-[...]): usa un token"],
-  [/\b-?(?:p|px|py|pt|pb|pl|pr|ps|pe|m|mx|my|mt|mb|ml|mr|ms|me|gap|gap-x|gap-y|space-x|space-y|w|h|size|min-h|min-w|max-h|max-w|top|left|right|bottom|inset|translate-x|translate-y)-\d/, "espaciado o tamaño numérico: usa un token semántico (p-inset-md, gap-stack-sm…)"],
-  [/\b(?:text|bg|border|ring|outline|fill|stroke|from|to|via)-(?:slate|gray|zinc|neutral|stone|red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-\d+/, "color primitivo de Tailwind: usa un token semántico"],
-];
 const codeFiles = walk(join(ROOT, "src")).filter((f) => /\.(tsx?|css)$/.test(f) && !f.includes("/styles/tokens.css") && !f.includes("/foundations/"));
 for (const file of codeFiles) {
   const rel = relative(ROOT, file);
   const lines = readFileSync(file, "utf8").split("\n");
   lines.forEach((line, i) => {
     if (/^\s*(\/\/|\*|\/\*)/.test(line)) return; // comentarios
-    for (const [re, msg] of RULES) if (re.test(line)) fail("código", `${rel}:${i + 1} ${msg}\n      ${line.trim()}`);
+    for (const [re, msg] of CODE_RULES) if (re.test(line)) fail("código", `${rel}:${i + 1} ${msg}\n      ${line.trim()}`);
     if (rel.startsWith("src/components/") && !rel.endsWith(".stories.tsx") && /\bstyle=\{/.test(line)) fail("código", `${rel}:${i + 1} estilo en línea: usa clases con tokens`);
   });
   // Un componente solo usa sus propios tokens de componente.
@@ -113,8 +108,15 @@ for (const id of contractIds) {
   if (!new RegExp(`title: "Componentes/${c.name}"`).test(story)) fail("historias", `${c.story}: el título debe ser "Componentes/${c.name}"`);
 }
 
+// 6. Pantallas: solo componentes stable y utilidades semánticas, sin inventar nada (misma validación que el MCP).
+const screensDir = join(ROOT, "src/screens");
+const screenFiles = existsSync(screensDir) ? walk(screensDir).filter((f) => f.endsWith(".tsx") && !f.endsWith(".stories.tsx")) : [];
+for (const file of screenFiles) {
+  for (const p of validateScreen(readFileSync(file, "utf8"))) fail("pantallas", `${relative(ROOT, file)}:${p.line} ${p.message}\n      ${p.code}`);
+}
+
 if (errors.length) {
   console.error(`✗ ${errors.length} problema(s):\n\n${errors.join("\n")}\n`);
   process.exit(1);
 }
-console.log(`✓ Todo en orden: tokens, contraste (${pairs.length} pares × 2 modos), ${contractIds.length} contratos y código.`);
+console.log(`✓ Todo en orden: tokens, contraste (${pairs.length} pares × 2 modos), ${contractIds.length} contratos, código y ${screenFiles.length} pantallas.`);

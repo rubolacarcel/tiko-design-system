@@ -2,6 +2,15 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.8.0] - 2026-12-15
+
+### Añadido
+- Servidor MCP propio (`mcp/server.mjs`, `npm run mcp`, `.mcp.json`): los agentes que montan pantallas solo ven componentes `stable` y tokens semánticos. Herramientas: `reglas_de_pantalla`, `listar_componentes`, `ver_componente`, `buscar_tokens`, `validar_pantalla` y `pedir_componente`. ADR 0006.
+- Validación de pantallas (`scripts/lib/screen-check.mjs`): solo componentes `stable` importados desde el sistema, sin valores sueltos, sin utilidades que no sean tokens, sin clases de aspecto sobre componentes y sin controles HTML a mano. `npm run check` la aplica a `src/screens/`.
+
+### Cambiado
+- Las reglas de valores sueltos pasan de `scripts/check.mjs` a `scripts/lib/system.mjs` para compartirlas.
+
 ## [0.7.0] - 2026-12-15
 
 ### Cambiado
