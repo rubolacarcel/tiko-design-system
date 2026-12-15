@@ -109,6 +109,6 @@ Flujos (Storybook → Flujos, código en `src/flows/<id>/`): prototipos navegabl
 
 ## Componentes actuales
 
-Button, Badge, Spinner, TextField, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner. Todos en `stable` desde la v0.7.0 (aprobado por Ruben). Nuevo en `draft`: DatePicker (selector de fecha de iOS).
+Button, Badge, Spinner, TextField, DatePicker, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner. Todos en `stable` desde la v0.7.0 (aprobado por Ruben); DatePicker, desde la v0.14.0.
 
 Para ver una pantalla como en el iPhone, envuélvela en `IPhoneFrame` (`src/foundations/IPhoneFrame.tsx`) dentro de su historia. Su estado real está en el campo `status` de cada contrato.

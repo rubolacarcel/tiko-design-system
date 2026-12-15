@@ -1,13 +1,15 @@
 // Pantalla 2: revisar los datos que Tiko ha detectado en el ticket antes de guardarlo.
 import { useState } from "react";
 import { FileText, Mail, Phone, ScanText } from "lucide-react";
-import { Badge, Button, List, ListItem, NavigationBar, NavigationBarButton, Switch, TextField } from "../../index";
+import { Badge, Button, DatePicker, List, ListItem, NavigationBar, NavigationBarButton, Switch, TextField } from "../../index";
 
 export interface RevisarTicketProps {
   /** De dónde viene el ticket: foto de un ticket en papel o captura/PDF de un pedido online. */
   origen?: "papel" | "online";
   onSave?: () => void;
   onBack?: () => void;
+  /** Dónde se abre el selector de fecha (en Storybook, la pantalla del iPhone). */
+  container?: HTMLElement | null;
 }
 
 // Datos de ejemplo que Tiko lee de cada tipo de ticket (inventados).
@@ -16,7 +18,7 @@ const leido = {
   online: { producto: "Xiaomi Smart Band 9", tienda: "Xiaomi Store", fecha: "2025-12-05", precio: "59,99 €", fin: "5 dic 2028" },
 } as const;
 
-export function RevisarTicket({ origen = "papel", onSave, onBack }: RevisarTicketProps) {
+export function RevisarTicket({ origen = "papel", onSave, onBack, container }: RevisarTicketProps) {
   const [saving, setSaving] = useState(false);
   const online = origen === "online";
   const datos = leido[origen];
@@ -43,7 +45,7 @@ export function RevisarTicket({ origen = "papel", onSave, onBack }: RevisarTicke
         <div className="flex flex-col gap-stack-md">
           <TextField label="Producto" defaultValue={datos.producto} required />
           <TextField label="Tienda" defaultValue={datos.tienda} hint={online ? "Detectada en la cabecera de la factura." : "Detectada por el logo del ticket."} />
-          <TextField label="Fecha de compra" type="date" defaultValue={datos.fecha} required />
+          <DatePicker label="Fecha de compra" defaultValue={datos.fecha} sheetTitle="Fecha de compra" required container={container} />
           <TextField label="Precio" defaultValue={datos.precio} inputMode="decimal" />
           {online && (
             <>

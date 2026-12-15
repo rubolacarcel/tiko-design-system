@@ -116,6 +116,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
             {paso === "revisar" && (
               <RevisarTicket
                 origen={online ? "online" : "papel"}
+                container={screen}
                 onBack={() => ir(online ? "inicio" : "escanear")}
                 onSave={() => {
                   setGuardadas((g) => [...g, compraId]);
