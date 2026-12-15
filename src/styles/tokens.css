@@ -63,6 +63,7 @@
   --spacing-none: 0px;
   --spacing-inset-xs: 4px;
   --spacing-inset-sm: 8px;
+  --spacing-inset-row: 12px;
   --spacing-inset-md: 16px;
   --spacing-inset-lg: 24px;
   --spacing-inset-xl: 32px;
@@ -231,10 +232,12 @@
   --banner-close-fg: var(--color-content-muted);
   --banner-focus-ring: var(--color-line-focus);
   --banner-radius: var(--radius-container);
-  --banner-padding: var(--spacing-inset-sm);
+  --banner-padding: var(--spacing-inset-md);
   --banner-gap: var(--spacing-inline-md);
   --banner-button-size: var(--spacing-touch-min);
   --banner-icon-size: var(--spacing-icon-md);
+  --banner-text-gap: var(--spacing-stack-xs);
+  --banner-action-padding-bottom: var(--spacing-inset-xs);
   --bottom-sheet-bg: var(--color-surface-raised);
   --bottom-sheet-scrim: var(--color-surface-scrim);
   --bottom-sheet-grabber: var(--color-line-default);
@@ -365,10 +368,11 @@
   --list-radius: var(--radius-container);
   --list-row-min-height: var(--spacing-row-min);
   --list-padding-x: var(--spacing-inset-md);
-  --list-padding-y: var(--spacing-inset-sm);
+  --list-padding-y: var(--spacing-inset-row);
   --list-gap: var(--spacing-inline-md);
   --list-section-gap: var(--spacing-stack-sm);
   --list-icon-size: var(--spacing-icon-md);
+  --list-text-gap: var(--spacing-stack-xs);
   --navigation-bar-bg: var(--color-surface-bar);
   --navigation-bar-blur: var(--blur-material);
   --navigation-bar-separator: var(--color-line-default);

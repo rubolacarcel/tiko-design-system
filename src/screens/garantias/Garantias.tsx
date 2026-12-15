@@ -58,18 +58,18 @@ export function Garantias({ onOpen, onOffer, onTab, ocultar = [], aseguradas = [
               <div className="flex flex-col gap-stack-xs">
                 <CardDescription>{t.resumen.titulo}</CardDescription>
                 <p className="text-display text-content-default">{f.precio(valor)}</p>
-                <CardDescription>{t.resumen.descripcion}</CardDescription>
+                <CardDescription>{t.resumen.descripcion(pronto.length + activas.length)}</CardDescription>
               </div>
             </CardHeader>
-            <dl className="flex gap-inline-md">
+            <dl className="grid grid-cols-3 divide-x divide-line-default border-t border-line-default pt-stack-md">
               {[
                 { n: activas.length, label: t.resumen.activas, color: "text-content-success" },
                 { n: pronto.length, label: t.resumen.pronto, color: "text-content-warning" },
                 { n: caducadas.length, label: t.resumen.caducadas, color: "text-content-muted" },
               ].map((s) => (
-                <div key={s.label} className="flex flex-1 flex-col-reverse gap-stack-xs">
+                <div key={s.label} className="flex flex-col-reverse items-center justify-end gap-stack-xs px-inline-xs text-center">
                   <dt className="text-footnote text-content-muted">{s.label}</dt>
-                  <dd className={`text-title-md ${s.color}`}>{f.numero(s.n)}</dd>
+                  <dd className={`text-title-lg ${s.color}`}>{f.numero(s.n)}</dd>
                 </div>
               ))}
             </dl>

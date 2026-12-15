@@ -3,7 +3,7 @@
   "id": "list",
   "name": "List",
   "status": "stable",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source": "src/components/list/List.tsx",
   "story": "src/components/list/List.stories.tsx",
   "purpose": "Lista agrupada de iOS, como en Ajustes: una sección con cabecera, filas en un bloque redondeado y pie. Para ajustes, detalles de un ticket y menús de navegación.",
@@ -133,7 +133,8 @@
     "list.padding-y",
     "list.gap",
     "list.section-gap",
-    "list.icon-size"
+    "list.icon-size",
+    "list.text-gap"
   ],
   "accessibility": [
     "Es un <ul> con un <li> por fila; la cabecera es un h2.",

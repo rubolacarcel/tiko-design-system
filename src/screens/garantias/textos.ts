@@ -22,7 +22,7 @@ export const textos = defineTextos({
     titulo: "Garantías",
     resumen: {
       titulo: "Valor protegido",
-      descripcion: "Lo que te cubre la garantía de la tienda si algo falla.",
+      descripcion: (n: number) => `En ${n} compras con garantía`,
       activas: "Activas",
       pronto: "Caducan pronto",
       caducadas: "Caducadas",
@@ -62,7 +62,7 @@ export const textos = defineTextos({
     titulo: "Warranties",
     resumen: {
       titulo: "Value covered",
-      descripcion: "What the store warranty covers if something breaks.",
+      descripcion: (n: number) => `Across ${n} purchases under warranty`,
       activas: "Active",
       pronto: "Expiring soon",
       caducadas: "Expired",
