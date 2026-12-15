@@ -31,6 +31,8 @@ Storybook como catálogo. Los tokens siguen el formato W3C Design Tokens (DTCG 2
 | `mcp/server.mjs` | Servidor MCP: lo que ven los agentes que montan pantallas | Con cuidado |
 | `src/screens/<id>/` | Pantallas de Tiko montadas solo con el sistema | Sí |
 | `src/flows/<id>/` | Prototipos navegables que encadenan pantallas | Sí |
+| `dist/` | Librería compilada por `npm run build` (para Claude Design) | **No** |
+| `.design-sync/` | Configuración y reglas para `/design-sync` (Claude Design) | Sí |
 
 ## Reglas críticas
 
@@ -85,7 +87,8 @@ npm run tokens         # regenera tokens.css y tokens.json
 npm run check          # guardarraíles
 npm run typecheck      # tipos
 npm run evals          # pantallas, trampas y servidor MCP
-npm run verify         # todo lo anterior + compilar Storybook (lo mismo que la CI)
+npm run build          # librería en dist/ (la usa /design-sync)
+npm run verify         # todo lo anterior + compilar librería y Storybook (lo mismo que la CI)
 ```
 
 Antes de dar una tarea por terminada, `npm run verify` tiene que pasar.
@@ -99,6 +102,10 @@ Si falta algo, `pedir_componente` y para. `npm run check` aplica la misma valida
 Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos, compartir ticket, confirmar y pagar seguro, seguro contratado, ticket original y añadir ticket (papel u online).
 
 Flujos (Storybook → Flujos, código en `src/flows/<id>/`): prototipos navegables que encadenan pantallas dentro de `IPhoneFrame`. Un flujo no crea interfaz: solo decide qué pantalla se ve y con qué datos, y a su lado explica el paso. Si un paso necesita una pantalla nueva, se monta antes en `src/screens/` con el MCP. Actual: añadir ticket y contratar seguro (happy path).
+
+## Claude Design
+
+El sistema se publica en Claude Design con `/design-sync` (ADR 0007, guía en `docs/claude-design.md`). Solo funciona en una sesión de Claude Code en el ordenador de la persona. La configuración está en `.design-sync/`; `conventions.md` son las reglas que lee el agente de Claude Design: si cambian las reglas de pantalla, actualízalo también.
 
 ## Tareas habituales
 
