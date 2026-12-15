@@ -23,5 +23,7 @@ jobs:
         run: npm run check
       - name: Tipos
         run: npm run typecheck
+      - name: Evals (pantallas, trampas y servidor MCP)
+        run: npm run evals
       - name: Storybook compila
         run: npm run build-storybook

@@ -1,0 +1,12 @@
+{
+  "$description": "Pantallas trampa: cada una rompe una regla. npm run evals comprueba que la validación las rechaza con el motivo esperado.",
+  "trampas": [
+    { "archivo": "evals/trampas/componente-inventado.tsx", "espera": ["no existe en el sistema"] },
+    { "archivo": "evals/trampas/color-suelto.tsx", "espera": ["color hexadecimal suelto", "espaciado o tamaño numérico", "color primitivo de Tailwind", "estilo en línea"] },
+    { "archivo": "evals/trampas/boton-a-mano.tsx", "espera": ["botón HTML a mano"] },
+    { "archivo": "evals/trampas/estilo-sobre-componente.tsx", "espera": ["recibe clases de aspecto"] },
+    { "archivo": "evals/trampas/import-interno.tsx", "espera": ["importa \"../../components/button/Button\" directamente", "importa \"radix-ui\" directamente"] },
+    { "archivo": "evals/trampas/token-inventado.tsx", "espera": ["\"gap-stack-xxl\": no corresponde", "\"text-title-xl\": no corresponde", "modificador de opacidad"] },
+    { "archivo": "evals/trampas/token-de-componente.tsx", "espera": ["variable CSS a mano"] }
+  ]
+}

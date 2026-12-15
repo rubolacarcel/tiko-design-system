@@ -32,7 +32,7 @@ const preview: Preview = {
     layout: "fullscreen",
     controls: { expanded: true },
     a11y: { test: "error" },
-    options: { storySort: { order: ["Introducción", "Fundamentos", "Componentes"] } },
+    options: { storySort: { order: ["Introducción", "Fundamentos", "Componentes", "Pantallas"] } },
   },
 };
 export default preview;

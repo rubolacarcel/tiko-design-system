@@ -2,6 +2,13 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.9.0] - 2026-12-15
+
+### Añadido
+- Las 8 pantallas de Tiko en `src/screens/` (Storybook → Pantallas), montadas por un agente solo a través del servidor MCP: escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos y compartir ticket. Cero incidencias de axe (WCAG 2.2 AA) en claro y oscuro.
+- Evals (`npm run evals`, también en la CI): briefs de las 8 pantallas (`evals/pantallas.json`), 7 pantallas trampa que la validación debe rechazar (`evals/trampas/`) y prueba del servidor MCP.
+- Skill `montar-pantalla`.
+
 ## [0.8.0] - 2026-12-15
 
 ### Añadido
