@@ -3,6 +3,7 @@ export * from "./components/button";
 export * from "./components/badge";
 export * from "./components/spinner";
 export * from "./components/text-field";
+export * from "./components/date-picker";
 export * from "./components/checkbox";
 export * from "./components/switch";
 export * from "./components/card";

@@ -1,0 +1,160 @@
+{
+  "$description": "Capa 3: tokens del componente date-picker. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "date-picker": {
+    "field-height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "Alto del campo."
+    },
+    "field-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inline.md}",
+      "$description": "Relleno horizontal del campo."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.xs}",
+      "$description": "Separación entre etiqueta, campo y ayuda."
+    },
+    "field-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio del campo."
+    },
+    "field-bg": {
+      "$type": "color",
+      "$value": "{color.surface.default}",
+      "$description": "Fondo del campo."
+    },
+    "field-bg-disabled": {
+      "$type": "color",
+      "$value": "{color.surface.subtle}",
+      "$description": "Fondo del campo desactivado."
+    },
+    "field-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Fecha elegida."
+    },
+    "placeholder": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Texto cuando no hay fecha."
+    },
+    "icon": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Icono de calendario del campo."
+    },
+    "label": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Etiqueta."
+    },
+    "hint": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Texto de ayuda."
+    },
+    "error": {
+      "$type": "color",
+      "$value": "{color.content.danger}",
+      "$description": "Mensaje de error."
+    },
+    "border": {
+      "$type": "color",
+      "$value": "{color.line.input}",
+      "$description": "Borde del campo."
+    },
+    "border-error": {
+      "$type": "color",
+      "$value": "{color.line.danger}",
+      "$description": "Borde con error."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco del campo, las ruedas y los botones."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.md}",
+      "$description": "Tamaño del icono."
+    },
+    "sheet-bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}",
+      "$description": "Fondo de la hoja con las ruedas."
+    },
+    "scrim": {
+      "$type": "color",
+      "$value": "{color.surface.scrim}",
+      "$description": "Velo detrás de la hoja."
+    },
+    "sheet-radius": {
+      "$type": "dimension",
+      "$value": "{radius.sheet}",
+      "$description": "Radio de las esquinas superiores de la hoja."
+    },
+    "sheet-shadow": {
+      "$type": "shadow",
+      "$value": "{elevation.overlay}",
+      "$description": "Sombra de la hoja."
+    },
+    "sheet-padding": {
+      "$type": "dimension",
+      "$value": "{space.inset.md}",
+      "$description": "Relleno interno de la hoja."
+    },
+    "sheet-max-width": {
+      "$type": "dimension",
+      "$value": "{container.mobile}",
+      "$description": "Ancho máximo de la hoja."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Título de la hoja."
+    },
+    "cancel-fg": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Botón Cancelar."
+    },
+    "confirm-fg": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Botón OK."
+    },
+    "button-size": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Área de toque mínima de Cancelar y OK."
+    },
+    "row-height": {
+      "$type": "dimension",
+      "$value": "{size.control.md}",
+      "$description": "Alto de cada fila de las ruedas (5 filas visibles)."
+    },
+    "band-bg": {
+      "$type": "color",
+      "$value": "{color.action.secondary}",
+      "$description": "Franja que marca la fila elegida."
+    },
+    "band-radius": {
+      "$type": "dimension",
+      "$value": "{radius.control}",
+      "$description": "Radio de la franja."
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Valor elegido en cada rueda."
+    },
+    "item-muted-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Valores no elegidos."
+    }
+  }
+}

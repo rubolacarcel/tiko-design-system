@@ -2,6 +2,11 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.11.0] - 2026-12-15
+
+### Añadido
+- DatePicker (`draft`): campo de fecha con el selector de ruedas de iOS. Al tocarlo sube una hoja con día, mes y año, Cancelar y OK, en vez del calendario del navegador. Basado en Radix Dialog; cada rueda es un listbox que se maneja con el dedo, la rueda del ratón o las flechas. Tokens `date-picker.*` y utilidad `scrollbar-none`.
+
 ## [0.10.1] - 2026-12-15
 
 ### Corregido
