@@ -2,6 +2,11 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.2.2] - 2026-12-15
+
+### Cambiado
+- Historias de BrandLogo: la primera y la de tamaños muestran el logo de Allianz; las iniciales quedan en una historia aparte.
+
 ## [0.2.1] - 2026-12-15
 
 ### Cambiado
