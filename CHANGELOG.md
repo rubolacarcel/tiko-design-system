@@ -2,6 +2,11 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.2.1] - 2026-12-15
+
+### Cambiado
+- Logo real de Allianz (emblema) en la oferta de seguro y en las historias de BrandLogo. Los logos de la demo viven en `.storybook/public/logos/`.
+
 ## [0.2.0] - 2026-12-15
 
 ### Añadido

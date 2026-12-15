@@ -42,8 +42,8 @@ export const OfertaDeSeguro: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        {/* Decorativo: el título ya dice "con Allianz". Cuando haya logo real, pásalo en src. */}
-        <BrandLogo name="Allianz" decorative />
+        {/* Decorativo: el título ya dice "con Allianz". */}
+        <BrandLogo name="Allianz" src="./logos/allianz.png" decorative />
         <Badge tone="info" icon={<ShieldCheck />}>Recomendado</Badge>
       </CardHeader>
       <div className="flex flex-col gap-stack-xs">
