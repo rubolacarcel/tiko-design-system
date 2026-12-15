@@ -243,6 +243,37 @@
         "$value": "{color.green.400}",
         "$description": "Marco del visor cuando la cámara ha detectado el ticket."
       }
+    },
+    "tile": {
+      "$description": "Fondos de los iconos de color de las filas de ajustes (como en Ajustes de iOS), con el símbolo en content.on-action encima (3:1).",
+      "blue": {
+        "$value": "{color.cobalt.500}",
+        "$description": "Icono de fila azul: cuenta, idioma, ayuda."
+      },
+      "sky": {
+        "$value": "{color.blue.500}",
+        "$description": "Icono de fila celeste: nube, correo."
+      },
+      "green": {
+        "$value": "{color.green.600}",
+        "$description": "Icono de fila verde: seguros, seguridad."
+      },
+      "orange": {
+        "$value": "{color.amber.500}",
+        "$description": "Icono de fila naranja: valoraciones, favoritos."
+      },
+      "red": {
+        "$value": "{color.red.500}",
+        "$description": "Icono de fila rojo: avisos."
+      },
+      "violet": {
+        "$value": "{color.violet.500}",
+        "$description": "Icono de fila violeta: apariencia."
+      },
+      "gray": {
+        "$value": "{color.gray.600}",
+        "$description": "Icono de fila gris: general, exportar, privacidad."
+      }
     }
   },
   "space": {
@@ -443,6 +474,29 @@
     "indicator": {
       "$value": "{space.2}",
       "$description": "Punto de estado (8 pt), como el de un aviso sin leer."
+    },
+    "tile": {
+      "$value": "{space.7}",
+      "$description": "Lado del icono de color de una fila de ajustes (28 px, como en iOS)."
+    },
+    "avatar": {
+      "$description": "Lado del avatar (foto o iniciales) de una persona.",
+      "sm": {
+        "$value": "{space.8}",
+        "$description": "Avatar pequeño (32 px): filas y barras."
+      },
+      "md": {
+        "$value": "{space.11}",
+        "$description": "Avatar medio (44 px): filas de cuenta."
+      },
+      "lg": {
+        "$value": "{space.16}",
+        "$description": "Avatar grande (64 px): tarjetas."
+      },
+      "xl": {
+        "$value": "{space.20}",
+        "$description": "Avatar de perfil (80 px): cabecera de la pantalla de perfil."
+      }
     }
   },
   "radius": {
@@ -470,6 +524,10 @@
     "pill": {
       "$value": "{radius.full}",
       "$description": "Forma de píldora: badges, switches, avatares."
+    },
+    "tile": {
+      "$value": "{radius.2}",
+      "$description": "Radio del icono de color de una fila de ajustes (8 px sobre 28 px, como en iOS)."
     }
   },
   "typography": {

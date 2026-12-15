@@ -3,7 +3,7 @@
   "id": "list",
   "name": "List",
   "status": "stable",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "source": "src/components/list/List.tsx",
   "story": "src/components/list/List.stories.tsx",
   "purpose": "Lista agrupada de iOS, como en Ajustes: una sección con cabecera, filas en un bloque redondeado y pie. Para ajustes, detalles de un ticket y menús de navegación.",
@@ -35,6 +35,10 @@
     {
       "part": "footer",
       "description": "Nota bajo la sección."
+    },
+    {
+      "part": "icon-tile",
+      "description": "Cuadrado de color de 28 px con radio de 8 px y un símbolo blanco, a la izquierda de la fila (como en Ajustes de iOS)."
     }
   ],
   "props": {
@@ -81,6 +85,24 @@
     "leading": {
       "type": "ReactNode",
       "description": "ListItem: icono o BrandLogo a la izquierda."
+    },
+    "icon": {
+      "type": "ReactNode",
+      "description": "ListItem: icono de lucide dentro de un cuadrado de color, como en Ajustes de iOS. Se ignora si hay leading."
+    },
+    "iconTone": {
+      "type": "enum",
+      "values": [
+        "blue",
+        "sky",
+        "green",
+        "orange",
+        "red",
+        "violet",
+        "gray"
+      ],
+      "default": "blue",
+      "description": "ListItem: color del cuadrado del icono. Un color por tipo de ajuste; no repitas el mismo en filas seguidas si puedes evitarlo."
     },
     "value": {
       "type": "string",
@@ -146,6 +168,22 @@
         "list.unread",
         "list.unread-size"
       ]
+    },
+    {
+      "name": "icon-tile",
+      "tokens": [
+        "list.tile.size",
+        "list.tile.radius",
+        "list.tile.icon-size",
+        "list.tile.fg",
+        "list.tile.blue",
+        "list.tile.sky",
+        "list.tile.green",
+        "list.tile.orange",
+        "list.tile.red",
+        "list.tile.violet",
+        "list.tile.gray"
+      ]
     }
   ],
   "tokens": [
@@ -166,7 +204,18 @@
     "list.text-gap",
     "list.meta-gap",
     "list.unread",
-    "list.unread-size"
+    "list.unread-size",
+    "list.tile.size",
+    "list.tile.radius",
+    "list.tile.icon-size",
+    "list.tile.fg",
+    "list.tile.blue",
+    "list.tile.sky",
+    "list.tile.green",
+    "list.tile.orange",
+    "list.tile.red",
+    "list.tile.violet",
+    "list.tile.gray"
   ],
   "accessibility": [
     "Es un <ul> con un <li> por fila; la cabecera es un h2.",
@@ -174,7 +223,8 @@
     "El chevron es decorativo (aria-hidden).",
     "Texto secundario con contraste AA sobre el fondo de la fila.",
     "En filas con subtítulo, el título y el subtítulo se cortan con puntos suspensivos para que todas las filas midan lo mismo; el texto completo sigue en el DOM y lo leen los lectores de pantalla.",
-    "Una fila sin leer empieza con «Sin leer» oculto para lectores de pantalla; el punto es decorativo (aria-hidden) y no es la única señal."
+    "Una fila sin leer empieza con «Sin leer» oculto para lectores de pantalla; el punto es decorativo (aria-hidden) y no es la única señal.",
+    "El icono de color es decorativo (aria-hidden): el título de la fila ya dice qué es. Símbolo blanco con 3:1 sobre cada tono."
   ],
   "examples": {
     "do": [

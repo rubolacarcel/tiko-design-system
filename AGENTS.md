@@ -101,7 +101,7 @@ Para montar una pantalla de Tiko, usa el servidor MCP `tiko` (`.mcp.json`, detal
 Flujo: `reglas_de_pantalla` → `listar_componentes` → `ver_componente` → `buscar_tokens` → escribir en `src/screens/<id>/` → `validar_pantalla` hasta cero problemas.
 Si falta algo, `pedir_componente` y para. `npm run check` aplica la misma validación a todo `src/screens/`, y `npm run evals` comprueba los briefs de `evals/pantallas.json` y que las trampas de `evals/trampas/` se rechazan.
 
-Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos, compartir ticket, confirmar y pagar seguro, seguro contratado, ticket original, añadir ticket (papel u online) y garantías.
+Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos, compartir ticket, confirmar y pagar seguro, seguro contratado, ticket original, añadir ticket (papel u online), garantías, avisos y perfil.
 
 Flujos (Storybook → Flujos, código en `src/flows/<id>/`): prototipos navegables que encadenan pantallas dentro de `IPhoneFrame`. Un flujo no crea interfaz: solo decide qué pantalla se ve y con qué datos, y a su lado explica el paso. Si un paso necesita una pantalla nueva, se monta antes en `src/screens/` con el MCP. Actual: añadir ticket y contratar seguro (happy path).
 
@@ -122,6 +122,6 @@ El sistema se publica en Claude Design con `/design-sync` (ADR 0007, guía en `d
 
 ## Componentes actuales
 
-Button, Badge, Spinner, TextField, DatePicker, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner. Todos en `stable` desde la v0.7.0 (aprobado por Ruben); DatePicker, desde la v0.14.0.
+Button, Badge, Spinner, TextField, DatePicker, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner, Avatar. Todos en `stable` desde la v0.7.0 (aprobado por Ruben); DatePicker, desde la v0.14.0; Avatar, desde la v0.23.0.
 
 Para ver una pantalla como en el iPhone, envuélvela en `IPhoneFrame` (`src/foundations/IPhoneFrame.tsx`) dentro de su historia. Su estado real está en el campo `status` de cada contrato.

@@ -15,6 +15,7 @@ import { VerTicket } from "../../screens/ver-ticket/VerTicket";
 import { AnadirTicket } from "../../screens/anadir-ticket/AnadirTicket";
 import { Garantias } from "../../screens/garantias/Garantias";
 import { Avisos } from "../../screens/avisos/Avisos";
+import { Perfil } from "../../screens/perfil/Perfil";
 import { SeguroContratado } from "../../screens/seguro-contratado/SeguroContratado";
 import { compras as comprasPorIdioma } from "./compras";
 import { textos, type PasoHappyPath } from "./textos";
@@ -25,6 +26,8 @@ export type { PasoHappyPath };
 const PAPEL = "ps5";
 const ONLINE = "smart-band-9";
 const NUEVAS = [PAPEL, ONLINE, "redmi-buds-6"];
+// El «hoy» de la demo (el mismo que usan Garantías y el detalle de cada compra).
+const HOY = "2025-12-15";
 
 export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyPath }) {
   const t = useTextos(textos);
@@ -48,6 +51,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
   // Pestaña desde la que se abrió una compra, para volver a ella.
   const [lista, setLista] = useState<"inicio" | "garantias" | "avisos">("inicio");
   const cambiarPestana = (tab: string) => {
+    if (tab === "perfil") return ir("perfil");
     const destino = tab === "garantias" ? "garantias" : tab === "avisos" ? "avisos" : tab === "tickets" ? "inicio" : undefined;
     if (!destino) return;
     setLista(destino);
@@ -74,9 +78,11 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
     setPaso("inicio");
   };
   const compra = compras[compraId];
+  // Compras que ya se ven en la app (las nuevas, solo cuando se han guardado), para el resumen del perfil.
+  const visibles = Object.values(compras).filter((c) => !NUEVAS.includes(c.id) || guardadas.includes(c.id));
   const online = compraId === ONLINE;
   const actual = pasos.findIndex((p) => p.id === paso);
-  const info = actual >= 0 ? pasos[actual] : paso === "garantias" ? t.verGarantias : paso === "avisos" ? t.verAvisos : t.verCompra;
+  const info = actual >= 0 ? pasos[actual] : paso === "garantias" ? t.verGarantias : paso === "avisos" ? t.verAvisos : paso === "perfil" ? t.verPerfil : t.verCompra;
   const enDetalle = paso === "guardado" || paso === "asegurado" || paso === "ver";
   const aviso =
     paso === "guardado"
@@ -140,6 +146,17 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                   setCompraId(id);
                   setOrigen("avisos");
                   ir("oferta");
+                }}
+              />
+            )}
+            {paso === "perfil" && (
+              <Perfil
+                container={screen}
+                onTab={cambiarPestana}
+                resumen={{
+                  tickets: visibles.length,
+                  garantias: visibles.filter((c) => c.finGarantia > HOY).length,
+                  seguros: aseguradas.length,
                 }}
               />
             )}

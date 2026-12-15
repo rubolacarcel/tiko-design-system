@@ -34,7 +34,7 @@ export interface TabBarProps extends Omit<HTMLAttributes<HTMLElement>, "onChange
 /**
  * Barra de pestañas flotante (estilo iOS 26): una cápsula de cristal sobre el contenido, con la
  * pestaña activa resaltada en una píldora. Va pegada abajo, dentro de la zona segura inferior.
- * Flota sobre la pantalla: el contenido debe reservar espacio al final (pb-screen-tab-bar-clearance).
+ * Flota sobre la pantalla: el contenido debe reservar espacio al final (pb-screen-tab-bar-clearance en el contenido y pb-safe-bottom en el contenedor que hace scroll).
  */
 export function TabBar({ items, value, onValueChange, label, showLabels = true, className, ...props }: TabBarProps) {
   const t = useTextos(textos);

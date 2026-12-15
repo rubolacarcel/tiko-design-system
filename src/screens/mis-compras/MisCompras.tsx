@@ -47,7 +47,7 @@ export function MisCompras({ onOpen, onAdd, ocultar = [], onTab }: MisComprasPro
   return (
     <>
       <NavigationBar title={t.titulo} actions={<NavigationBarButton label={t.anadir} icon={<Plus />} onClick={onAdd} />} />
-      <main className="flex flex-1 flex-col overflow-auto">
+      <main className="flex flex-1 flex-col overflow-auto pb-safe-bottom">
         <div className="flex flex-col gap-stack-md px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
           <SearchField label={t.buscar.label} placeholder={t.buscar.placeholder} value={busqueda} onChange={(e) => setBusqueda(e.target.value)} onClear={() => setBusqueda("")} />
           <SegmentedControl

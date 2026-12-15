@@ -8,6 +8,7 @@ export * from "./components/checkbox";
 export * from "./components/switch";
 export * from "./components/card";
 export * from "./components/brand-logo";
+export * from "./components/avatar";
 export * from "./components/navigation-bar";
 export * from "./components/tab-bar";
 export * from "./components/list";
