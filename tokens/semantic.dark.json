@@ -4,19 +4,22 @@
     "$type": "color",
     "surface": {
       "default": {
-        "$value": "{color.neutral.950}"
+        "$value": "{color.black}"
       },
       "subtle": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.black}"
       },
       "raised": {
-        "$value": "{color.neutral.900}"
+        "$value": "{color.gray.950}"
+      },
+      "bar": {
+        "$value": "{color.chrome.dark}"
       },
       "inverse": {
-        "$value": "{color.neutral.50}"
+        "$value": "{color.gray.100}"
       },
       "brand-subtle": {
-        "$value": "{color.teal.950}"
+        "$value": "{color.cobalt.950}"
       },
       "logo": {
         "$value": "{color.white}"
@@ -24,22 +27,22 @@
     },
     "content": {
       "default": {
-        "$value": "{color.neutral.50}"
+        "$value": "{color.white}"
       },
       "muted": {
-        "$value": "{color.neutral.300}"
+        "$value": "{color.gray.500}"
       },
       "disabled": {
-        "$value": "{color.neutral.600}"
+        "$value": "{color.gray.750}"
       },
       "inverse": {
-        "$value": "{color.neutral.950}"
+        "$value": "{color.black}"
       },
       "brand": {
-        "$value": "{color.teal.300}"
+        "$value": "{color.cobalt.300}"
       },
       "on-action": {
-        "$value": "{color.neutral.950}"
+        "$value": "{color.white}"
       },
       "danger": {
         "$value": "{color.red.300}"
@@ -53,13 +56,16 @@
     },
     "line": {
       "default": {
-        "$value": "{color.neutral.800}"
+        "$value": "{color.gray.850}"
+      },
+      "raised": {
+        "$value": "{color.gray.850}"
       },
       "input": {
-        "$value": "{color.neutral.500}"
+        "$value": "{color.gray.600}"
       },
       "focus": {
-        "$value": "{color.teal.400}"
+        "$value": "{color.cobalt.400}"
       },
       "danger": {
         "$value": "{color.red.400}"
@@ -67,37 +73,37 @@
     },
     "action": {
       "primary": {
-        "$value": "{color.teal.400}"
+        "$value": "{color.cobalt.500}"
       },
       "primary-hover": {
-        "$value": "{color.teal.300}"
+        "$value": "{color.cobalt.600}"
       },
       "primary-pressed": {
-        "$value": "{color.teal.200}"
+        "$value": "{color.cobalt.700}"
       },
       "secondary": {
-        "$value": "{color.neutral.800}"
+        "$value": "{color.gray.900}"
       },
       "secondary-hover": {
-        "$value": "{color.neutral.700}"
+        "$value": "{color.gray.850}"
       },
       "ghost-hover": {
-        "$value": "{color.neutral.800}"
+        "$value": "{color.gray.900}"
       },
       "danger": {
-        "$value": "{color.red.400}"
+        "$value": "{color.red.600}"
       },
       "danger-hover": {
-        "$value": "{color.red.300}"
+        "$value": "{color.red.700}"
       },
       "disabled": {
-        "$value": "{color.neutral.800}"
+        "$value": "{color.gray.900}"
       },
       "selected": {
-        "$value": "{color.teal.400}"
+        "$value": "{color.cobalt.500}"
       },
       "unselected": {
-        "$value": "{color.neutral.500}"
+        "$value": "{color.gray.600}"
       }
     },
     "feedback": {
@@ -126,10 +132,10 @@
         "$value": "{color.blue.100}"
       },
       "neutral-surface": {
-        "$value": "{color.neutral.800}"
+        "$value": "{color.gray.900}"
       },
       "neutral-content": {
-        "$value": "{color.neutral.200}"
+        "$value": "{color.gray.300}"
       }
     },
     "control": {

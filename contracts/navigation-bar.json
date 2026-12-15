@@ -1,0 +1,120 @@
+{
+  "$schema": "./_schema.json",
+  "id": "navigation-bar",
+  "name": "NavigationBar",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/navigation-bar/NavigationBar.tsx",
+  "story": "src/components/navigation-bar/NavigationBar.stories.tsx",
+  "purpose": "Barra superior de iOS con el título de la pantalla, el botón atrás y hasta dos acciones. Respeta la zona segura superior.",
+  "whenNotToUse": [
+    "Dentro de una hoja inferior o un modal: usa la cabecera de esa hoja.",
+    "Para filtrar contenido: usa un control segmentado debajo de la barra."
+  ],
+  "anatomy": [
+    {
+      "part": "safe-area",
+      "description": "Relleno superior del tamaño de la zona segura (notch o Dynamic Island)."
+    },
+    {
+      "part": "back",
+      "description": "Botón atrás: chevron y título de la pantalla anterior, en el color de acción."
+    },
+    {
+      "part": "title",
+      "description": "h1 de la pantalla. Grande a la izquierda (large) o pequeño centrado (inline)."
+    },
+    {
+      "part": "actions",
+      "description": "Hasta dos NavigationBarButton a la derecha."
+    },
+    {
+      "part": "separator",
+      "description": "Material translúcido y línea fina inferior, solo en inline. La variante large es transparente sobre el fondo de la pantalla."
+    }
+  ],
+  "props": {
+    "title": {
+      "type": "string",
+      "description": "Título de la pantalla. Es su h1.",
+      "required": true
+    },
+    "variant": {
+      "type": "enum",
+      "values": [
+        "large",
+        "inline"
+      ],
+      "default": "large",
+      "description": "large: primera pantalla de cada pestaña. inline: pantallas de detalle."
+    },
+    "backLabel": {
+      "type": "string",
+      "description": "Texto del botón atrás. Si se da, aparece el botón."
+    },
+    "onBack": {
+      "type": "function",
+      "description": "Se llama al pulsar atrás."
+    },
+    "actions": {
+      "type": "ReactNode",
+      "description": "Acciones a la derecha: NavigationBarButton (label + icon opcional). Máximo dos."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "navigation-bar.title-fg",
+        "navigation-bar.tint"
+      ]
+    },
+    {
+      "name": "inline",
+      "tokens": [
+        "navigation-bar.bg",
+        "navigation-bar.blur",
+        "navigation-bar.separator"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "navigation-bar.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "navigation-bar.bg",
+    "navigation-bar.blur",
+    "navigation-bar.separator",
+    "navigation-bar.title-fg",
+    "navigation-bar.tint",
+    "navigation-bar.focus-ring",
+    "navigation-bar.height",
+    "navigation-bar.button-size",
+    "navigation-bar.icon-size",
+    "navigation-bar.padding-x",
+    "navigation-bar.title-padding-x",
+    "navigation-bar.title-padding-bottom",
+    "navigation-bar.gap"
+  ],
+  "accessibility": [
+    "El título es el h1 de la pantalla; solo hay una barra por pantalla.",
+    "Botón atrás con etiqueta 'Volver a <pantalla>'.",
+    "Botones de icono con aria-label (prop label de NavigationBarButton).",
+    "Cada botón mide al menos 44 × 44 pt.",
+    "Contraste del título y del tint comprobado sobre el material de la barra."
+  ],
+  "examples": {
+    "do": [
+      "<NavigationBar title=\"Mis tickets\" actions={<NavigationBarButton label=\"Añadir ticket\" icon={<Plus />} />} />",
+      "<NavigationBar variant=\"inline\" title=\"PlayStation 5\" backLabel=\"Tickets\" onBack={volver} />"
+    ],
+    "dont": [
+      "Más de dos acciones a la derecha",
+      "Título grande en una pantalla de detalle",
+      "Barra de navegación dentro de una tarjeta"
+    ]
+  }
+}

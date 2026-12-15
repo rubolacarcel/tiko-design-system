@@ -111,6 +111,7 @@ export function semanticVar(path) {
     case "container": return `--container-${name}`;
     case "motion": return rest[0] === "easing" ? `--ease-${rest.slice(1).join("-")}` : `--motion-${name}`;
     case "opacity": return `--opacity-${name}`;
+    case "blur": return `--blur-${name}`;
     default: throw new Error(`Grupo semántico desconocido: ${group} (${path})`);
   }
 }
@@ -134,6 +135,7 @@ export function tailwindHint(path) {
   if (v.startsWith("--ease-")) return `ease-${base}`;
   if (v.startsWith("--breakpoint-")) return `${base}:`;
   if (v.startsWith("--container-")) return `max-w-${v.replace("--container-", "")}`;
+  if (v.startsWith("--blur-")) return `backdrop-${v.slice(2)}`;
   return `var(${v})`;
 }
 

@@ -1,0 +1,118 @@
+{
+  "$schema": "./_schema.json",
+  "id": "tab-bar",
+  "name": "TabBar",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/tab-bar/TabBar.tsx",
+  "story": "src/components/tab-bar/TabBar.stories.tsx",
+  "purpose": "Barra inferior de iOS para moverse entre las secciones principales de la app. Respeta la zona segura inferior.",
+  "whenNotToUse": [
+    "Para acciones (añadir, borrar): usa un botón.",
+    "Para cambiar de vista dentro de una pantalla: usa un control segmentado.",
+    "Con una sola sección o más de cinco."
+  ],
+  "anatomy": [
+    {
+      "part": "item",
+      "description": "Pestaña: icono y etiqueta corta."
+    },
+    {
+      "part": "badge",
+      "description": "Contador rojo de avisos sobre el icono (opcional)."
+    },
+    {
+      "part": "separator",
+      "description": "Línea fina superior."
+    },
+    {
+      "part": "safe-area",
+      "description": "Relleno inferior del tamaño del indicador de inicio."
+    }
+  ],
+  "props": {
+    "items": {
+      "type": "TabBarItem[]",
+      "description": "Entre 2 y 5 pestañas: { value, label, icon, badge? }.",
+      "required": true
+    },
+    "value": {
+      "type": "string",
+      "description": "Pestaña seleccionada.",
+      "required": true
+    },
+    "onValueChange": {
+      "type": "function",
+      "description": "Se llama con el value de la pestaña pulsada."
+    },
+    "label": {
+      "type": "string",
+      "default": "Secciones",
+      "description": "Nombre de la navegación para lectores de pantalla."
+    }
+  },
+  "states": [
+    {
+      "name": "default",
+      "tokens": [
+        "tab-bar.bg",
+        "tab-bar.blur",
+        "tab-bar.separator",
+        "tab-bar.item-fg"
+      ]
+    },
+    {
+      "name": "selected",
+      "tokens": [
+        "tab-bar.item-fg-selected"
+      ]
+    },
+    {
+      "name": "badge",
+      "tokens": [
+        "tab-bar.badge-bg",
+        "tab-bar.badge-fg"
+      ]
+    },
+    {
+      "name": "focus-visible",
+      "tokens": [
+        "tab-bar.focus-ring"
+      ]
+    }
+  ],
+  "tokens": [
+    "tab-bar.bg",
+    "tab-bar.blur",
+    "tab-bar.separator",
+    "tab-bar.item-fg",
+    "tab-bar.item-fg-selected",
+    "tab-bar.focus-ring",
+    "tab-bar.height",
+    "tab-bar.item-min-width",
+    "tab-bar.icon-size",
+    "tab-bar.gap",
+    "tab-bar.badge-bg",
+    "tab-bar.badge-fg",
+    "tab-bar.badge-size",
+    "tab-bar.badge-padding-x",
+    "tab-bar.badge-radius",
+    "tab-bar.badge-overlap"
+  ],
+  "accessibility": [
+    "Es un <nav> con etiqueta; la pestaña activa lleva aria-current=page.",
+    "La selección se ve por color y la anuncia aria-current: el color no es la única señal para lectores de pantalla.",
+    "El contador se anuncia como texto ('3 avisos').",
+    "Cada pestaña mide al menos 44 pt de ancho y 48 pt de alto.",
+    "Gris de las pestañas no seleccionadas con contraste AA (más oscuro que el gris de iOS por defecto)."
+  ],
+  "examples": {
+    "do": [
+      "<TabBar value=\"tickets\" items={[{ value: \"tickets\", label: \"Tickets\", icon: <Receipt /> }, …]} onValueChange={ir} />"
+    ],
+    "dont": [
+      "Una pestaña que abre un modal o lanza una acción",
+      "Etiquetas de más de una palabra"
+    ]
+  }
+}

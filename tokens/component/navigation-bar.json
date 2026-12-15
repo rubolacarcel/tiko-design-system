@@ -1,0 +1,70 @@
+{
+  "$description": "Capa 3: tokens del componente navigation-bar. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "navigation-bar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.bar}",
+      "$description": "Material translúcido de la barra."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.material}",
+      "$description": "Desenfoque del contenido que pasa por detrás."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Línea fina inferior de la variante inline."
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Color del título."
+    },
+    "tint": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Color de los botones de la barra (atrás y acciones), como el tint de iOS."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco de los botones."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.bar.nav}",
+      "$description": "Alto de la fila de botones (44 pt)."
+    },
+    "button-size": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Área de toque mínima de cada botón."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Tamaño de los iconos de la barra."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}",
+      "$description": "Margen lateral de la fila de botones."
+    },
+    "title-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.screen.gutter}",
+      "$description": "Margen lateral del título grande, alineado con el contenido."
+    },
+    "title-padding-bottom": {
+      "$type": "dimension",
+      "$value": "{space.stack.sm}",
+      "$description": "Espacio bajo el título grande."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.xs}",
+      "$description": "Separación entre icono y texto del botón atrás, y entre acciones."
+    }
+  }
+}

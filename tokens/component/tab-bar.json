@@ -1,0 +1,85 @@
+{
+  "$description": "Capa 3: tokens del componente tab-bar. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "tab-bar": {
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.bar}",
+      "$description": "Material translúcido de la barra."
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.material}",
+      "$description": "Desenfoque del contenido que pasa por detrás."
+    },
+    "separator": {
+      "$type": "color",
+      "$value": "{color.line.default}",
+      "$description": "Línea fina superior."
+    },
+    "item-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Icono y etiqueta de una pestaña no seleccionada."
+    },
+    "item-fg-selected": {
+      "$type": "color",
+      "$value": "{color.content.brand}",
+      "$description": "Icono y etiqueta de la pestaña seleccionada (tint)."
+    },
+    "focus-ring": {
+      "$type": "color",
+      "$value": "{color.line.focus}",
+      "$description": "Anillo de foco de cada pestaña."
+    },
+    "height": {
+      "$type": "dimension",
+      "$value": "{size.bar.tab}",
+      "$description": "Alto de la barra sin la zona segura inferior."
+    },
+    "item-min-width": {
+      "$type": "dimension",
+      "$value": "{size.touch.min}",
+      "$description": "Ancho mínimo de cada pestaña (área de toque)."
+    },
+    "icon-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.lg}",
+      "$description": "Tamaño del icono de cada pestaña."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.xs}",
+      "$description": "Separación entre icono y etiqueta."
+    },
+    "badge-bg": {
+      "$type": "color",
+      "$value": "{color.action.danger}",
+      "$description": "Fondo del contador de avisos."
+    },
+    "badge-fg": {
+      "$type": "color",
+      "$value": "{color.content.on-action}",
+      "$description": "Número del contador de avisos."
+    },
+    "badge-size": {
+      "$type": "dimension",
+      "$value": "{size.icon.sm}",
+      "$description": "Alto y ancho mínimo del contador."
+    },
+    "badge-padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Relleno lateral del contador con dos cifras."
+    },
+    "badge-radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Forma de píldora del contador."
+    },
+    "badge-overlap": {
+      "$type": "dimension",
+      "$value": "{space.inset.sm}",
+      "$description": "Cuánto se monta el contador sobre la esquina superior derecha del icono."
+    }
+  }
+}

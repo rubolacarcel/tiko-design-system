@@ -8,3 +8,4 @@ Cada archivo es una decisión ya tomada. Los agentes no las reabren: si algo deb
 | 0002 | [Tokens DTCG en tres capas](0002-tokens-dtcg-tres-capas.md) |
 | 0003 | [React, Tailwind v4 y Radix; componentes propios](0003-react-tailwind-radix.md) |
 | 0004 | [Storybook en GitHub Pages](0004-storybook-github-pages.md) |
+| 0005 | [Tiko es una app de iOS](0005-tiko-app-ios.md) |

@@ -14,7 +14,10 @@ const sample: Record<string, string> = {
   body: "text-body",
   "body-sm": "text-body-sm",
   label: "text-label",
+  "large-title": "text-large-title",
+  footnote: "text-footnote",
   caption: "text-caption",
+  "caption-sm": "text-caption-sm",
 };
 
 export const Escala: Story = {
