@@ -18,7 +18,7 @@ export type PasoHappyPath = "inicio" | "escanear" | "revisar" | "guardado" | "of
 const pasos: { id: PasoHappyPath; nombre: string; toca: string }[] = [
   { id: "inicio", nombre: "Abres Tiko", toca: "Pulsa + (arriba a la derecha) para añadir un ticket." },
   { id: "escanear", nombre: "Escaneas el ticket", toca: "Pulsa el disparador blanco de abajo." },
-  { id: "revisar", nombre: "Revisas los datos detectados", toca: "Baja y pulsa «Guardar ticket»." },
+  { id: "revisar", nombre: "Revisas los datos detectados", toca: "Pulsa «Guardar ticket», abajo del todo." },
   { id: "guardado", nombre: "Ves la compra con su garantía", toca: "Baja hasta «Protege tu PlayStation» y pulsa «Ver seguro»." },
   { id: "oferta", nombre: "Eliges el seguro", toca: "Elige 1 o 2 años y pulsa «Contratar»." },
   { id: "pago", nombre: "Confirmas y pagas", toca: "Marca «Acepto las condiciones» y pulsa «Pagar»." },
@@ -50,7 +50,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
     <div className="flex flex-wrap items-start gap-stack-xl">
       <IPhoneFrame statusBar={paso === "escanear" ? "light" : "auto"}>
         {(screen) => (
-          <div key={vuelta} ref={app} className="flex flex-1 flex-col">
+          <div key={vuelta} ref={app} className="flex min-h-none flex-1 flex-col">
             {paso === "inicio" && <MisCompras conNuevaCompra={false} onAdd={() => ir("escanear")} />}
             {paso === "escanear" && <EscanearTicket onClose={() => ir("inicio")} onScanned={() => ir("revisar", 1000)} />}
             {paso === "revisar" && <RevisarTicket onBack={() => ir("escanear")} onSave={() => ir("guardado", 800)} />}

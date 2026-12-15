@@ -2,6 +2,12 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.10.1] - 2026-12-15
+
+### Corregido
+- Flujo del happy path: las pantallas no se podían desplazar dentro del iPhone, así que en «Revisar datos detectados» el botón «Guardar ticket» quedaba oculto y no se podía seguir. Ahora cada pantalla hace scroll dentro del marco.
+- Revisar datos detectados: «Guardar ticket» queda fijo abajo, siempre visible, sin tener que bajar.
+
 ## [0.10.0] - 2026-12-15
 
 ### Añadido
