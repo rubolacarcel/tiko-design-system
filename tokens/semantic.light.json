@@ -22,6 +22,10 @@
       "brand-subtle": {
         "$value": "{color.teal.50}",
         "$description": "Fondo suave de marca para destacar un bloque sin usar el color de acción."
+      },
+      "logo": {
+        "$value": "{color.white}",
+        "$description": "Placa clara detrás del logo de una marca. Es blanca en los dos modos porque los logos están pensados para fondo claro."
       }
     },
     "content": {
@@ -300,6 +304,20 @@
       "thumb": {
         "$value": "{space.5}",
         "$description": "Diámetro del círculo de un switch (20 px)."
+      }
+    },
+    "logo": {
+      "sm": {
+        "$value": "{space.6}",
+        "$description": "Logo pequeño (24 px): listas densas."
+      },
+      "md": {
+        "$value": "{space.10}",
+        "$description": "Logo estándar (40 px): tarjetas."
+      },
+      "lg": {
+        "$value": "{space.12}",
+        "$description": "Logo grande (48 px): cabeceras de detalle."
       }
     }
   },

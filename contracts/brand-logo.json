@@ -1,0 +1,49 @@
+{
+  "$schema": "./_schema.json",
+  "id": "brand-logo",
+  "name": "BrandLogo",
+  "status": "draft",
+  "version": "0.1.0",
+  "source": "src/components/brand-logo/BrandLogo.tsx",
+  "story": "src/components/brand-logo/BrandLogo.stories.tsx",
+  "purpose": "Muestra el logo de una marca (aseguradora, tienda, fabricante) para que el usuario sepa con quién es una oferta o dónde compró.",
+  "whenNotToUse": [
+    "Para fotos o iniciales de personas, usa un avatar (pendiente).",
+    "Para el logo de la propia app Tiko en la cabecera."
+  ],
+  "anatomy": [
+    { "part": "plate", "description": "Placa cuadrada con borde; blanca detrás de la imagen en los dos modos." },
+    { "part": "image", "description": "Logo, ajustado sin recortar (object-contain)." },
+    { "part": "fallback", "description": "Iniciales de la marca si no hay imagen o no carga." }
+  ],
+  "props": {
+    "name": { "type": "string", "description": "Nombre de la marca. Texto alternativo y base de las iniciales.", "required": true },
+    "src": { "type": "string", "description": "URL del logo." },
+    "size": { "type": "enum", "values": ["sm", "md", "lg"], "default": "md", "description": "sm en listas densas, md en tarjetas, lg en cabeceras." },
+    "decorative": { "type": "boolean", "default": false, "description": "true si el nombre de la marca ya aparece como texto al lado." }
+  },
+  "states": [
+    { "name": "image", "tokens": ["brand-logo.bg", "brand-logo.border", "brand-logo.padding"] },
+    { "name": "fallback", "tokens": ["brand-logo.fallback-bg", "brand-logo.fallback-fg"] }
+  ],
+  "tokens": [
+    "brand-logo.size.sm",
+    "brand-logo.size.md",
+    "brand-logo.size.lg",
+    "brand-logo.radius",
+    "brand-logo.padding",
+    "brand-logo.bg",
+    "brand-logo.border",
+    "brand-logo.fallback-bg",
+    "brand-logo.fallback-fg"
+  ],
+  "accessibility": [
+    "Por defecto se anuncia como imagen con el nombre de la marca (role=img y aria-label).",
+    "Con decorative=true se oculta a lectores de pantalla para no repetir el nombre.",
+    "Las iniciales cumplen contraste AA sobre su fondo."
+  ],
+  "examples": {
+    "do": ["<BrandLogo name=\"Allianz\" src={logoAllianz} />"],
+    "dont": ["<img src={logo} /> suelto sin placa ni texto alternativo"]
+  }
+}

@@ -6,4 +6,5 @@ export * from "./components/text-field";
 export * from "./components/checkbox";
 export * from "./components/switch";
 export * from "./components/card";
+export * from "./components/brand-logo";
 export { cn } from "./lib/cn";

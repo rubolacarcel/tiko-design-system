@@ -2,6 +2,13 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.2.0] - 2026-12-15
+
+### Añadido
+- Componente BrandLogo (`draft`): logo de una marca sobre placa clara, con iniciales si no hay imagen. Sobre Radix Avatar.
+- Tokens semánticos `color.surface.logo` y `size.logo.sm/md/lg`; tokens de componente `brand-logo.*`.
+- Card "Oferta de seguro (Tiko)": logo de la aseguradora y línea de prueba social ("+100 personas lo contrataron este mes").
+
 ## [0.1.1] - 2026-12-15
 
 ### Corregido

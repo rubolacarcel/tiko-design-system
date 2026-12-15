@@ -1,8 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import { ShieldCheck } from "lucide-react";
+import { ShieldCheck, Users } from "lucide-react";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "./Card";
 import { Badge } from "../badge";
 import { Button } from "../button";
+import { BrandLogo } from "../brand-logo";
 
 const meta = {
   title: "Componentes/Card",
@@ -41,14 +42,21 @@ export const OfertaDeSeguro: Story = {
   render: () => (
     <Card>
       <CardHeader>
-        <div className="flex flex-col gap-stack-xs">
-          <CardTitle>Seguro de daños</CardTitle>
-          <CardDescription>Caídas y líquidos para tu PlayStation 5, 2 años.</CardDescription>
-        </div>
+        {/* Decorativo: el título ya dice "con Allianz". Cuando haya logo real, pásalo en src. */}
+        <BrandLogo name="Allianz" decorative />
         <Badge tone="info" icon={<ShieldCheck />}>Recomendado</Badge>
       </CardHeader>
+      <div className="flex flex-col gap-stack-xs">
+        <CardTitle>Seguro de daños con Allianz</CardTitle>
+        <CardDescription>Caídas y líquidos para tu PlayStation 5, durante 2 años.</CardDescription>
+      </div>
       <CardContent>
         <p className="text-title-md text-content-default">4,99 €/mes</p>
+        {/* Prueba social: dato real del número de contrataciones, nunca inventado. */}
+        <p className="flex items-center gap-inline-xs text-body-sm text-content-success">
+          <Users className="size-icon-sm shrink-0" aria-hidden="true" />
+          +100 personas lo contrataron este mes
+        </p>
       </CardContent>
       <CardFooter>
         <Button variant="ghost">Ahora no</Button>

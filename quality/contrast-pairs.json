@@ -1,36 +1,165 @@
 {
   "$description": "Pares de color (texto sobre fondo) que deben cumplir WCAG 2.2 AA en modo claro y oscuro. 4.5 para texto normal, 3 para bordes de controles e iconos (1.4.11). Si añades un token de texto o de fondo, añade aquí sus pares.",
   "pairs": [
-    { "fg": "color.content.default", "bg": "color.surface.default", "min": 4.5 },
-    { "fg": "color.content.default", "bg": "color.surface.subtle", "min": 4.5 },
-    { "fg": "color.content.default", "bg": "color.surface.raised", "min": 4.5 },
-    { "fg": "color.content.muted", "bg": "color.surface.default", "min": 4.5 },
-    { "fg": "color.content.muted", "bg": "color.surface.subtle", "min": 4.5 },
-    { "fg": "color.content.muted", "bg": "color.surface.raised", "min": 4.5 },
-    { "fg": "color.content.brand", "bg": "color.surface.default", "min": 4.5 },
-    { "fg": "color.content.brand", "bg": "color.surface.brand-subtle", "min": 4.5 },
-    { "fg": "color.content.danger", "bg": "color.surface.default", "min": 4.5 },
-    { "fg": "color.content.success", "bg": "color.surface.default", "min": 4.5 },
-    { "fg": "color.content.warning", "bg": "color.surface.default", "min": 4.5 },
-    { "fg": "color.content.inverse", "bg": "color.surface.inverse", "min": 4.5 },
-    { "fg": "color.content.on-action", "bg": "color.action.primary", "min": 4.5 },
-    { "fg": "color.content.on-action", "bg": "color.action.primary-hover", "min": 4.5 },
-    { "fg": "color.content.on-action", "bg": "color.action.primary-pressed", "min": 4.5 },
-    { "fg": "color.content.on-action", "bg": "color.action.danger", "min": 4.5 },
-    { "fg": "color.content.on-action", "bg": "color.action.danger-hover", "min": 4.5 },
-    { "fg": "color.content.on-action", "bg": "color.action.selected", "min": 3 },
-    { "fg": "color.content.default", "bg": "color.action.secondary", "min": 4.5 },
-    { "fg": "color.content.default", "bg": "color.action.secondary-hover", "min": 4.5 },
-    { "fg": "color.content.brand", "bg": "color.action.ghost-hover", "min": 4.5 },
-    { "fg": "color.feedback.success-content", "bg": "color.feedback.success-surface", "min": 4.5 },
-    { "fg": "color.feedback.warning-content", "bg": "color.feedback.warning-surface", "min": 4.5 },
-    { "fg": "color.feedback.danger-content", "bg": "color.feedback.danger-surface", "min": 4.5 },
-    { "fg": "color.feedback.info-content", "bg": "color.feedback.info-surface", "min": 4.5 },
-    { "fg": "color.feedback.neutral-content", "bg": "color.feedback.neutral-surface", "min": 4.5 },
-    { "fg": "color.line.input", "bg": "color.surface.default", "min": 3 },
-    { "fg": "color.line.focus", "bg": "color.surface.default", "min": 3 },
-    { "fg": "color.line.danger", "bg": "color.surface.default", "min": 3 },
-    { "fg": "color.action.selected", "bg": "color.surface.default", "min": 3 },
-    { "fg": "color.action.unselected", "bg": "color.surface.default", "min": 3 }
+    {
+      "fg": "color.content.default",
+      "bg": "color.surface.default",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.default",
+      "bg": "color.surface.subtle",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.default",
+      "bg": "color.surface.raised",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.muted",
+      "bg": "color.surface.default",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.muted",
+      "bg": "color.surface.subtle",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.muted",
+      "bg": "color.surface.raised",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.brand",
+      "bg": "color.surface.default",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.brand",
+      "bg": "color.surface.brand-subtle",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.danger",
+      "bg": "color.surface.default",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.success",
+      "bg": "color.surface.default",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.warning",
+      "bg": "color.surface.default",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.inverse",
+      "bg": "color.surface.inverse",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.action.primary",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.action.primary-hover",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.action.primary-pressed",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.action.danger",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.action.danger-hover",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.on-action",
+      "bg": "color.action.selected",
+      "min": 3
+    },
+    {
+      "fg": "color.content.default",
+      "bg": "color.action.secondary",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.default",
+      "bg": "color.action.secondary-hover",
+      "min": 4.5
+    },
+    {
+      "fg": "color.content.brand",
+      "bg": "color.action.ghost-hover",
+      "min": 4.5
+    },
+    {
+      "fg": "color.feedback.success-content",
+      "bg": "color.feedback.success-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "color.feedback.warning-content",
+      "bg": "color.feedback.warning-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "color.feedback.danger-content",
+      "bg": "color.feedback.danger-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "color.feedback.info-content",
+      "bg": "color.feedback.info-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "color.feedback.neutral-content",
+      "bg": "color.feedback.neutral-surface",
+      "min": 4.5
+    },
+    {
+      "fg": "color.line.input",
+      "bg": "color.surface.default",
+      "min": 3
+    },
+    {
+      "fg": "color.line.focus",
+      "bg": "color.surface.default",
+      "min": 3
+    },
+    {
+      "fg": "color.line.danger",
+      "bg": "color.surface.default",
+      "min": 3
+    },
+    {
+      "fg": "color.action.selected",
+      "bg": "color.surface.default",
+      "min": 3
+    },
+    {
+      "fg": "color.action.unselected",
+      "bg": "color.surface.default",
+      "min": 3
+    },
+    {
+      "fg": "color.content.success",
+      "bg": "color.surface.raised",
+      "min": 4.5
+    }
   ]
 }
