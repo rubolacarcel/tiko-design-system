@@ -3,7 +3,7 @@
   "id": "banner",
   "name": "Banner",
   "status": "stable",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "source": "src/components/banner/Banner.tsx",
   "story": "src/components/banner/Banner.stories.tsx",
   "purpose": "Aviso tipo banner de iOS: tarjeta flotante que informa sin interrumpir (garantía a punto de caducar, ticket guardado).",
@@ -26,7 +26,7 @@
     },
     {
       "part": "action",
-      "description": "Botón de acción opcional."
+      "description": "Botón de acción opcional, bajo el texto."
     },
     {
       "part": "close",
@@ -49,7 +49,7 @@
     },
     "action": {
       "type": "object",
-      "description": "{ label, onClick }: botón a la derecha."
+      "description": "{ label, onClick }: botón bajo el texto, alineado con él."
     },
     "onDismiss": {
       "type": "function",
@@ -106,7 +106,9 @@
     "banner.padding",
     "banner.gap",
     "banner.button-size",
-    "banner.icon-size"
+    "banner.icon-size",
+    "banner.text-gap",
+    "banner.action-padding-bottom"
   ],
   "accessibility": [
     "role=status (o alert si urgent) para que lo anuncien los lectores de pantalla.",

@@ -256,6 +256,10 @@
         "$value": "{space.2}",
         "$description": "Relleno interno pequeño."
       },
+      "row": {
+        "$value": "{space.3}",
+        "$description": "Relleno vertical de una fila de lista con dos líneas (título y subtítulo), como en iOS."
+      },
       "md": {
         "$value": "{space.4}",
         "$description": "Relleno interno estándar de tarjetas y controles."

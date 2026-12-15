@@ -5,8 +5,8 @@ import { Badge, Banner, BrandLogo, List, ListItem, NavigationBar, Switch, TabBar
 import { textos } from "./textos";
 import { logos } from "./logos";
 
-/** onOpen recibe el id de la compra: "airpods", "dyson" o "freidora". */
-export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
+/** onOpen recibe el id de la compra: "airpods", "dyson" o "freidora". onTab, la pestaña elegida («tickets», «garantias»…). */
+export function Avisos({ onOpen, onTab }: { onOpen?: (id: string) => void; onTab?: (tab: string) => void }) {
   const t = useTextos(textos);
   const f = useFormato();
   const [tab, setTab] = useState("avisos");
@@ -65,7 +65,10 @@ export function Avisos({ onOpen }: { onOpen?: (id: string) => void }) {
       <TabBar
         label={t.secciones}
         value={tab}
-        onValueChange={setTab}
+        onValueChange={(v) => {
+          setTab(v);
+          onTab?.(v);
+        }}
         items={[
           { value: "tickets", label: t.tabs.compras, icon: <Receipt /> },
           { value: "garantias", label: t.tabs.garantias, icon: <ShieldCheck /> },

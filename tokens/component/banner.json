@@ -53,7 +53,7 @@
     },
     "padding": {
       "$type": "dimension",
-      "$value": "{space.inset.sm}",
+      "$value": "{space.inset.md}",
       "$description": "Relleno interno."
     },
     "gap": {
@@ -70,6 +70,16 @@
       "$type": "dimension",
       "$value": "{size.icon.md}",
       "$description": "Icono del botón cerrar."
+    },
+    "text-gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.xs}",
+      "$description": "Separación entre título, mensaje y acción."
+    },
+    "action-padding-bottom": {
+      "$type": "dimension",
+      "$value": "{space.inset.xs}",
+      "$description": "Relleno inferior cuando hay acción: el área de toque de 44 px del botón ya deja aire debajo."
     }
   }
 }

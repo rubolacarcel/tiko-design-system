@@ -28,9 +28,11 @@ export interface MisComprasProps {
   onAdd?: () => void;
   /** Ids de las compras que todavía no se enseñan (las que se añaden en el flujo del happy path). */
   ocultar?: string[];
+  /** Se llama al cambiar de pestaña («tickets», «garantias», «avisos» o «perfil»). */
+  onTab?: (tab: string) => void;
 }
 
-export function MisCompras({ onOpen, onAdd, ocultar = [] }: MisComprasProps) {
+export function MisCompras({ onOpen, onAdd, ocultar = [], onTab }: MisComprasProps) {
   const t = useTextos(textos);
   const f = useFormato();
   const [filtro, setFiltro] = useState<Filtro>("todos");
@@ -93,7 +95,10 @@ export function MisCompras({ onOpen, onAdd, ocultar = [] }: MisComprasProps) {
       <TabBar
         label={t.secciones}
         value={tab}
-        onValueChange={setTab}
+        onValueChange={(v) => {
+          setTab(v);
+          onTab?.(v);
+        }}
         items={[
           { value: "tickets", label: t.tabs.compras, icon: <Receipt /> },
           { value: "garantias", label: t.tabs.garantias, icon: <ShieldCheck /> },

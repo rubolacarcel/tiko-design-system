@@ -74,11 +74,11 @@ export function ListItem({
           "border-b border-(color:--list-separator) group-last/item:border-b-0",
         )}
       >
-        <span className={cn("flex flex-1 flex-col text-start", destructive && "items-center")}>
-          <span className={cn("text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
-          {subtitle && <span className="text-body-sm text-(color:--list-secondary-fg)">{subtitle}</span>}
+        <span className={cn("flex flex-1 flex-col gap-(--list-text-gap) text-start", destructive && "items-center")}>
+          <span className={cn(subtitle ? "text-label-sm" : "text-body", destructive ? "text-(color:--list-destructive-fg)" : "text-(color:--list-title-fg)")}>{title}</span>
+          {subtitle && <span className="text-footnote text-(color:--list-secondary-fg)">{subtitle}</span>}
         </span>
-        {value && <span className="text-body text-(color:--list-secondary-fg)">{value}</span>}
+        {value && <span className={cn(subtitle ? "text-body-sm" : "text-body", "text-(color:--list-secondary-fg)")}>{value}</span>}
         {trailing}
         {showChevron && <ChevronRight aria-hidden="true" className="size-(--list-icon-size) shrink-0 text-(color:--list-secondary-fg)" />}
       </span>

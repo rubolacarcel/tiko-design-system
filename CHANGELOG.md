@@ -2,6 +2,23 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.20.0] - 2026-12-15
+
+### Añadido
+- Pantalla 13, «Garantías» (la pestaña de la barra de abajo): valor que cubren las garantías y recuento (activas, caducan pronto, caducadas), aviso de Allianz para la que está a punto de caducar, y listas de las que caducan pronto, las que siguen en garantía (con los meses que quedan) y las caducadas. Montada solo con componentes stable a través del servidor MCP; brief en `evals/pantallas.json`.
+- Prototipo navegable: la barra de pestañas ya funciona en «Compras», «Garantías» y «Avisos». Desde Garantías se abre cualquier compra o la oferta de seguro, y «Atrás» vuelve a Garantías.
+- Props nuevas: `onTab` en MisCompras y Avisos, `backLabel` en DetalleCompra.
+- Token semántico `space.inset.row` (12 px): relleno vertical de las filas de lista con dos líneas.
+- Tokens de componente `list.text-gap`, `banner.text-gap` y `banner.action-padding-bottom`.
+
+### Cambiado (revisión de Ruben)
+- List 1.2.0: las filas con subtítulo respiran más (12 px arriba y abajo, 4 px entre líneas) y usan un título más pequeño (15 px) con subtítulo de 13 px, como en iOS. Las filas de una línea no cambian.
+- Banner 1.2.0: la acción va debajo del texto, alineada con él, y el relleno pasa a 16 px; el texto ya no se aprieta contra el botón.
+- Tarjeta de resumen de Garantías: cifra con «En 7 compras con garantía», separador y tres recuentos centrados con divisores.
+
+### Corregido
+- Detalle del Garmin en el prototipo: quedan 2 años y 6 meses de garantía (decía 1 año y 6 meses).
+
 ## [0.19.0] - 2026-12-15
 
 ### Añadido

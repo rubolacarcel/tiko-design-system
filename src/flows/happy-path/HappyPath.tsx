@@ -13,6 +13,8 @@ import { OfertaSeguro, type PlanSeguro } from "../../screens/oferta-seguro/Ofert
 import { PagoSeguro } from "../../screens/pago-seguro/PagoSeguro";
 import { VerTicket } from "../../screens/ver-ticket/VerTicket";
 import { AnadirTicket } from "../../screens/anadir-ticket/AnadirTicket";
+import { Garantias } from "../../screens/garantias/Garantias";
+import { Avisos } from "../../screens/avisos/Avisos";
 import { SeguroContratado } from "../../screens/seguro-contratado/SeguroContratado";
 import { compras as comprasPorIdioma } from "./compras";
 import { textos, type PasoHappyPath } from "./textos";
@@ -43,6 +45,19 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
     app.current?.parentElement?.scrollTo({ top: 0 });
     app.current?.querySelectorAll("main").forEach((m) => m.scrollTo({ top: 0 }));
   }, [paso]);
+  // Pestaña desde la que se abrió una compra, para volver a ella.
+  const [lista, setLista] = useState<"inicio" | "garantias" | "avisos">("inicio");
+  const cambiarPestana = (tab: string) => {
+    const destino = tab === "garantias" ? "garantias" : tab === "avisos" ? "avisos" : tab === "tickets" ? "inicio" : undefined;
+    if (!destino) return;
+    setLista(destino);
+    ir(destino);
+  };
+  const abrirCompra = (id: string) => {
+    if (!compras[id]) return;
+    setCompraId(id);
+    ir("ver");
+  };
   const [plan, setPlan] = useState<PlanSeguro>("1");
   // Cambia la key para que cada pantalla empiece limpia al volver a ella.
   const [vuelta, setVuelta] = useState(0);
@@ -55,12 +70,13 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
     setAnadir(false);
     setAseguradas([]);
     setTicket(false);
+    setLista("inicio");
     setPaso("inicio");
   };
   const compra = compras[compraId];
   const online = compraId === ONLINE;
   const actual = pasos.findIndex((p) => p.id === paso);
-  const info = actual >= 0 ? pasos[actual] : t.verCompra;
+  const info = actual >= 0 ? pasos[actual] : paso === "garantias" ? t.verGarantias : paso === "avisos" ? t.verAvisos : t.verCompra;
   const enDetalle = paso === "guardado" || paso === "asegurado" || paso === "ver";
   const aviso =
     paso === "guardado"
@@ -79,10 +95,10 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                 <MisCompras
                   ocultar={NUEVAS.filter((n) => !guardadas.includes(n))}
                   onAdd={() => setAnadir(true)}
+                  onTab={cambiarPestana}
                   onOpen={(id) => {
-                    if (!compras[id]) return;
-                    setCompraId(id);
-                    ir("ver");
+                    setLista("inicio");
+                    abrirCompra(id);
                   }}
                 />
                 <AnadirTicket
@@ -100,6 +116,21 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                 />
               </>
             )}
+            {paso === "garantias" && (
+              <Garantias
+                ocultar={NUEVAS.filter((n) => !guardadas.includes(n))}
+                aseguradas={aseguradas}
+                onTab={cambiarPestana}
+                onOpen={abrirCompra}
+                onOffer={(id) => {
+                  if (!compras[id]) return;
+                  setCompraId(id);
+                  setOrigen("garantias");
+                  ir("oferta");
+                }}
+              />
+            )}
+            {paso === "avisos" && <Avisos onTab={cambiarPestana} onOpen={abrirCompra} />}
             {paso === "escanear" && <EscanearTicket onClose={() => ir("inicio")} onScanned={() => ir("revisar", 1000)} />}
             {paso === "revisar" && (
               <RevisarTicket
@@ -123,7 +154,8 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                   container={screen}
                   asegurado={aseguradas.includes(compraId)}
                   aviso={aviso}
-                  onBack={() => ir("inicio")}
+                  backLabel={paso !== "ver" ? undefined : lista === "garantias" ? t.volverGarantias : lista === "avisos" ? t.volverAvisos : undefined}
+                  onBack={() => ir(paso === "ver" ? lista : "inicio")}
                   onTicket={() => setTicket(true)}
                   onOpenCompra={(id) => {
                     if (!compras[id]) return;
@@ -159,7 +191,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
               <>
                 <OfertaSeguro
                   para={compra.para}
-                  backLabel={compra.corto}
+                  backLabel={origen === "garantias" ? t.volverGarantias : compra.corto}
                   onBack={() => ir(origen)}
                   onContract={(p) => {
                     setPlan(p);

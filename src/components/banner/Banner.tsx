@@ -12,7 +12,7 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
   message?: string;
   /** Elemento a la izquierda: un icono o un BrandLogo pequeño. */
   leading?: ReactNode;
-  /** Botón de acción a la derecha (por ejemplo, "Ver"). */
+  /** Botón de acción bajo el texto (por ejemplo, "Ver seguro"). */
   action?: { label: string; onClick: () => void };
   /** Si se da, aparece el botón cerrar. */
   onDismiss?: () => void;
@@ -34,24 +34,25 @@ export function Banner({ title, message, leading, action, onDismiss, urgent = fa
     <div
       role={urgent ? "alert" : "status"}
       className={cn(
-        "flex items-center gap-(--banner-gap) p-(--banner-padding) ps-(--banner-gap)",
+        "flex items-start gap-(--banner-gap) py-(--banner-padding) ps-(--banner-padding) pe-(--banner-text-gap)",
+        action && "pb-(--banner-action-padding-bottom)",
         "rounded-(--banner-radius) border border-(color:--banner-edge) bg-(--banner-bg) backdrop-blur-(--banner-blur) shadow-(--banner-shadow)",
         className,
       )}
       {...props}
     >
       {leading && <span className="inline-flex shrink-0 items-center">{leading}</span>}
-      <div className="flex min-w-none flex-1 flex-col">
+      <div className={cn("flex min-w-none flex-1 flex-col gap-(--banner-text-gap)", !onDismiss && "pe-(--banner-gap)")}>
         <p className="text-title-sm text-(color:--banner-title-fg)">{title}</p>
         {message && <p className="text-body-sm text-(color:--banner-message-fg)">{message}</p>}
+        {action && (
+          <button type="button" onClick={action.onClick} className={cn(button, "self-start text-label text-(color:--banner-action-fg)")}>
+            {action.label}
+          </button>
+        )}
       </div>
-      {action && (
-        <button type="button" onClick={action.onClick} className={cn(button, "text-label text-(color:--banner-action-fg)")}>
-          {action.label}
-        </button>
-      )}
       {onDismiss && (
-        <button type="button" aria-label={t.dismiss} onClick={onDismiss} className={cn(button, "text-(color:--banner-close-fg)")}>
+        <button type="button" aria-label={t.dismiss} onClick={onDismiss} className={cn(button, "-mt-(--banner-gap) text-(color:--banner-close-fg)")}>
           <X aria-hidden="true" className="size-(--banner-icon-size)" />
         </button>
       )}
