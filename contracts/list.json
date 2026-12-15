@@ -3,7 +3,7 @@
   "id": "list",
   "name": "List",
   "status": "stable",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "source": "src/components/list/List.tsx",
   "story": "src/components/list/List.stories.tsx",
   "purpose": "Lista agrupada de iOS, como en Ajustes: una sección con cabecera, filas en un bloque redondeado y pie. Para ajustes, detalles de un ticket y menús de navegación.",
@@ -23,6 +23,10 @@
     {
       "part": "item",
       "description": "ListItem: leading, título, subtítulo, valor, trailing y chevron."
+    },
+    {
+      "part": "unread",
+      "description": "Punto de color de una fila sin leer, a la derecha de la hora."
     },
     {
       "part": "separator",
@@ -55,6 +59,24 @@
     "subtitle": {
       "type": "string",
       "description": "ListItem: segunda línea."
+    },
+    "subtitleLines": {
+      "type": "enum",
+      "values": [
+        "1",
+        "2"
+      ],
+      "default": "1",
+      "description": "ListItem: líneas del subtítulo antes de cortarse con «…». 2 para mensajes, como los avisos."
+    },
+    "meta": {
+      "type": "string",
+      "description": "ListItem: dato pequeño en la línea del título, a la derecha (la hora de un aviso)."
+    },
+    "unread": {
+      "type": "boolean",
+      "default": false,
+      "description": "ListItem: fila sin leer. Punto de color junto al título; los lectores de pantalla oyen «Sin leer»."
     },
     "leading": {
       "type": "ReactNode",
@@ -117,6 +139,13 @@
       "tokens": [
         "list.focus-ring"
       ]
+    },
+    {
+      "name": "unread",
+      "tokens": [
+        "list.unread",
+        "list.unread-size"
+      ]
     }
   ],
   "tokens": [
@@ -134,18 +163,23 @@
     "list.gap",
     "list.section-gap",
     "list.icon-size",
-    "list.text-gap"
+    "list.text-gap",
+    "list.meta-gap",
+    "list.unread",
+    "list.unread-size"
   ],
   "accessibility": [
     "Es un <ul> con un <li> por fila; la cabecera es un h2.",
     "Las filas pulsables son <button> o <a>, de al menos 44 pt de alto y todo el ancho.",
     "El chevron es decorativo (aria-hidden).",
     "Texto secundario con contraste AA sobre el fondo de la fila.",
-    "En filas con subtítulo, el título y el subtítulo se cortan con puntos suspensivos para que todas las filas midan lo mismo; el texto completo sigue en el DOM y lo leen los lectores de pantalla."
+    "En filas con subtítulo, el título y el subtítulo se cortan con puntos suspensivos para que todas las filas midan lo mismo; el texto completo sigue en el DOM y lo leen los lectores de pantalla.",
+    "Una fila sin leer empieza con «Sin leer» oculto para lectores de pantalla; el punto es decorativo (aria-hidden) y no es la única señal."
   ],
   "examples": {
     "do": [
-      "<List header=\"Garantía\"><ListItem title=\"Tienda\" value=\"MediaMarkt\" /><ListItem title=\"Ver ticket\" onClick={abrir} /></List>"
+      "<List header=\"Garantía\"><ListItem title=\"Tienda\" value=\"MediaMarkt\" /><ListItem title=\"Ver ticket\" onClick={abrir} /></List>",
+      "<ListItem leading={logo} title=\"Tu garantía caduca en 19 días\" meta=\"9:41\" unread subtitle={mensaje} subtitleLines={2} chevron={false} onClick={abrir} />"
     ],
     "dont": [
       "Filas con dos acciones distintas",

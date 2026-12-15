@@ -100,6 +100,7 @@
   --spacing-logo-md: 40px;
   --spacing-logo-lg: 48px;
   --spacing-shutter: 64px;
+  --spacing-indicator: 8px;
   --radius-control: 12px;
   --radius-container: 20px;
   --radius-sheet: 32px;
@@ -373,6 +374,9 @@
   --list-section-gap: var(--spacing-stack-sm);
   --list-icon-size: var(--spacing-icon-md);
   --list-text-gap: var(--spacing-stack-xs);
+  --list-meta-gap: var(--spacing-inline-sm);
+  --list-unread: var(--color-action-primary);
+  --list-unread-size: var(--spacing-indicator);
   --navigation-bar-bg: var(--color-surface-bar);
   --navigation-bar-blur: var(--blur-material);
   --navigation-bar-separator: var(--color-line-default);

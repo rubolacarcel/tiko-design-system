@@ -431,6 +431,10 @@
     "shutter": {
       "$value": "{space.16}",
       "$description": "Diámetro del botón de disparo de la cámara (64 pt)."
+    },
+    "indicator": {
+      "$value": "{space.2}",
+      "$description": "Punto de estado (8 pt), como el de un aviso sin leer."
     }
   },
   "radius": {

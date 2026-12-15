@@ -130,7 +130,19 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
                 }}
               />
             )}
-            {paso === "avisos" && <Avisos onTab={cambiarPestana} onOpen={abrirCompra} />}
+            {paso === "avisos" && (
+              <Avisos
+                container={screen}
+                onTab={cambiarPestana}
+                onOpen={abrirCompra}
+                onOffer={(id) => {
+                  if (!compras[id]) return;
+                  setCompraId(id);
+                  setOrigen("avisos");
+                  ir("oferta");
+                }}
+              />
+            )}
             {paso === "escanear" && <EscanearTicket onClose={() => ir("inicio")} onScanned={() => ir("revisar", 1000)} />}
             {paso === "revisar" && (
               <RevisarTicket
@@ -191,7 +203,7 @@ export function HappyPath({ pasoInicial = "inicio" }: { pasoInicial?: PasoHappyP
               <>
                 <OfertaSeguro
                   para={compra.para}
-                  backLabel={origen === "garantias" ? t.volverGarantias : compra.corto}
+                  backLabel={origen === "garantias" || origen === "avisos" ? t.volverGarantias : compra.corto}
                   onBack={() => ir(origen)}
                   onContract={(p) => {
                     setPlan(p);

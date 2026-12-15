@@ -75,6 +75,21 @@
       "$type": "dimension",
       "$value": "{space.stack.xs}",
       "$description": "Separación entre el título y el subtítulo de una fila."
+    },
+    "meta-gap": {
+      "$type": "dimension",
+      "$value": "{space.inline.sm}",
+      "$description": "Separación entre el título, el dato pequeño (hora) y el punto de no leído."
+    },
+    "unread": {
+      "$type": "color",
+      "$value": "{color.action.primary}",
+      "$description": "Punto de una fila sin leer."
+    },
+    "unread-size": {
+      "$type": "dimension",
+      "$value": "{size.indicator}",
+      "$description": "Diámetro del punto de no leído."
     }
   }
 }

@@ -265,6 +265,11 @@
       "fg": "color.content.brand",
       "bg": "color.action.tinted-hover",
       "min": 4.5
+    },
+    {
+      "fg": "color.action.primary",
+      "bg": "color.surface.raised",
+      "min": 3
     }
   ]
 }
