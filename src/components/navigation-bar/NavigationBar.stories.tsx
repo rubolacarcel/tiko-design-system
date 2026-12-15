@@ -19,7 +19,7 @@ const meta = {
       },
     },
   },
-  decorators: [(Story) => <div className="max-w-mobile bg-surface-subtle"><Story /></div>],
+  decorators: [(Story, ctx) => (ctx.parameters.iphone ? <Story /> : <div className="max-w-mobile bg-surface-subtle"><Story /></div>)],
 } satisfies Meta<typeof NavigationBar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -48,6 +48,8 @@ const tickets = [
   { product: "PlayStation 5", store: "MediaMarkt · 12 mar 2025", status: "Garantía hasta mar 2027", tone: "success" as const },
   { product: "AirPods Pro", store: "Apple Store · 3 ene 2024", status: "Caduca en 19 días", tone: "warning" as const },
   { product: "Freidora de aire", store: "El Corte Inglés · 8 jun 2022", status: "Sin garantía", tone: "neutral" as const },
+  { product: "iPhone 16", store: "Amazon · 20 sep 2025", status: "Garantía hasta sep 2028", tone: "success" as const },
+  { product: "Aspiradora Dyson V15", store: "Fnac · 2 feb 2024", status: "Garantía hasta feb 2027", tone: "success" as const },
 ];
 
 function PantallaTickets() {
@@ -63,7 +65,8 @@ function PantallaTickets() {
           </>
         }
       />
-      <main className="flex flex-1 flex-col gap-stack-md overflow-auto px-screen-gutter py-stack-md">
+      <main className="flex flex-1 flex-col overflow-auto pb-safe-bottom">
+        <div className="flex flex-col gap-stack-md px-screen-gutter pt-stack-md pb-screen-tab-bar-clearance">
         {tickets.map((t) => (
           <Card key={t.product}>
             <CardHeader>
@@ -79,6 +82,7 @@ function PantallaTickets() {
             </CardContent>
           </Card>
         ))}
+        </div>
       </main>
       <TabBar
         value={tab}
@@ -96,6 +100,6 @@ function PantallaTickets() {
 
 export const EnUnIPhone: Story = {
   name: "En un iPhone (Tiko)",
-  decorators: [(Story) => <Story />],
+  parameters: { iphone: true },
   render: () => <PantallaTickets />,
 };

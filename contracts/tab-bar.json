@@ -3,10 +3,10 @@
   "id": "tab-bar",
   "name": "TabBar",
   "status": "draft",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "source": "src/components/tab-bar/TabBar.tsx",
   "story": "src/components/tab-bar/TabBar.stories.tsx",
-  "purpose": "Barra inferior de iOS para moverse entre las secciones principales de la app. Respeta la zona segura inferior.",
+  "purpose": "Barra de pestañas flotante (estilo iOS 26, como Instagram, Slack o N26): cápsula de cristal sobre el contenido para moverse entre las secciones principales.",
   "whenNotToUse": [
     "Para acciones (añadir, borrar): usa un botón.",
     "Para cambiar de vista dentro de una pantalla: usa un control segmentado.",
@@ -14,20 +14,24 @@
   ],
   "anatomy": [
     {
+      "part": "capsule",
+      "description": "Cápsula translúcida con desenfoque, contorno fino y sombra, separada de los bordes."
+    },
+    {
       "part": "item",
-      "description": "Pestaña: icono y etiqueta corta."
+      "description": "Pestaña: icono y etiqueta corta (opcional)."
+    },
+    {
+      "part": "selected",
+      "description": "Píldora gris detrás de la pestaña activa, con icono y texto en el color de acción."
     },
     {
       "part": "badge",
       "description": "Contador rojo de avisos sobre el icono (opcional)."
     },
     {
-      "part": "separator",
-      "description": "Línea fina superior."
-    },
-    {
       "part": "safe-area",
-      "description": "Relleno inferior del tamaño del indicador de inicio."
+      "description": "La barra se coloca encima del indicador de inicio."
     }
   ],
   "props": {
@@ -49,6 +53,11 @@
       "type": "string",
       "default": "Secciones",
       "description": "Nombre de la navegación para lectores de pantalla."
+    },
+    "showLabels": {
+      "type": "boolean",
+      "default": true,
+      "description": "Muestra el texto bajo cada icono. Sin texto (estilo Instagram), cada pestaña lleva aria-label."
     }
   },
   "states": [
@@ -57,13 +66,15 @@
       "tokens": [
         "tab-bar.bg",
         "tab-bar.blur",
-        "tab-bar.separator",
+        "tab-bar.edge",
+        "tab-bar.shadow",
         "tab-bar.item-fg"
       ]
     },
     {
       "name": "selected",
       "tokens": [
+        "tab-bar.item-bg-selected",
         "tab-bar.item-fg-selected"
       ]
     },
@@ -84,9 +95,14 @@
   "tokens": [
     "tab-bar.bg",
     "tab-bar.blur",
-    "tab-bar.separator",
+    "tab-bar.edge",
+    "tab-bar.shadow",
+    "tab-bar.radius",
+    "tab-bar.margin-x",
+    "tab-bar.padding",
     "tab-bar.item-fg",
     "tab-bar.item-fg-selected",
+    "tab-bar.item-bg-selected",
     "tab-bar.focus-ring",
     "tab-bar.height",
     "tab-bar.item-min-width",
@@ -103,8 +119,10 @@
     "Es un <nav> con etiqueta; la pestaña activa lleva aria-current=page.",
     "La selección se ve por color y la anuncia aria-current: el color no es la única señal para lectores de pantalla.",
     "El contador se anuncia como texto ('3 avisos').",
-    "Cada pestaña mide al menos 44 pt de ancho y 48 pt de alto.",
-    "Gris de las pestañas no seleccionadas con contraste AA (más oscuro que el gris de iOS por defecto)."
+    "Gris de las pestañas no seleccionadas con contraste AA (más oscuro que el gris de iOS por defecto).",
+    "Cada pestaña mide al menos 44 pt de ancho y 56 pt de alto.",
+    "Sin etiquetas visibles, cada pestaña lleva su nombre (y los avisos) en aria-label.",
+    "Flota sobre el contenido: la pantalla reserva espacio al final con pb-screen-tab-bar-clearance para que no tape nada."
   ],
   "examples": {
     "do": [
@@ -112,7 +130,8 @@
     ],
     "dont": [
       "Una pestaña que abre un modal o lanza una acción",
-      "Etiquetas de más de una palabra"
+      "Etiquetas de más de una palabra",
+      "Contenido sin espacio reservado al final: la barra tapa la última fila"
     ]
   }
 }

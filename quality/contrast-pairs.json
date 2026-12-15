@@ -215,6 +215,11 @@
       "fg": "color.action.primary",
       "bg": "color.surface.default",
       "min": 3
+    },
+    {
+      "fg": "color.content.brand",
+      "bg": "color.action.secondary",
+      "min": 4.5
     }
   ]
 }

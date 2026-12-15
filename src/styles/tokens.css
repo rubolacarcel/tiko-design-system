@@ -64,6 +64,7 @@
   --spacing-inline-md: 12px;
   --spacing-inline-lg: 16px;
   --spacing-screen-gutter: 16px;
+  --spacing-screen-tab-bar-clearance: 80px;
   --spacing-control-sm: 32px;
   --spacing-control-md: 44px;
   --spacing-control-lg: 48px;
@@ -72,7 +73,7 @@
   --spacing-icon-lg: 24px;
   --spacing-touch-min: 44px;
   --spacing-bar-nav: 44px;
-  --spacing-bar-tab: 48px;
+  --spacing-bar-tab: 64px;
   --spacing-grabber-width: 40px;
   --spacing-grabber-height: 4px;
   --spacing-selector-md: 20px;
@@ -284,9 +285,14 @@
   --switch-thumb-size: var(--spacing-toggle-thumb);
   --tab-bar-bg: var(--color-surface-bar);
   --tab-bar-blur: var(--blur-material);
-  --tab-bar-separator: var(--color-line-default);
+  --tab-bar-edge: var(--color-line-raised);
+  --tab-bar-shadow: var(--shadow-floating);
+  --tab-bar-radius: var(--radius-pill);
+  --tab-bar-margin-x: var(--spacing-screen-gutter);
+  --tab-bar-padding: var(--spacing-inset-xs);
   --tab-bar-item-fg: var(--color-content-muted);
   --tab-bar-item-fg-selected: var(--color-content-brand);
+  --tab-bar-item-bg-selected: var(--color-action-secondary);
   --tab-bar-focus-ring: var(--color-line-focus);
   --tab-bar-height: var(--spacing-bar-tab);
   --tab-bar-item-min-width: var(--spacing-touch-min);

@@ -4,6 +4,9 @@ Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantal
 
 ## [0.4.0] - 2026-12-15
 
+### Cambiado
+- TabBar flotante (petición de Ruben, como Instagram, Slack o N26): cápsula de cristal separada de los bordes, con sombra y contorno, y la pestaña activa en una píldora. Nueva prop `showLabels` para mostrar solo iconos. Va con posición absoluta abajo; el contenido reserva espacio con `pb-screen-tab-bar-clearance` (nuevo token `space.screen.tab-bar-clearance`). `size.bar.tab` pasa a 64 pt. Contrato 0.2.0.
+
 ### Añadido
 - List y ListItem (`draft`): lista agrupada de iOS (como Ajustes) con cabecera, pie, iconos o logos, valor a la derecha, chevron y fila destructiva.
 - BottomSheet (`draft`): hoja inferior sobre Radix Dialog, con asa, título, cerrar y contenido libre.

@@ -263,6 +263,10 @@
       "gutter": {
         "$value": "{space.4}",
         "$description": "Margen lateral de una pantalla móvil."
+      },
+      "tab-bar-clearance": {
+        "$value": "{space.20}",
+        "$description": "Espacio libre al final del contenido de una pantalla con TabBar flotante, para que la barra no tape la última fila. Se suma a pb-safe-bottom."
       }
     }
   },
@@ -308,8 +312,8 @@
         "$description": "Alto de la fila de la barra de navegación (44 pt), sin contar la zona segura superior."
       },
       "tab": {
-        "$value": "{space.12}",
-        "$description": "Alto de la barra de pestañas (48 pt, el 49 de iOS ajustado a la escala), sin contar la zona segura inferior."
+        "$value": "{space.16}",
+        "$description": "Alto de la barra de pestañas flotante (64 pt), sin contar la zona segura inferior."
       }
     },
     "grabber": {

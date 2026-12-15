@@ -13,16 +13,16 @@ const items: TabBarItem[] = [
 const meta = {
   title: "Componentes/TabBar",
   component: TabBar,
-  args: { items, value: "tickets" },
+  args: { items, value: "tickets", className: "relative" },
   parameters: {
     docs: {
       description: {
         component:
-          "Barra de pestañas de iOS para moverse entre las secciones principales. Entre 2 y 5 pestañas. Contrato: `contracts/tab-bar.json`.",
+          "Barra de pestañas flotante (estilo iOS 26): cápsula de cristal sobre el contenido con la pestaña activa en una píldora. Entre 2 y 5 pestañas. En las pantallas va con posición absoluta abajo; aquí se muestra con className=\"relative\" solo para la historia. Contrato: `contracts/tab-bar.json`.",
       },
     },
   },
-  decorators: [(Story) => <div className="max-w-mobile bg-surface-subtle"><Story /></div>],
+  decorators: [(Story) => <div className="max-w-mobile bg-surface-subtle py-inset-md"><Story /></div>],
 } satisfies Meta<typeof TabBar>;
 export default meta;
 type Story = StoryObj<typeof meta>;
@@ -35,6 +35,11 @@ export const ConAvisos: Story = {
     value: "tickets",
     items: items.map((i) => (i.value === "avisos" ? { ...i, badge: 3 } : i.value === "garantias" ? { ...i, badge: 120 } : i)),
   },
+};
+
+export const SinEtiquetas: Story = {
+  name: "Solo iconos (estilo Instagram)",
+  args: { showLabels: false, items: items.map((i) => (i.value === "avisos" ? { ...i, badge: 2 } : i)) },
 };
 
 export const Interactiva: Story = {
