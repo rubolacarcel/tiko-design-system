@@ -9,3 +9,4 @@ Cada archivo es una decisión ya tomada. Los agentes no las reabren: si algo deb
 | 0003 | [React, Tailwind v4 y Radix; componentes propios](0003-react-tailwind-radix.md) |
 | 0004 | [Storybook en GitHub Pages](0004-storybook-github-pages.md) |
 | 0005 | [Tiko es una app de iOS](0005-tiko-app-ios.md) |
+| 0006 | [Los agentes montan pantallas a través de un servidor MCP propio](0006-servidor-mcp.md) |

@@ -28,6 +28,8 @@ Storybook como catálogo. Los tokens siguen el formato W3C Design Tokens (DTCG 2
 | `quality/contrast-pairs.json` | Pares de color que deben cumplir AA | Sí |
 | `scripts/` | Generador de tokens y comprobaciones | Con cuidado |
 | `evals/` | Briefs de prueba para medir a los agentes (fase 3) | Sí |
+| `mcp/server.mjs` | Servidor MCP: lo que ven los agentes que montan pantallas | Con cuidado |
+| `src/screens/<id>/` | Pantallas de Tiko montadas solo con el sistema | Sí |
 
 ## Reglas críticas
 
@@ -81,14 +83,24 @@ npm run storybook      # catálogo en http://localhost:6006
 npm run tokens         # regenera tokens.css y tokens.json
 npm run check          # guardarraíles
 npm run typecheck      # tipos
+npm run evals          # pantallas, trampas y servidor MCP
 npm run verify         # todo lo anterior + compilar Storybook (lo mismo que la CI)
 ```
 
 Antes de dar una tarea por terminada, `npm run verify` tiene que pasar.
 
+## Montar pantallas: usa el servidor MCP
+
+Para montar una pantalla de Tiko, usa el servidor MCP `tiko` (`.mcp.json`, detalles en `mcp/README.md`). Solo enseña componentes `stable` y tokens semánticos.
+Flujo: `reglas_de_pantalla` → `listar_componentes` → `ver_componente` → `buscar_tokens` → escribir en `src/screens/<id>/` → `validar_pantalla` hasta cero problemas.
+Si falta algo, `pedir_componente` y para. `npm run check` aplica la misma validación a todo `src/screens/`, y `npm run evals` comprueba los briefs de `evals/pantallas.json` y que las trampas de `evals/trampas/` se rechazan.
+
+Pantallas actuales (Storybook → Pantallas): escanear ticket, revisar datos detectados, mis compras, detalle con garantía, oferta de seguro, accesorios recomendados, avisos y compartir ticket.
+
 ## Tareas habituales
 
 - Crear o ampliar un componente: `.claude/skills/crear-componente/SKILL.md`
+- Montar una pantalla: `.claude/skills/montar-pantalla/SKILL.md`
 - Añadir o cambiar un token: `.claude/skills/anadir-token/SKILL.md`
 - Reglas detalladas: `rules/tokens.md`, `rules/componentes.md`, `rules/accesibilidad.md`
 
