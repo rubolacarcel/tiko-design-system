@@ -35,9 +35,13 @@ export function RevisarTicket({ onSave, onBack }: { onSave?: () => void; onBack?
           <ListItem title="Fin de la garantía" value="12 mar 2028" />
         </List>
 
-        <Switch label="Avisarme antes de que caduque" description="Te avisamos 30 días antes." defaultChecked />
-
         <div className="pb-stack-lg">
+          <Switch label="Avisarme antes de que caduque" description="Te avisamos 30 días antes." defaultChecked />
+        </div>
+      </main>
+      {/* El botón de guardar queda fijo abajo para que siempre se vea, sin tener que bajar. */}
+      <div className="border-t border-line-default bg-surface-bar px-screen-gutter pt-stack-sm pb-safe-bottom backdrop-blur-material">
+        <div className="pb-stack-sm">
           <Button
             size="lg"
             fullWidth
@@ -50,7 +54,7 @@ export function RevisarTicket({ onSave, onBack }: { onSave?: () => void; onBack?
             Guardar ticket
           </Button>
         </div>
-      </main>
+      </div>
     </>
   );
 }
