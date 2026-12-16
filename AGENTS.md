@@ -122,6 +122,6 @@ El sistema se publica en Claude Design con `/design-sync` (ADR 0007, guía en `d
 
 ## Componentes actuales
 
-Button, Badge, Spinner, TextField, DatePicker, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner, Avatar, PageControl, EmptyState. Todos en `stable` desde la v0.7.0 (aprobado por Ruben); DatePicker, desde la v0.14.0; Avatar, desde la v0.23.0; PageControl, desde la v0.24.0.
+Button, Badge, Spinner, TextField, DatePicker, Checkbox, Switch, Card, BrandLogo, NavigationBar, TabBar, List, BottomSheet, ActionSheet, SegmentedControl, SearchField, Alert, Banner, CameraScanner, Avatar, PageControl, EmptyState. Todos en `stable` desde la v0.7.0 (aprobado por Ruben); DatePicker, desde la v0.14.0; Avatar, desde la v0.23.0; PageControl, desde la v0.24.0; EmptyState, desde la v0.25.0.
 
 Para ver una pantalla como en el iPhone, envuélvela en `IPhoneFrame` (`src/foundations/IPhoneFrame.tsx`) dentro de su historia. Su estado real está en el campo `status` de cada contrato.
