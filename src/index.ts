@@ -10,6 +10,7 @@ export * from "./components/card";
 export * from "./components/brand-logo";
 export * from "./components/avatar";
 export * from "./components/page-control";
+export * from "./components/empty-state";
 export * from "./components/navigation-bar";
 export * from "./components/tab-bar";
 export * from "./components/list";

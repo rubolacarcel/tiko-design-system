@@ -391,6 +391,10 @@
       "lg": {
         "$value": "{space.6}",
         "$description": "Icono grande (24 px)."
+      },
+      "xl": {
+        "$value": "{space.10}",
+        "$description": "Icono de estado vacío (40 px), dentro del medallón."
       }
     },
     "touch": {
@@ -497,6 +501,10 @@
         "$value": "{space.20}",
         "$description": "Avatar de perfil (80 px): cabecera de la pantalla de perfil."
       }
+    },
+    "medallion": {
+      "$value": "{space.20}",
+      "$description": "Círculo de color que lleva el icono grande de un estado vacío (80 px), como el símbolo de ContentUnavailableView en iOS."
     }
   },
   "radius": {

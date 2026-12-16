@@ -1,0 +1,76 @@
+{
+  "$schema": "./_schema.json",
+  "id": "empty-state",
+  "name": "EmptyState",
+  "status": "stable",
+  "version": "1.0.0",
+  "source": "src/components/empty-state/EmptyState.tsx",
+  "story": "src/components/empty-state/EmptyState.stories.tsx",
+  "purpose": "Estado vacío de una pantalla o de una lista (ContentUnavailableView de iOS): explica por qué no hay nada y qué hacer, con un icono en un círculo de color, título, mensaje y uno o dos botones.",
+  "whenNotToUse": [
+    "Para un aviso que convive con contenido: usa Banner.",
+    "Para un error que bloquea o pide confirmar: usa Alert.",
+    "Mientras algo carga: usa Spinner.",
+    "Para enseñar la app la primera vez que se abre: es la bienvenida (pantalla 15), no un estado vacío."
+  ],
+  "anatomy": [
+    { "part": "medallion", "description": "Círculo de color de 80 px con un icono de 40 px. Decorativo." },
+    { "part": "title", "description": "Título (h2 por defecto) en text-title-md, centrado." },
+    { "part": "description", "description": "Mensaje opcional en text-body, en color atenuado." },
+    { "part": "actions", "description": "Botones opcionales, apilados y a todo el ancho." }
+  ],
+  "props": {
+    "icon": { "type": "ReactNode", "description": "Icono de lucide-react.", "required": true },
+    "title": { "type": "string", "description": "Qué pasa, en una frase corta.", "required": true },
+    "description": { "type": "ReactNode", "description": "Qué puede hacer la persona o qué va a pasar." },
+    "tone": {
+      "type": "enum",
+      "values": ["brand", "success", "neutral"],
+      "default": "brand",
+      "description": "brand para la primera vez (invita a empezar), success para «todo hecho», neutral para «sin resultados»."
+    },
+    "actions": { "type": "ReactNode", "description": "Uno o dos Button: un primary y, si hace falta, un ghost o secondary." },
+    "headingLevel": { "type": "enum", "values": [2, 3], "default": 2, "description": "Nivel del título." }
+  },
+  "states": [
+    { "name": "brand", "tokens": ["empty-state.brand.bg", "empty-state.brand.fg"] },
+    { "name": "success", "tokens": ["empty-state.success.bg", "empty-state.success.fg"] },
+    { "name": "neutral", "tokens": ["empty-state.neutral.bg", "empty-state.neutral.fg"] }
+  ],
+  "tokens": [
+    "empty-state.medallion",
+    "empty-state.icon",
+    "empty-state.radius",
+    "empty-state.brand.bg",
+    "empty-state.brand.fg",
+    "empty-state.success.bg",
+    "empty-state.success.fg",
+    "empty-state.neutral.bg",
+    "empty-state.neutral.fg",
+    "empty-state.title-fg",
+    "empty-state.message-fg",
+    "empty-state.gap",
+    "empty-state.gap-medallion",
+    "empty-state.gap-actions",
+    "empty-state.actions-gap",
+    "empty-state.padding-x",
+    "empty-state.padding-y"
+  ],
+  "accessibility": [
+    "Es una sección con el título como nombre accesible; el título es un encabezado real (h2 por defecto) para navegar con VoiceOver.",
+    "El icono es decorativo (aria-hidden): el título ya dice lo que pasa.",
+    "Título y mensaje cumplen AA sobre surface.default y surface.subtle; el icono, 3:1 sobre su círculo (quality/contrast-pairs.json).",
+    "Los botones son Button de tamaño lg (52 px), por encima del toque mínimo de 44 px."
+  ],
+  "examples": {
+    "do": [
+      "<EmptyState icon={<Receipt />} title=\"Aún no tienes tickets\" description=\"Escanea tu primer ticket.\" actions={<Button size=\"lg\" fullWidth>Escanear ticket</Button>} />",
+      "<EmptyState tone=\"success\" icon={<CheckCheck />} title=\"Estás al día\" />"
+    ],
+    "dont": [
+      "Un <div> con icono y párrafos centrados hecho a mano en la pantalla",
+      "Más de dos botones en un estado vacío",
+      "<EmptyState> mientras la lista carga (usa Spinner)"
+    ]
+  }
+}

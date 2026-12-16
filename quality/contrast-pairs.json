@@ -315,6 +315,11 @@
       "fg": "color.content.on-action",
       "bg": "color.tile.gray",
       "min": 3
+    },
+    {
+      "fg": "color.content.muted",
+      "bg": "color.feedback.neutral-surface",
+      "min": 3
     }
   ]
 }

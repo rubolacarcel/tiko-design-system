@@ -27,3 +27,20 @@ function Ejemplo() {
 }
 
 export const Pantalla: StoryObj = { render: () => <Ejemplo /> };
+
+function PrimeraVezEjemplo() {
+  const [anadir, setAnadir] = useState(false);
+  return (
+    <IPhoneFrame>
+      {(screen) => (
+        <>
+          <MisCompras vacia onAdd={() => setAnadir(true)} />
+          <AnadirTicket open={anadir} onOpenChange={setAnadir} container={screen} />
+        </>
+      )}
+    </IPhoneFrame>
+  );
+}
+
+/** La primera vez que abres Tiko, sin nada guardado todavía. */
+export const PrimeraVez: StoryObj = { name: "Primera vez (vacía)", render: () => <PrimeraVezEjemplo /> };

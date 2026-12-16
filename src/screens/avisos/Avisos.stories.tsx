@@ -15,3 +15,9 @@ export const Pantalla: StoryObj = {
     <IPhoneFrame>{(screen) => <Avisos container={screen} />}</IPhoneFrame>
   ),
 };
+
+/** La primera vez, antes de guardar ningún ticket: aún no hay avisos. */
+export const PrimeraVez: StoryObj = {
+  name: "Primera vez (vacía)",
+  render: () => <IPhoneFrame>{(screen) => <Avisos vacia container={screen} />}</IPhoneFrame>,
+};

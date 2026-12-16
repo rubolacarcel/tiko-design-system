@@ -1,10 +1,13 @@
 // Pantalla 7: avisos. Bandeja de lo que Tiko te ha contado (garantías que caducan, tickets guardados,
 // seguros y accesorios), agrupada por día, con filtro de no leídos y ajustes de qué avisar en una hoja.
+// Con `vacia`, la primera vez: aún no hay avisos porque no hay tickets guardados.
 import { useState } from "react";
-import { Bell, BellRing, Receipt, Settings2, ShieldCheck, User } from "lucide-react";
+import { Bell, BellRing, CheckCheck, Plus, Receipt, Settings2, ShieldCheck, User } from "lucide-react";
 import {
   BottomSheet,
   BrandLogo,
+  Button,
+  EmptyState,
   List,
   ListItem,
   NavigationBar,
@@ -27,11 +30,15 @@ export interface AvisosProps {
   onTab?: (tab: string) => void;
   /** Pantalla del iPhone, para que la hoja de ajustes se abra dentro del marco. */
   container?: HTMLElement | null;
+  /** Primera vez: aún no hay ningún aviso (no hay tickets guardados). Enseña el estado vacío. */
+  vacia?: boolean;
+  /** Estado vacío, «Añadir ticket». */
+  onAdd?: () => void;
 }
 
 const GRUPOS: Cuando[] = ["hoy", "semana", "antes"];
 
-export function Avisos({ onOpen, onOffer, onTab, container }: AvisosProps) {
+export function Avisos({ onOpen, onOffer, onTab, container, vacia = false, onAdd }: AvisosProps) {
   const t = useTextos(textos);
   const f = useFormato();
   const [tab, setTab] = useState("avisos");
@@ -40,8 +47,9 @@ export function Avisos({ onOpen, onOffer, onTab, container }: AvisosProps) {
   // Se guardan los ids leídos, no los avisos: así el estado sobrevive al cambio de idioma.
   const [leidos, setLeidos] = useState<string[]>(() => t.avisos.filter((a) => a.leido).map((a) => a.id));
 
-  const sinLeer = t.avisos.filter((a) => !leidos.includes(a.id));
-  const visibles = filtro === "sinLeer" ? sinLeer : t.avisos;
+  const todos = vacia ? [] : t.avisos;
+  const sinLeer = todos.filter((a) => !leidos.includes(a.id));
+  const visibles = filtro === "sinLeer" ? sinLeer : todos;
 
   const mensaje = (a: Aviso) =>
     a.mensaje({
@@ -62,17 +70,39 @@ export function Avisos({ onOpen, onOffer, onTab, container }: AvisosProps) {
     <>
       <NavigationBar title={t.titulo} actions={<NavigationBarButton label={t.ajustes} icon={<Settings2 />} onClick={() => setAjustes(true)} />} />
       <main className="flex flex-1 flex-col overflow-auto pb-safe-bottom">
-        <div className="flex flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
-          <SegmentedControl
-            label={t.filtro.label}
-            value={filtro}
-            onValueChange={setFiltro}
-            fullWidth
-            items={[
-              { value: "todos", label: t.filtro.todos },
-              { value: "sinLeer", label: sinLeer.length ? t.filtro.sinLeerN(f.numero(sinLeer.length)) : t.filtro.sinLeer },
-            ]}
-          />
+        <div className="flex flex-1 flex-col gap-stack-lg px-screen-gutter pt-stack-sm pb-screen-tab-bar-clearance">
+          {vacia && (
+            <div className="flex flex-1 flex-col justify-center">
+              <EmptyState
+                icon={<BellRing />}
+                title={t.primeraVez.titulo}
+                description={t.primeraVez.mensaje}
+                actions={
+                  <>
+                    <Button size="lg" fullWidth iconStart={<Plus />} onClick={onAdd}>
+                      {t.primeraVez.anadir}
+                    </Button>
+                    <Button size="lg" variant="ghost" fullWidth iconStart={<Settings2 />} onClick={() => setAjustes(true)}>
+                      {t.primeraVez.ajustes}
+                    </Button>
+                  </>
+                }
+              />
+            </div>
+          )}
+
+          {!vacia && (
+            <SegmentedControl
+              label={t.filtro.label}
+              value={filtro}
+              onValueChange={setFiltro}
+              fullWidth
+              items={[
+                { value: "todos", label: t.filtro.todos },
+                { value: "sinLeer", label: sinLeer.length ? t.filtro.sinLeerN(f.numero(sinLeer.length)) : t.filtro.sinLeer },
+              ]}
+            />
+          )}
 
           {grupos.map((g, i) => (
             <List key={g.id} header={t.grupos[g.id]} footer={filtro === "todos" && i === grupos.length - 1 ? t.pie : undefined}>
@@ -92,13 +122,7 @@ export function Avisos({ onOpen, onOffer, onTab, container }: AvisosProps) {
             </List>
           ))}
 
-          {grupos.length === 0 && (
-            <div className="flex flex-col items-center gap-stack-sm px-inset-lg py-stack-xl text-center">
-              <BellRing className="size-icon-lg text-content-muted" aria-hidden="true" />
-              <p className="text-title-sm text-content-default">{t.vacio.titulo}</p>
-              <p className="text-body-sm text-content-muted">{t.vacio.mensaje}</p>
-            </div>
-          )}
+          {!vacia && grupos.length === 0 && <EmptyState tone="success" icon={<CheckCheck />} title={t.vacio.titulo} description={t.vacio.mensaje} />}
         </div>
       </main>
 
