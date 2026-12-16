@@ -1,0 +1,96 @@
+{
+  "$description": "Capa 3: tokens del componente empty-state. Solo los usa ese componente y siempre apuntan a tokens semánticos.",
+  "empty-state": {
+    "medallion": {
+      "$type": "dimension",
+      "$value": "{size.medallion}",
+      "$description": "Lado del círculo del icono (80 px)."
+    },
+    "icon": {
+      "$type": "dimension",
+      "$value": "{size.icon.xl}",
+      "$description": "Lado del icono (40 px)."
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.pill}",
+      "$description": "Medallón redondo."
+    },
+    "brand": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.surface.brand-subtle}",
+        "$description": "Fondo del medallón en tono brand (empezar algo)."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.brand}",
+        "$description": "Icono en tono brand."
+      }
+    },
+    "success": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.feedback.success-surface}",
+        "$description": "Fondo del medallón en tono success (todo hecho)."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.feedback.success-content}",
+        "$description": "Icono en tono success."
+      }
+    },
+    "neutral": {
+      "bg": {
+        "$type": "color",
+        "$value": "{color.feedback.neutral-surface}",
+        "$description": "Fondo del medallón en tono neutral (sin resultados)."
+      },
+      "fg": {
+        "$type": "color",
+        "$value": "{color.content.muted}",
+        "$description": "Icono en tono neutral."
+      }
+    },
+    "title-fg": {
+      "$type": "color",
+      "$value": "{color.content.default}",
+      "$description": "Título."
+    },
+    "message-fg": {
+      "$type": "color",
+      "$value": "{color.content.muted}",
+      "$description": "Mensaje."
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.sm}",
+      "$description": "Separación entre título y mensaje (8 px)."
+    },
+    "gap-medallion": {
+      "$type": "dimension",
+      "$value": "{space.stack.md}",
+      "$description": "Separación entre medallón y título (16 px)."
+    },
+    "gap-actions": {
+      "$type": "dimension",
+      "$value": "{space.stack.lg}",
+      "$description": "Separación entre el texto y los botones (24 px)."
+    },
+    "actions-gap": {
+      "$type": "dimension",
+      "$value": "{space.stack.sm}",
+      "$description": "Separación entre botones (8 px)."
+    },
+    "padding-x": {
+      "$type": "dimension",
+      "$value": "{space.inset.lg}",
+      "$description": "Margen lateral del texto (24 px), para que las líneas no lleguen al borde."
+    },
+    "padding-y": {
+      "$type": "dimension",
+      "$value": "{space.stack.xl}",
+      "$description": "Aire arriba y abajo (40 px)."
+    }
+  }
+}

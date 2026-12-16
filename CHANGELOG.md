@@ -2,6 +2,16 @@
 
 Todos los cambios del sistema. Versionado semántico: un cambio que rompe pantallas sube la versión mayor.
 
+## [0.25.0] - 2026-12-16
+
+### Añadido
+- EmptyState 1.0.0 (componente nuevo): el estado vacío de iOS (ContentUnavailableView). Icono en un círculo de color de 80 px, título, mensaje y uno o dos botones apilados. Tonos brand (primera vez), success (todo hecho) y neutral (sin resultados). Tokens semánticos `size.medallion` (80 px) y `size.icon.xl` (40 px); tokens de componente `empty-state.*`; par de contraste `content.muted` sobre `feedback.neutral-surface`.
+- Mis compras, primera vez (petición de Ruben): sin ninguna compra guardada, la pantalla enseña «Aún no tienes tickets» con «Escanear ticket» y «Añadir pedido online», sin buscador ni filtro. Prop `vacia` (y `onScan`, `onImport`). Historia «Primera vez (vacía)».
+- Avisos, primera vez (petición de Ruben): «Aún no tienes avisos», que explica que se avisa 30 y 7 días antes de que caduque la garantía, con «Añadir ticket» y «Elegir qué avisar» (abre la hoja de ajustes). Props `vacia` y `onAdd`. Historia «Primera vez (vacía)».
+
+### Cambiado
+- Avisos: «Estás al día» (filtro «Sin leer» vacío) y Mis compras «Sin resultados» (búsqueda sin coincidencias) usan EmptyState en lugar de texto maquetado a mano.
+
 ## [0.24.0] - 2026-12-15
 
 ### Añadido

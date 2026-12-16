@@ -37,6 +37,12 @@ export const textos = defineTextos({
     grupos: { hoy: "Hoy", semana: "Esta semana", antes: "Anteriores" },
     pie: "Guardamos los avisos 90 días. Tus tickets se quedan siempre.",
     vacio: { titulo: "Estás al día", mensaje: "No tienes avisos sin leer. Te escribimos antes de que caduque una garantía." },
+    primeraVez: {
+      titulo: "Aún no tienes avisos",
+      mensaje: "Cuando guardes un ticket, aquí te avisaremos 30 y 7 días antes de que caduque la garantía.",
+      anadir: "Añadir ticket",
+      ajustes: "Elegir qué avisar",
+    },
     hoja: {
       titulo: "Qué quieres que te avisemos",
       descripcion: "Solo te escribimos cuando hay algo que hacer.",
@@ -63,6 +69,12 @@ export const textos = defineTextos({
     grupos: { hoy: "Today", semana: "This week", antes: "Earlier" },
     pie: "We keep alerts for 90 days. Your receipts stay forever.",
     vacio: { titulo: "You’re all caught up", mensaje: "No unread alerts. We’ll write before a warranty expires." },
+    primeraVez: {
+      titulo: "No alerts yet",
+      mensaje: "Once you save a receipt, we’ll remind you here 30 and 7 days before the warranty runs out.",
+      anadir: "Add receipt",
+      ajustes: "Choose what to hear about",
+    },
     hoja: {
       titulo: "What should we remind you about?",
       descripcion: "We only write when there’s something to do.",
